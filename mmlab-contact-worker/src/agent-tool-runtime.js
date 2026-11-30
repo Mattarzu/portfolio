@@ -52,7 +52,7 @@ function buildBrief(args, locale) {
     currentProcess,
     desiredOutcome,
     capabilities,
-    text: lines.filter(Boolean).join("\n"),
+    text: lines.filter((line, index) => line || index === 1).join("\n"),
   };
 }
 

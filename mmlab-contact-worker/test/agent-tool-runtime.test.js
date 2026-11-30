@@ -44,9 +44,34 @@ test("draft_project_brief requires BOTH goal and desiredOutcome and always asks 
 
 test("draft_project_brief in English omits empty optional lines", () => {
   const ok = executeAgentTool("draft_project_brief", { goal: "G", desiredOutcome: "D" }, "en-US");
-  assert.match(ok.data.brief.text, /^PROJECT BRIEF — prepared with AF Agent\nGoal: G\nDesired outcome: D$/);
+  assert.equal(
+    ok.data.brief.text,
+    "PROJECT BRIEF — prepared with AF Agent\n\nGoal: G\nDesired outcome: D",
+  );
   assert.equal(ok.data.brief.text.includes("Current process"), false);
   assert.equal(ok.data.brief.text.includes("Likely capabilities"), false);
+});
+
+test("draft_project_brief keeps one blank line after the English title", () => {
+  const ok = executeAgentTool("draft_project_brief", { goal: "G", desiredOutcome: "D" }, "en-US");
+  assert.equal(ok.ok, true);
+  assert.equal(
+    ok.data.brief.text,
+    "PROJECT BRIEF — prepared with AF Agent\n\nGoal: G\nDesired outcome: D",
+  );
+  assert.equal(ok.data.brief.text.endsWith("\n"), false);
+  assert.equal(ok.data.brief.text.includes("\n\n\n"), false);
+});
+
+test("draft_project_brief keeps one blank line after the Spanish title", () => {
+  const ok = executeAgentTool("draft_project_brief", { goal: "G", desiredOutcome: "D" }, "es");
+  assert.equal(ok.ok, true);
+  assert.equal(
+    ok.data.brief.text,
+    "BRIEF DE PROYECTO — preparado con AF Agent\n\nObjetivo: G\nResultado buscado: D",
+  );
+  assert.equal(ok.data.brief.text.endsWith("\n"), false);
+  assert.equal(ok.data.brief.text.includes("\n\n\n"), false);
 });
 
 test("search_portfolio needs a query; unknown tools are refused", () => {
