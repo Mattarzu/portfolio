@@ -21,7 +21,8 @@
         <div class="af9-grid">
           <form class="af9-input-card" data-af9-form>
             <div class="af9-card-head"><span>PROCESS / INPUT</span><b>STRUCTURED AI</b></div>
-            <textarea rows="7" maxlength="1200" data-af9-input placeholder="Describí un proceso repetitivo o manual…"></textarea>
+            <label class="sr-only" for="af9-process">${bi("Proceso para analizar", "Process to analyze")}</label>
+            <textarea id="af9-process" rows="7" maxlength="1200" data-af9-input placeholder="Describí un proceso repetitivo o manual…"></textarea>
             <div class="af9-examples"><button type="button" data-example="leads">CONSULTAS</button><button type="button" data-example="csv">CSV</button><button type="button" data-example="docs">DOCUMENTOS</button></div>
             <div class="af9-runtime" data-af9-runtime><span>RUNTIME</span><b>CHECKING</b></div>
             <button class="button button-primary" type="submit" data-af9-submit>${bi("Analizar proceso", "Analyze process")} ↗</button>
