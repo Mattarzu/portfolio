@@ -3,7 +3,7 @@
   "suite": "AF Reliability",
   "suiteVersion": "15.0",
   "scope": "deterministic-regression",
-  "fingerprint": "2e9a7b38eed932fa",
+  "fingerprint": "c543d89055320656",
   "total": 44,
   "passed": 44,
   "failed": 0,

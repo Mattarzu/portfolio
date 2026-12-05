@@ -130,7 +130,8 @@ body.af-shell-ready > .site-header {
 }
 
 .af-shell-language button {
-  min-width: 31px;
+  min-width: 36px;
+  min-height: 36px;
   border: 0;
   border-radius: 7px;
   padding: 6px;
@@ -163,8 +164,8 @@ body.af-shell-ready > .site-header {
 
 .af-shell-toggle {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid var(--af-shell-line-soft);
   border-radius: 10px;

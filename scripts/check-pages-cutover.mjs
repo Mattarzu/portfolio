@@ -7,6 +7,7 @@ import {
   preparePagesOutput,
   rootDirectories,
   rootFiles,
+  unpublishedAssets,
 } from "./prepare-pages-output.mjs";
 
 const root = process.cwd();
@@ -228,6 +229,24 @@ function assertPublishedOutput() {
       report(`published output is missing ${asset}`);
     }
   }
+
+  const strippedNames = unpublishedAssets.map((asset) => asset.split("/").pop());
+  for (const asset of unpublishedAssets) {
+    if (existsSync(join(destination, asset))) {
+      report(`published output still includes unused asset ${asset}`);
+    }
+  }
+
+  walk(destination, (path) => {
+    const extension = path.slice(path.lastIndexOf("."));
+    if (![".html", ".css", ".js", ".svg", ".json", ".webmanifest"].includes(extension)) return;
+    const text = readFileSync(path, "utf8");
+    for (const name of strippedNames) {
+      if (text.includes(name)) {
+        report(`published file references a stripped asset ${name}: ${relative(root, path)}`);
+      }
+    }
+  });
 }
 
 assertWorkflows();

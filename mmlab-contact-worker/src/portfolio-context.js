@@ -149,9 +149,9 @@ const SOURCES = [
       "fullstack",
     ],
     es:
-      "Producto full stack multi-sede para clubes y gimnasios. Integra React, Node/Express, PostgreSQL, Prisma y Socket.IO para administración, membresías, persistencia y operaciones en tiempo real. Cuenta con una demo pública desplegada en AWS.",
+      "Producto full stack multi-sede para clubes y gimnasios. Integra React, Node/Express, PostgreSQL, Prisma y Socket.IO para administración, membresías, persistencia y operaciones en tiempo real. La demo pública en AWS es histórica y ya no está publicada.",
     en:
-      "Multi-site full-stack product for clubs and gyms. It combines React, Node/Express, PostgreSQL, Prisma and Socket.IO for administration, memberships, persistence and real-time operations. A public demo is deployed on AWS.",
+      "Multi-site full-stack product for clubs and gyms. It combines React, Node/Express, PostgreSQL, Prisma and Socket.IO for administration, memberships, persistence and real-time operations. The public AWS demo is historical and is no longer published.",
   },
   {
     id: "polyllm",

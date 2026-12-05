@@ -8,12 +8,22 @@
   if (!form || !submit || !status) return;
 
   const isEnglish = () => document.documentElement.lang.toLowerCase().startsWith("en");
+  let statusCopy = null;
+
+  function paintStatus() {
+    if (!statusCopy) return;
+    status.textContent = isEnglish() ? statusCopy.en : statusCopy.es;
+    status.classList.toggle("is-success", statusCopy.type === "success");
+    status.classList.toggle("is-error", statusCopy.type === "error");
+    status.setAttribute("aria-live", statusCopy.type === "error" ? "assertive" : "polite");
+  }
 
   function setStatus(type, es, en) {
-    status.textContent = isEnglish() ? en : es;
-    status.classList.toggle("is-success", type === "success");
-    status.classList.toggle("is-error", type === "error");
+    statusCopy = { type, es, en };
+    paintStatus();
   }
+
+  document.addEventListener("allfiction:language", paintStatus);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

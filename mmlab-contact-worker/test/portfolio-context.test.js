@@ -73,6 +73,17 @@ test("detects sensitive data without flagging ordinary portfolio questions", () 
   );
 });
 
+test("keeps the withdrawn Qivox demo in the past", () => {
+  const sources = retrievePortfolioContext("Qivox gimnasio multi sede", 4);
+  const source = sources.find((item) => item.id === "qivox");
+
+  assert.ok(source);
+  assert.match(source.es, /ya no está publicada/);
+  assert.match(source.en, /no longer published/);
+  assert.doesNotMatch(source.es, /desplegada en AWS/);
+  assert.doesNotMatch(source.en, /is deployed on AWS/);
+});
+
 test("formats only selected verified sources", () => {
   const [source] = retrievePortfolioContext("Qivox gimnasio multi sede", 1);
   const context = formatVerifiedContext([source], "es-AR");
