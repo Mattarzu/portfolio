@@ -840,7 +840,7 @@ a {
 .info-card h3,
 .process-card h3,
 .evidence-card h3,
-.catalog-card h3 {
+.catalog-card h2 {
   margin: 19px 0 0;
   font-size: 1.22rem;
   letter-spacing: -0.026em;

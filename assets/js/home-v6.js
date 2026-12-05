@@ -10,14 +10,21 @@
     }
   };
 
+  const normalizeHTML = (value) =>
+    String(value).replace(/<br\s*\/?>/gi, "<br>").replace(/\s+/g, " ").trim();
+
+  const writeHTML = (node, value) => {
+    if (!node || normalizeHTML(node.innerHTML) === normalizeHTML(value)) return;
+    node.innerHTML = value;
+  };
+
   const setText = (selector, value) => {
     const node = document.querySelector(selector);
-    if (node) node.textContent = value;
+    if (node && node.textContent !== value) node.textContent = value;
   };
 
   const setHTML = (selector, value) => {
-    const node = document.querySelector(selector);
-    if (node) node.innerHTML = value;
+    writeHTML(document.querySelector(selector), value);
   };
 
   const bilingual = (es, en) =>
@@ -64,9 +71,7 @@
       ["Infraestructura propia", "Owned infrastructure"],
     ];
     trustItems.forEach((item, index) => {
-      if (trustCopy[index]) {
-        item.innerHTML = bilingual(trustCopy[index][0], trustCopy[index][1]);
-      }
+      if (trustCopy[index]) writeHTML(item, bilingual(trustCopy[index][0], trustCopy[index][1]));
     });
 
     setHTML(

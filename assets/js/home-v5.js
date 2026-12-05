@@ -55,7 +55,7 @@
             <div class="v5-cinema-visual v5-spotlight" data-v5-tilt data-v5-parallax="18">
               <div class="v5-browser-frame">
                 <div class="v5-browser-bar"><span><i></i><i></i><i></i></span><small>qivox / club experience</small><b>CAPTURE</b></div>
-                <img src="./assets/projects/ergo-v2/ergo-club-web.webp" width="1440" height="1200" loading="lazy" decoding="async" fetchpriority="low" alt="Interfaz web real de Qivox Gym" />
+                <img src="./assets/projects/ergo-v2/ergo-club-web.webp" srcset="./assets/projects/ergo-v2/ergo-club-web-960.webp 960w, ./assets/projects/ergo-v2/ergo-club-web.webp 1440w" sizes="(max-width: 1060px) 92vw, 720px" width="1440" height="1200" loading="lazy" decoding="async" fetchpriority="low" alt="Interfaz web real de Qivox Gym" />
               </div>
               <div class="v5-phone-frame">
                 <span aria-hidden="true"></span>

@@ -32,7 +32,8 @@
       </header>
       <div class="af10-console">
         <form class="af10-form" data-af10-form>
-          <textarea rows="3" maxlength="800" data-af10-input></textarea>
+          <label class="sr-only" for="af10-instruction">${bilingual("Instrucción para el agente", "Instruction for the agent")}</label>
+          <textarea id="af10-instruction" rows="3" maxlength="800" data-af10-input></textarea>
           <div class="af10-actions">
             <button type="button" data-af10-example="evidence">AI EVIDENCE</button>
             <button type="button" data-af10-example="project">MOTORATLAS</button>
@@ -198,9 +199,14 @@
     });
 
     function syncCopy() {
-      input.placeholder = english()
+      const englishNow = english();
+      input.placeholder = englishNow
         ? "Ask AF to find evidence, inspect a project or draft a project brief…"
         : "Pedile a AF que busque evidencia, inspeccione un proyecto o prepare un brief…";
+      input.setAttribute(
+        "aria-label",
+        englishNow ? "Instruction for the agent" : "Instrucción para el agente",
+      );
     }
     syncCopy();
     document.addEventListener("allfiction:language", syncCopy);
