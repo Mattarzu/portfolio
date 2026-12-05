@@ -248,7 +248,8 @@ svg {
 }
 
 .language-switch button {
-  min-width: 34px;
+  min-width: 36px;
+  min-height: 36px;
   padding: 5px 8px;
   border-radius: 999px;
   background: transparent;
@@ -307,8 +308,8 @@ svg {
 
 .nav-toggle {
   display: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
@@ -2129,6 +2130,8 @@ svg {
 
 .ai-composer:focus-within {
   border-color: var(--line-strong);
+  outline: 2px solid var(--gold-high);
+  outline-offset: 3px;
 }
 
 .ai-composer textarea {
@@ -2694,7 +2697,8 @@ html[lang="es-AR"] [data-lang="es"] {
   }
 
   .language-switch button {
-    min-width: 29px;
+    min-width: 36px;
+    min-height: 36px;
     padding: 5px 6px;
   }
 
@@ -2788,6 +2792,12 @@ html[lang="es-AR"] [data-lang="es"] {
 .contact-form textarea:focus {
   border-color: var(--line-strong);
   box-shadow: 0 0 0 3px rgba(214, 174, 98, 0.08);
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--gold-high);
+  outline-offset: 2px;
 }
 
 .contact-form input[aria-invalid="true"],

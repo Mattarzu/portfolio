@@ -98,7 +98,7 @@
     "Histórico": "Historical",
     "Online": "Online",
     "Demo pública": "Public demo",
-    "La aplicación se desplegó como demo pública con HTTPS.": "The application was deployed as a public HTTPS demo.",
+    "La aplicación se desplegó como demo pública con HTTPS. Esa demo ya no está publicada.": "The application was deployed as a public HTTPS demo. That demo is no longer published.",
     "Activo": "Active",
     "Backend / API": "Backend / API",
     "API Node/Express bajo un endpoint independiente, documentada en este caso.": "Node/Express API on an independent endpoint, documented in this case.",
@@ -291,8 +291,8 @@
           <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
           <span><strong>ALLFICTION</strong><small>SOFTWARE</small></span>
         </a>
-        <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
-        <div class="af-shell-actions" data-af-shell-actions>
+        <button class="af-shell-toggle" type="button" aria-expanded="false" aria-controls="af-shell-menu" aria-label="Abrir navegación" data-af-shell-toggle>☰</button>
+        <div class="af-shell-actions" id="af-shell-menu" data-af-shell-actions>
           <nav class="af-shell-nav" data-af-shell-nav>
             <a href="../index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
             <a href="./index.html" aria-current="page"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
@@ -324,12 +324,21 @@
       button.addEventListener("click", () => setLanguage(button.dataset.afLanguage));
     });
 
+    function closeMenu(restoreFocus = false) {
+      if (!menu.classList.contains("is-open")) return;
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+      updateAccessibleCopy(normalizeLanguage(root.lang));
+      if (restoreFocus) toggle.focus();
+    }
+
     header.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menu.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "☰";
-      });
+      link.addEventListener("click", () => closeMenu(false));
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu(true);
     });
   }
 

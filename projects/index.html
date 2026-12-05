@@ -28,6 +28,7 @@
       hreflang="en"
       href="https://mattarzu-portfolio.pages.dev/projects/?lang=en"
     />
+    <link rel="alternate" hreflang="x-default" href="https://mattarzu-portfolio.pages.dev/projects/" />
 
     <meta property="og:title" content="Proyectos | ALLFICTION Software" />
     <meta
@@ -40,6 +41,7 @@
       property="og:image"
       content="https://mattarzu-portfolio.pages.dev/preview.png"
     />
+    <meta property="og:image:alt" content="ALLFICTION Software" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="ALLFICTION Software" />
 
@@ -53,6 +55,7 @@
       name="twitter:image"
       content="https://mattarzu-portfolio.pages.dev/preview.png"
     />
+    <meta name="twitter:image:alt" content="ALLFICTION Software" />
 
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="stylesheet" href="../assets/css/home-v2.css?v=20261127-historical" />
@@ -72,7 +75,7 @@
         </a>
 
         <div class="nav-shell">
-          <nav class="nav-links" aria-label="Navegación principal" data-nav>
+          <nav id="catalog-navigation" class="nav-links" aria-label="Navegación principal" data-nav>
             <a href="../index.html">
               <span data-lang="es">Inicio</span>
               <span data-lang="en">Home</span>
@@ -100,6 +103,7 @@
             class="nav-toggle"
             type="button"
             aria-label="Abrir navegación"
+            aria-controls="catalog-navigation"
             aria-expanded="false"
             data-nav-toggle
           >

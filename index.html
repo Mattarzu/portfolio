@@ -13,7 +13,7 @@
       name="description"
       content="Portfolio de Matías Mercado: productos full stack, IA aplicada, sistemas 3D e infraestructura operada en producción. Casos recientes con arquitectura, pruebas y resultados verificables."
     />
-    <meta name="theme-color" content="#080808" />
+    <meta name="theme-color" content="#070807" />
     <meta name="color-scheme" content="dark" />
 
     <title>Matías Mercado — Software Engineer | ALLFICTION</title>
@@ -25,23 +25,26 @@
     <meta property="og:title" content="Matías Mercado — Software Engineer | ALLFICTION" />
     <meta
       property="og:description"
-      content="Productos, IA e infraestructura respaldados por sistemas reales en producción."
+      content="Portfolio de Matías Mercado: productos full stack, IA aplicada, sistemas 3D e infraestructura operada en producción. Casos recientes con arquitectura, pruebas y resultados verificables."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mattarzu-portfolio.pages.dev/" />
     <meta property="og:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta property="og:image:alt" content="ALLFICTION Software" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:site_name" content="ALLFICTION Software" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Matías Mercado — Software Engineer | ALLFICTION" />
     <meta
       name="twitter:description"
-      content="Productos, IA e infraestructura respaldados por sistemas reales en producción."
+      content="Portfolio de Matías Mercado: productos full stack, IA aplicada, sistemas 3D e infraestructura operada en producción. Casos recientes con arquitectura, pruebas y resultados verificables."
     />
     <meta name="twitter:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta name="twitter:image:alt" content="ALLFICTION Software" />
 
     <script type="application/ld+json">
       {
@@ -54,9 +57,7 @@
             "url": "https://mattarzu-portfolio.pages.dev/",
             "logo": "https://mattarzu-portfolio.pages.dev/assets/brand/allfiction-icon-512.png",
             "founder": {
-              "@type": "Person",
-              "name": "Matías Mercado",
-              "url": "https://www.linkedin.com/in/mattmercado77/"
+              "@id": "https://mattarzu-portfolio.pages.dev/#person"
             },
             "sameAs": [
               "https://github.com/Mattarzu",
@@ -71,7 +72,33 @@
             "inLanguage": ["es-AR", "en"],
             "publisher": {
               "@id": "https://mattarzu-portfolio.pages.dev/#organization"
+            },
+            "about": {
+              "@id": "https://mattarzu-portfolio.pages.dev/#person"
             }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://mattarzu-portfolio.pages.dev/#person",
+            "name": "Matías Mercado",
+            "jobTitle": "Software Engineer",
+            "url": "https://www.linkedin.com/in/mattmercado77/",
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Córdoba, Argentina",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Córdoba",
+                "addressCountry": "AR"
+              }
+            },
+            "worksFor": {
+              "@id": "https://mattarzu-portfolio.pages.dev/#organization"
+            },
+            "sameAs": [
+              "https://github.com/Mattarzu",
+              "https://www.linkedin.com/in/mattmercado77/"
+            ]
           },
           {
             "@type": "ItemList",
@@ -244,7 +271,7 @@
 
           <div class="stage-core">
             <div class="monogram">
-              <img src="./assets/brand/allfiction-icon-512.png" width="512" height="512" alt="Monograma AF" />
+              <img src="./assets/brand/allfiction-icon-512.png" width="512" height="512" alt="Monograma AF" fetchpriority="high" />
             </div>
             <div class="stage-label">
               <small>ALLFICTION SOFTWARE</small>

@@ -20,6 +20,34 @@
     if (node && value) node.setAttribute("content", value);
   }
 
+  function syncAccessibleLanguage(language) {
+    const english = language === "en-GB";
+    const toggle = document.querySelector("[data-nav-toggle]");
+    const open = toggle?.getAttribute("aria-expanded") === "true";
+    const labels = [
+      [".brand", "aria-label", "ALLFICTION Software — inicio", "ALLFICTION Software — home"],
+      [".language-switch", "aria-label", "Idioma", "Language"],
+      ["[data-nav]", "aria-label", "Navegación principal", "Main navigation"],
+      [".catalog-toolbar", "aria-label", "Filtrar proyectos", "Filter projects"],
+      [".footer-links", "aria-label", "Enlaces", "Links"],
+    ];
+
+    if (toggle) {
+      labels.push([
+        "[data-nav-toggle]",
+        "aria-label",
+        open ? "Cerrar navegación" : "Abrir navegación",
+        open ? "Close navigation" : "Open navigation",
+      ]);
+    }
+
+    labels.forEach(([selector, attribute, es, en]) => {
+      document.querySelectorAll(selector).forEach((node) => {
+        node.setAttribute(attribute, english ? en : es);
+      });
+    });
+  }
+
   function setLanguage(value, syncUrl = true) {
     const language = normalizeLanguage(value);
     root.lang = language;
@@ -27,6 +55,8 @@
     languageButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
+
+    syncAccessibleLanguage(language);
 
     if (pageTitle[language]) {
       document.title = pageTitle[language];
@@ -69,6 +99,7 @@
     if (!toggle || !nav) return;
     toggle.setAttribute("aria-expanded", "false");
     nav.classList.remove("is-open");
+    syncAccessibleLanguage(normalizeLanguage(root.lang));
   }
 
   if (toggle && nav) {
@@ -76,6 +107,7 @@
       const open = toggle.getAttribute("aria-expanded") !== "true";
       toggle.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("is-open", open);
+      syncAccessibleLanguage(normalizeLanguage(root.lang));
     });
 
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
