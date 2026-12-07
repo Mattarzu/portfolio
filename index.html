@@ -1,5 +1,6 @@
 <!doctype html>
 <html
+  class="design-v4"
   lang="es-AR"
   data-title-es="Matías Mercado — Software Engineer | ALLFICTION"
   data-title-en="Matías Mercado — Software Engineer | ALLFICTION"
@@ -7,8 +8,19 @@
   data-description-en="Matías Mercado's portfolio: full-stack products, applied AI, 3D systems and production infrastructure. Recent cases with architecture, tests and verifiable outcomes."
 >
   <head>
-  <meta charset="UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const requested = new URLSearchParams(location.search).get("lang");
+        let saved = null;
+        try {
+          saved = localStorage.getItem("allfiction_language") || localStorage.getItem("mmlab_language");
+        } catch {}
+        const value = requested || saved || navigator.language || "";
+        document.documentElement.lang = String(value).toLowerCase().startsWith("en") ? "en-GB" : "es-AR";
+      })();
+    </script>
     <meta
       name="description"
       content="Portfolio de Matías Mercado: productos full stack, IA aplicada, sistemas 3D e infraestructura operada en producción. Casos recientes con arquitectura, pruebas y resultados verificables."
@@ -122,6 +134,7 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/css/home-v3.css?v=20261127-historical" />
+    <link rel="stylesheet" href="./assets/css/home-v4.css?v=20261127-v4" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">
@@ -189,56 +202,44 @@
         <div class="hero-copy">
           <p class="overline">
             <span class="live-dot" aria-hidden="true"></span>
-            <span data-lang="es">Matías Mercado · Software Engineer · Córdoba</span>
-            <span data-lang="en">Matías Mercado · Software Engineer · Córdoba</span>
+            <span data-lang="es">ALLFICTION SOFTWARE · PRODUCTOS, IA E INFRAESTRUCTURA</span>
+            <span data-lang="en">ALLFICTION SOFTWARE · PRODUCTS, AI &amp; INFRASTRUCTURE</span>
           </p>
 
           <h1>
-            <span data-lang="es">
-              Ingeniería que llega<br />
-              <em>a producción.</em>
-            </span>
-            <span data-lang="en">
-              Engineering that reaches<br />
-              <em>production.</em>
-            </span>
+            <span data-lang="es">Software para problemas<br><em>que no entran en una plantilla.</em></span>
+            <span data-lang="en">Software for problems<br><em>that do not fit a template.</em></span>
           </h1>
 
           <p class="hero-lead">
-            <span data-lang="es">
-              Diseño productos, sistemas de IA e infraestructura de punta a punta:
-              arquitectura, código, validación y operación real.
-            </span>
-            <span data-lang="en">
-              I design products, AI systems and infrastructure end to end:
-              architecture, code, validation and real operation.
-            </span>
+            <span data-lang="es">Primero entendemos qué tiene que funcionar. Después elegimos la tecnología: una app, IA, automatización, datos, 3D o infraestructura. Lo importante es que llegue a producción y sirva.</span>
+            <span data-lang="en">First we work out what has to function. Then we choose the technology: an app, AI, automation, data, 3D or infrastructure. What matters is that it reaches production and does the job.</span>
           </p>
 
           <div class="hero-actions">
             <a class="button button-primary" href="#ingenieria-reciente">
-              <span data-lang="es">Ver casos de ingeniería</span>
-              <span data-lang="en">See engineering cases</span>
+              <span data-lang="es">Ver proyectos</span>
+              <span data-lang="en">See projects</span>
               <span aria-hidden="true">↘</span>
             </a>
             <button class="button button-ghost" type="button" aria-haspopup="dialog" data-ai-open>
               <span class="ai-spark" aria-hidden="true"></span>
-              <span data-lang="es">Preguntarle a AF Intelligence</span>
-              <span data-lang="en">Ask AF Intelligence</span>
+              <span data-lang="es">Preguntarle a AF</span>
+              <span data-lang="en">Ask AF</span>
             </button>
           </div>
 
           <ul class="hero-trust" aria-label="Especialidades">
-            <li>React / Node / Python</li>
-            <li>Cloud &amp; Linux</li>
-            <li>LLM systems</li>
+            <li><span data-lang="es">Casos documentados</span><span data-lang="en">Documented cases</span></li>
+            <li><span data-lang="es">IA con un propósito</span><span data-lang="en">AI with a purpose</span></li>
+            <li><span data-lang="es">Infraestructura propia</span><span data-lang="en">Owned infrastructure</span></li>
           </ul>
         </div>
 
         <div class="hero-stage" role="img" aria-label="Sistema visual de ALLFICTION">
           <div class="stage-grid" aria-hidden="true"></div>
           <div class="stage-topbar">
-            <span>AF / SYSTEMS STUDIO</span>
+            <span><span data-lang="es">ALLFICTION / PROYECTOS</span><span data-lang="en">ALLFICTION / PROJECTS</span></span>
             <span class="stage-online"><i></i> ONLINE</span>
           </div>
 
@@ -247,10 +248,10 @@
               <img src="./assets/brand/allfiction-icon-512.png" width="512" height="512" alt="Monograma AF" />
             </div>
             <div class="stage-label">
-              <small>ALLFICTION SOFTWARE</small>
+              <small><span data-lang="es">ESTUDIO DE SOFTWARE</span><span data-lang="en">SOFTWARE STUDIO</span></small>
               <strong>
-                <span data-lang="es">Producto · IA · Infraestructura</span>
-                <span data-lang="en">Product · AI · Infrastructure</span>
+                <span data-lang="es">Producto · IA · Sistemas</span>
+                <span data-lang="en">Product · AI · Systems</span>
               </strong>
             </div>
           </div>
@@ -261,16 +262,16 @@
 
           <div class="stage-modules">
             <div>
-              <small>01 / BUILD</small>
-              <strong>Full stack</strong>
+              <small>01 / MOTORATLAS 3D</small>
+              <strong><span data-lang="es">Diagnóstico automotor · 2D/3D</span><span data-lang="en">Automotive diagnostics · 2D/3D</span></strong>
             </div>
             <div>
-              <small>02 / THINK</small>
-              <strong>Applied AI</strong>
+              <small>02 / MOLLCHEF</small>
+              <strong><span data-lang="es">Recetas · escaneo · cocina guiada</span><span data-lang="en">Recipes · scanning · guided cooking</span></strong>
             </div>
             <div>
-              <small>03 / RUN</small>
-              <strong>Production</strong>
+              <small>03 / MATTMESH</small>
+              <strong><span data-lang="es">Nodos · voz · automatización</span><span data-lang="en">Nodes · voice · automation</span></strong>
             </div>
           </div>
 
@@ -279,8 +280,8 @@
             <span>
               <small>AF INTELLIGENCE</small>
               <strong>
-                <span data-lang="es">Conocé el portfolio conversando</span>
-                <span data-lang="en">Explore the portfolio by chatting</span>
+                <span data-lang="es">Preguntá qué hicimos y cómo está construido</span>
+                <span data-lang="en">Ask what we built and how it works</span>
               </strong>
             </span>
             <b aria-hidden="true">↗</b>

@@ -281,11 +281,19 @@
     }
   }
 
+  function hasClass(node, token) {
+    const className = node && typeof node.className === "string" ? node.className : "";
+    return className.split(/\s+/).includes(token);
+  }
+
   function buildHeader() {
-    const header = document.createElement("header");
-    header.className = "af-shell-header";
-    header.dataset.afShellHeader = "";
-    header.innerHTML = `
+    let header = document.querySelector("[data-af-shell-header]");
+    if (!hasClass(header, "af-shell-header")) {
+      header = document.createElement("header");
+      header.className = "af-shell-header af-shell-header-slot";
+      header.dataset.afShellHeader = "";
+      header.dataset.afShellSlot = "";
+      header.innerHTML = `
       <div class="af-shell-inner">
         <a class="af-shell-brand" href="../index.html">
           <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
@@ -308,7 +316,10 @@
           </a>
         </div>
       </div>`;
-    body.prepend(header);
+      const slot = document.querySelector("[data-af-shell-slot]");
+      if (hasClass(slot, "af-shell-header-slot")) slot.replaceWith(header);
+      else body.prepend(header);
+    }
 
     const toggle = header.querySelector("[data-af-shell-toggle]");
     const menu = header.querySelector("[data-af-shell-actions]");
@@ -334,6 +345,7 @@
   }
 
   function buildProofStrip() {
+    if (hasClass(document.querySelector(".af-proof-strip"), "af-proof-strip")) return;
     const items = proofByPage[pageName] || proofByPage["index.html"];
     const strip = document.createElement("section");
     strip.className = "af-proof-strip";

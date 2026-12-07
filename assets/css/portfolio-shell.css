@@ -39,7 +39,8 @@ body.af-shell-ready {
   color: var(--af-shell-text);
 }
 
-body.af-shell-ready > .site-header {
+body.af-shell-ready > .site-header,
+.af-shell-header ~ .site-header {
   display: none !important;
 }
 
@@ -50,6 +51,10 @@ body.af-shell-ready > .site-header {
   border-bottom: 1px solid var(--af-shell-line-soft);
   background: rgba(8, 9, 8, 0.9);
   backdrop-filter: blur(18px);
+}
+
+.af-shell-header-slot {
+  min-height: 76px;
 }
 
 .af-shell-inner {
