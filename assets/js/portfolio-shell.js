@@ -281,11 +281,20 @@
     }
   }
 
+  function hasClass(node, token) {
+    const className = node && typeof node.className === "string" ? node.className : "";
+    return className.split(/\s+/).includes(token);
+  }
+
   function buildHeader() {
-    const header = document.createElement("header");
-    header.className = "af-shell-header";
-    header.dataset.afShellHeader = "";
-    header.innerHTML = `
+    let header = document.querySelector("[data-af-shell-header]");
+    if (!hasClass(header, "af-shell-header")) {
+      header = document.createElement("header");
+      header.className = "af-shell-header af-shell-header-slot";
+      header.setAttribute("aria-label", "ALLFICTION");
+      header.dataset.afShellHeader = "";
+      header.dataset.afShellSlot = "";
+      header.innerHTML = `
       <div class="af-shell-inner">
         <a class="af-shell-brand" href="../index.html">
           <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
@@ -293,7 +302,7 @@
         </a>
         <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
         <div class="af-shell-actions" data-af-shell-actions>
-          <nav class="af-shell-nav" data-af-shell-nav>
+          <nav class="af-shell-nav" aria-label="Navegación principal" data-af-shell-nav>
             <a href="../index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
             <a href="./index.html" aria-current="page"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
             <a href="../index.html#metodo"><span data-lang="es">Método</span><span data-lang="en">Method</span></a>
@@ -308,7 +317,10 @@
           </a>
         </div>
       </div>`;
-    body.prepend(header);
+      const slot = document.querySelector("[data-af-shell-slot]");
+      if (hasClass(slot, "af-shell-header-slot")) slot.replaceWith(header);
+      else body.prepend(header);
+    }
 
     const toggle = header.querySelector("[data-af-shell-toggle]");
     const menu = header.querySelector("[data-af-shell-actions]");
@@ -334,6 +346,7 @@
   }
 
   function buildProofStrip() {
+    if (hasClass(document.querySelector(".af-proof-strip"), "af-proof-strip")) return;
     const items = proofByPage[pageName] || proofByPage["index.html"];
     const strip = document.createElement("section");
     strip.className = "af-proof-strip";

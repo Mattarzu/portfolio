@@ -187,7 +187,31 @@
   </head>
 
   <body>
-    <header class="site-header">
+    <header class="af-shell-header af-shell-header-slot" data-af-shell-header data-af-shell-slot aria-label="ALLFICTION">
+      <div class="af-shell-inner">
+        <a class="af-shell-brand" href="../index.html">
+          <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
+          <span><strong>ALLFICTION</strong><small>SOFTWARE</small></span>
+        </a>
+        <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
+        <div class="af-shell-actions" data-af-shell-actions>
+          <nav class="af-shell-nav" aria-label="Navegación principal" data-af-shell-nav>
+            <a href="../index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+            <a href="./index.html" aria-current="page"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
+            <a href="../index.html#metodo"><span data-lang="es">Método</span><span data-lang="en">Method</span></a>
+            <a href="../index.html#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+          </nav>
+          <div class="af-shell-language" role="group" data-af-language-group>
+            <button type="button" data-af-language="es-AR" aria-pressed="true">ES</button>
+            <button type="button" data-af-language="en-GB" aria-pressed="false">EN</button>
+          </div>
+          <a class="af-shell-cta" href="../index.html#contacto">
+            <span data-lang="es">Trabajemos juntos</span><span data-lang="en">Let’s work together</span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <header class="site-header" aria-label="Ficha">
       <div class="container nav">
         <a class="brand" href="../index.html#inicio">ALLFICTION SOFTWARE</a>
 
@@ -195,7 +219,7 @@
           Menú
         </button>
 
-        <nav id="main-nav" class="nav-links" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.aria">
+        <nav id="main-nav" class="nav-links" aria-label="Navegación de la ficha" data-i18n-attr="aria-label:nav.aria">
           <a href="../index.html#inicio" data-i18n="nav.home">Inicio</a>
           <a href="../index.html#sobre-mi" data-i18n="nav.about">Sobre mí</a>
           <a href="../index.html#metodo" data-i18n="nav.method">Método</a>
@@ -213,6 +237,24 @@
       </div>
     </header>
 
+        <section class="af-proof-strip" aria-label="Evidencia del proyecto">
+      <div class="af-proof-item">
+        <strong><span data-lang="es">Local-first</span><span data-lang="en">Local-first</span></strong>
+        <span><span data-lang="es">sin API por defecto</span><span data-lang="en">no API by default</span></span>
+      </div>
+      <div class="af-proof-item">
+        <strong><span data-lang="es">5 rutas</span><span data-lang="en">5 routes</span></strong>
+        <span><span data-lang="es">local · dqwen · kqwen · cloud · auto</span><span data-lang="en">local · dqwen · kqwen · cloud · auto</span></span>
+      </div>
+      <div class="af-proof-item">
+        <strong><span data-lang="es">Budget</span><span data-lang="en">Budget</span></strong>
+        <span><span data-lang="es">control diario explícito</span><span data-lang="en">explicit daily control</span></span>
+      </div>
+      <div class="af-proof-item">
+        <strong><span data-lang="es">Trace</span><span data-lang="en">Trace</span></strong>
+        <span><span data-lang="es">routing verificable</span><span data-lang="en">verifiable routing</span></span>
+      </div>
+    </section>
     <main>
       <section class="project-detail-hero container">
         <a class="back-link" href="./index.html" data-i18n="project.back">← Volver a proyectos</a>

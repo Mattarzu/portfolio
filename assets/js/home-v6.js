@@ -12,12 +12,12 @@
 
   const setText = (selector, value) => {
     const node = document.querySelector(selector);
-    if (node) node.textContent = value;
+    if (node && node.textContent !== value) node.textContent = value;
   };
 
   const setHTML = (selector, value) => {
     const node = document.querySelector(selector);
-    if (node) node.innerHTML = value;
+    if (node && node.innerHTML !== value) node.innerHTML = value;
   };
 
   const bilingual = (es, en) =>

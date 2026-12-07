@@ -83,12 +83,36 @@
     <link rel="stylesheet" href="../assets/css/risk-factor-demo.css" />
   </head>
   <body>
+    <header class="af-shell-header af-shell-header-slot" data-af-shell-header data-af-shell-slot aria-label="ALLFICTION">
+      <div class="af-shell-inner">
+        <a class="af-shell-brand" href="../index.html">
+          <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
+          <span><strong>ALLFICTION</strong><small>SOFTWARE</small></span>
+        </a>
+        <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
+        <div class="af-shell-actions" data-af-shell-actions>
+          <nav class="af-shell-nav" aria-label="Navegación principal" data-af-shell-nav>
+            <a href="../index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+            <a href="./index.html" aria-current="page"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
+            <a href="../index.html#metodo"><span data-lang="es">Método</span><span data-lang="en">Method</span></a>
+            <a href="../index.html#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+          </nav>
+          <div class="af-shell-language" role="group" data-af-language-group>
+            <button type="button" data-af-language="es-AR" aria-pressed="true">ES</button>
+            <button type="button" data-af-language="en-GB" aria-pressed="false">EN</button>
+          </div>
+          <a class="af-shell-cta" href="../index.html#contacto">
+            <span data-lang="es">Trabajemos juntos</span><span data-lang="en">Let’s work together</span>
+          </a>
+        </div>
+      </div>
+    </header>
     <a class="skip-link" href="#contenido">
       <span data-lang="es">Saltar al contenido</span>
       <span data-lang="en">Skip to content</span>
     </a>
 
-    <header class="site-header">
+    <header class="site-header" aria-label="Ficha">
       <div class="container header-inner">
         <a class="brand" href="../index.html" aria-label="ALLFICTION Software — inicio">
           <span class="brand-mark" aria-hidden="true">AF</span>
@@ -96,7 +120,7 @@
         </a>
 
         <div class="nav-shell">
-          <nav class="nav-links" aria-label="Navegación principal" data-nav>
+          <nav class="nav-links" aria-label="Navegación de la ficha" data-nav>
             <a href="../index.html">
               <span data-lang="es">Inicio</span>
               <span data-lang="en">Home</span>
@@ -135,6 +159,24 @@
       </div>
     </header>
 
+        <section class="af-proof-strip" aria-label="Evidencia del proyecto">
+      <div class="af-proof-item">
+        <strong><span data-lang="es">Histórico</span><span data-lang="en">Historical</span></strong>
+        <span><span data-lang="es">probes públicos retirados</span><span data-lang="en">public probes removed</span></span>
+      </div>
+      <div class="af-proof-item">
+        <strong><span data-lang="es">12 + 2</span><span data-lang="en">12 + 2</span></strong>
+        <span><span data-lang="es">tests de integración y E2E</span><span data-lang="en">integration and E2E tests</span></span>
+      </div>
+      <div class="af-proof-item">
+        <strong><span data-lang="es">≈320 MiB</span><span data-lang="en">≈320 MiB</span></strong>
+        <span><span data-lang="es">stack observado en reposo</span><span data-lang="en">observed idle stack</span></span>
+      </div>
+      <div class="af-proof-item">
+        <strong><span data-lang="es">Auditable</span><span data-lang="en">Auditable</span></strong>
+        <span><span data-lang="es">idempotencia + ledger</span><span data-lang="en">idempotency + ledger</span></span>
+      </div>
+    </section>
     <main id="contenido">
       <section class="container case-hero">
         <div>

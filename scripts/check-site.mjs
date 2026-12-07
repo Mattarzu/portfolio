@@ -143,6 +143,20 @@ for (const path of cohesivePages) {
   }
 }
 
+const shellCss = readFileSync(join(root, "assets/css/portfolio-shell.css"), "utf8");
+const shellSlotRule = shellCss.match(/\.af-shell-header-slot\s*\{[^}]*\}/);
+if (!shellSlotRule || !/min-height:\s*76px/.test(shellSlotRule[0])) {
+  report("assets/css/portfolio-shell.css: el placeholder .af-shell-header-slot debe reservar min-height: 76px");
+}
+
+for (const htmlPath of collectFiles(root, ".html")) {
+  const html = readFileSync(htmlPath, "utf8");
+  if (!html.includes("portfolio-shell.js")) continue;
+  if (!html.includes("af-shell-header-slot")) {
+    report(`${relative(root, htmlPath)}: falta el placeholder af-shell-header-slot del header del shell`);
+  }
+}
+
 const manifest = JSON.parse(readFileSync(join(root, "site.webmanifest"), "utf8"));
 if (manifest.start_url !== "/" || manifest.scope !== "/") {
   report("site.webmanifest: start_url y scope deben apuntar a /");
