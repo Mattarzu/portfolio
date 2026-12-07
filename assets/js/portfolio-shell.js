@@ -291,6 +291,7 @@
     if (!hasClass(header, "af-shell-header")) {
       header = document.createElement("header");
       header.className = "af-shell-header af-shell-header-slot";
+      header.setAttribute("aria-label", "ALLFICTION");
       header.dataset.afShellHeader = "";
       header.dataset.afShellSlot = "";
       header.innerHTML = `
@@ -301,7 +302,7 @@
         </a>
         <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
         <div class="af-shell-actions" data-af-shell-actions>
-          <nav class="af-shell-nav" data-af-shell-nav>
+          <nav class="af-shell-nav" aria-label="Navegación principal" data-af-shell-nav>
             <a href="../index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
             <a href="./index.html" aria-current="page"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
             <a href="../index.html#metodo"><span data-lang="es">Método</span><span data-lang="en">Method</span></a>
