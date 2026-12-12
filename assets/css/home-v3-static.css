@@ -1,0 +1,40 @@
+/* Loaded only when JavaScript is off. Project evidence stays visible. */
+html[lang="es-AR"] [data-lang="en"],
+.language-switch,
+[data-ai-open],
+.nav-toggle,
+.intelligence-section,
+[data-contact-form] {
+  display: none !important;
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (max-width: 1060px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .main-nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+
+  .main-nav a {
+    padding: 0.45rem;
+  }
+}
