@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, symlinkSync, truncateSync } from 'node:fs';
 import { join } from 'node:path';
@@ -98,4 +100,93 @@ test('64 MiB exact accepted, one byte over total rejected', t => {
   assert.equal(JSON.parse(record(root, source)).files.reduce((n, f) => n + f.size, 0), 64 << 20);
   writeFileSync(join(assets, 'extra.txt'), 'a');
   assert.throws(() => record(root, source), /size_or_count_limit/);
+});
+
+function seal(f) {
+  const bytes = record(f.root, source);
+  writeFileSync(f.manifest, bytes);
+  return hash(bytes);
+}
+function details(f, pin, rc = 1) {
+  const cli = fileURLToPath(new URL('./preview.mjs', import.meta.url));
+  const result = spawnSync(process.execPath, [cli, 'verify-details', f.root, f.manifest,
+    ...(pin === undefined ? [] : [pin])], {encoding: 'utf8', timeout: 2500});
+  assert.ifError(result.error);
+  assert.equal(result.status, rc, 'verify-details CLI exit code: ' + result.stderr);
+  assert.equal(result.stderr, '');
+  return {bytes: result.stdout, payload: JSON.parse(result.stdout)};
+}
+const result = (patch = {}) => ({verdict: 'MISMATCH', complete: true, added: [],
+  removed: [], changed: [], out_of_scope_count: 0, reason: null, ...patch});
+
+test('details distinguish changed bytes from an excluded directory without walking it', t => {
+  const f = fixture(t), subject = join(f.root, 'index.html');
+  writeFileSync(subject, 'a');
+  const pin = seal(f);
+  writeFileSync(subject, 'b');
+  assert.deepEqual(details(f, pin).payload, result({changed: ['index.html']}));
+  writeFileSync(subject, 'a');
+  mkdirSync(join(f.root, 'excluded-canary'));
+  // A symlink inside the excluded directory would abort if the walker entered it.
+  symlinkSync(f.manifest, join(f.root, 'excluded-canary', 'hidden-link'));
+  const checked = details(f, pin);
+  assert.deepEqual(checked.payload, result({out_of_scope_count: 1}));
+  assert.doesNotMatch(checked.bytes, /excluded-canary|hidden-link/);
+  assert.equal(verify(f.root, f.manifest, pin), 'MISMATCH');
+  assert.throws(() => record(f.root, source), /extra_path/);
+  mkdirSync(join(f.root, 'assets'));
+  writeFileSync(join(f.root, 'assets', 'extra.svg'), 'fixture');
+  assert.deepEqual(details(f, pin).payload, result({added: ['assets/extra.svg'], out_of_scope_count: 1}));
+});
+
+test('details distinguish removals and modifications with deterministic bytes', t => {
+  const a = fixture(t), b = fixture(t);
+  const docs = ['index.html', '404.html', 'main.js'];
+  let baseline;
+  for (const [f, ordered] of [[a, docs], [b, docs.toReversed()]]) {
+    for (const name of ordered) writeFileSync(join(f.root, name), name);
+    const pin = seal(f);
+    rmSync(join(f.root, 'main.js'));
+    for (const name of ordered.filter(name => name !== 'main.js')) writeFileSync(join(f.root, name), 'changed');
+    const got = details(f, pin);
+    assert.deepEqual(got.payload, result({removed: ['main.js'], changed: ['404.html', 'index.html']}));
+    if (baseline === undefined) baseline = got.bytes;
+    else assert.equal(got.bytes, baseline);
+  }
+});
+
+test('details requires a matching pin and returns before inspecting the tree when it differs', t => {
+  const f = fixture(t);
+  writeFileSync(join(f.root, 'index.html'), 'fixture');
+  const pin = seal(f);
+  assert.deepEqual(details(f, pin, 0).payload, result({verdict: 'MATCH'}));
+  assert.deepEqual(details(f, undefined, 3).payload, result({verdict: 'UNANCHORED'}));
+  rmSync(f.root, {recursive: true});
+  const wrong = '9'.repeat(64);
+  assert.notEqual(wrong, pin);
+  assert.deepEqual(details(f, wrong).payload, result({complete: false,
+    out_of_scope_count: null, reason: 'pin_mismatch'}));
+  assert.deepEqual(details(f, pin).payload, result({complete: false,
+    out_of_scope_count: null, reason: 'tree_unreadable'}));
+});
+
+test('details does not report partial success for non-regular entries or bounds', t => {
+  const f = fixture(t), subject = join(f.root, 'index.html');
+  writeFileSync(subject, 'fixture');
+  const pin = seal(f);
+  symlinkSync(f.manifest, join(f.root, 'synthetic-canary'));
+  const unsafe = details(f, pin);
+  assert.deepEqual(unsafe.payload, result({complete: false,
+    out_of_scope_count: null, reason: 'non_regular_entry'}));
+  assert.doesNotMatch(unsafe.bytes, /synthetic-canary/);
+  rmSync(join(f.root, 'synthetic-canary'));
+  const pipe = join(f.root, 'fixture-pipe');
+  const fifo = spawnSync('mkfifo', [pipe], {encoding: 'utf8', timeout: 2000});
+  assert.equal(fifo.status, 0, fifo.stderr);
+  assert.deepEqual(details(f, pin).payload, result({complete: false,
+    out_of_scope_count: null, reason: 'non_regular_entry'}));
+  rmSync(pipe);
+  truncateSync(subject, (8 << 20) + 1);
+  assert.deepEqual(details(f, pin).payload, result({complete: false,
+    out_of_scope_count: null, reason: 'size_or_count_limit'}));
 });

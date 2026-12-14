@@ -15,3 +15,20 @@ Exit codes: 0 MATCH with pin; 1 MISMATCH for a valid manifest not matching the p
 ```sh
 node --test tools/preview-evidence/*.test.mjs
 ```
+
+### Diagnóstico opcional
+
+    node tools/preview-evidence/preview.mjs verify-details ROOT MANIFEST [PIN]
+
+Este modo no reemplaza `verify`. Devuelve una línea JSON: `verdict`,
+`complete`, `added`, `removed`, `changed`, `out_of_scope_count` y
+`reason`. Si termina el escaneo, las rutas permitidas se ordenan y las
+entradas no permitidas se cuentan sin incluir sus nombres ni entrar en
+directorios excluidos. No copia el contenido. Un extra también da MISMATCH.
+
+Con pin incorrecto, no se inspecciona el árbol. Una lectura abortada da
+MISMATCH con `complete: false`, listas vacías, recuento nulo y motivo fijo;
+no significa que el árbol no tenga diferencias. Con manifiesto válido y
+árbol idéntico pero sin pin devuelve UNANCHORED, nunca MATCH. Códigos:
+MATCH 0, MISMATCH 1, error de entrada 2, UNANCHORED 3. Se conservan el
+formato v1, los límites y la salida original de `record` y `verify`.
