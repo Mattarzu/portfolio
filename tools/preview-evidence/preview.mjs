@@ -40,11 +40,10 @@ function regularBytes(path, expected, limit) {
   }
 }
 
-export function record(root, sourceSha) {
-  if (typeof sourceSha !== 'string' || !gitSha.test(sourceSha)) fail('source_sha_invalid');
+function scanPreview(root, countExtras) {
   if (!lstatSync(root).isDirectory()) fail('root_not_directory');
   const files = [];
-  let count = 0, total = 0;
+  let count = 0, total = 0, outOfScope = 0;
   function scan(dir, prefix) {
     const stream = opendirSync(dir);
     try {
@@ -56,10 +55,18 @@ export function record(root, sourceSha) {
         const path = join(dir, name);
         const stat = lstatSync(path);
         if (stat.isDirectory()) {
-          if (!prefix && !rootDirs.has(name)) fail('extra_path');
+          if (!prefix && !rootDirs.has(name)) {
+            if (!countExtras) fail('extra_path');
+            outOfScope++;
+            continue;
+          }
           scan(path, rel);
         } else if (stat.isFile()) {
-          if (!validPath(rel)) fail('extra_path');
+          if (!validPath(rel)) {
+            if (!countExtras) fail('extra_path');
+            outOfScope++;
+            continue;
+          }
           if (files.length >= maxFiles || stat.size > maxFile || total + stat.size > maxTotal) fail('size_or_count_limit');
           const bytes = regularBytes(path, stat, maxFile);
           total += bytes.length;
@@ -74,6 +81,12 @@ export function record(root, sourceSha) {
   }
   scan(root, '');
   files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+  return {files, outOfScope};
+}
+
+export function record(root, sourceSha) {
+  if (typeof sourceSha !== 'string' || !gitSha.test(sourceSha)) fail('source_sha_invalid');
+  const {files} = scanPreview(root, false);
   return encode({schema, sourceSha, files});
 }
 
@@ -94,28 +107,65 @@ function parseManifest(bytes) {
   return m;
 }
 
-export function verify(root, manifest, pin) {
+function readAnchor(root, manifest, pin) {
   if (pin !== undefined && (typeof pin !== 'string' || !sha256.test(pin))) fail('pin_invalid');
   if (resolve(manifest) === resolve(root) || resolve(manifest).startsWith(resolve(root) + '/')) fail('manifest_inside_preview');
   const bytes = regularBytes(manifest, lstatSync(manifest), maxManifest);
-  const m = parseManifest(bytes);
-  if (pin !== undefined && hash(bytes) !== pin) return 'MISMATCH';
+  return {bytes, manifest: parseManifest(bytes), pinMatches: pin === undefined || hash(bytes) === pin};
+}
+
+export function verify(root, manifest, pin) {
+  const {bytes, manifest: m, pinMatches} = readAnchor(root, manifest, pin);
+  if (!pinMatches) return 'MISMATCH';
   let actual;
   try { actual = record(root, m.sourceSha); } catch { return 'MISMATCH'; }
   if (!bytes.equals(Buffer.from(actual))) return 'MISMATCH';
   return pin === undefined ? 'UNANCHORED' : 'MATCH';
 }
 
+function incomplete(reason) {
+  return {verdict: 'MISMATCH', complete: false, added: [], removed: [], changed: [],
+    out_of_scope_count: null, reason};
+}
+
+const scanReasons = new Set([
+  'root_not_directory', 'entry_limit', 'path_invalid', 'size_or_count_limit',
+  'non_regular_entry', 'file_limit_or_type', 'file_changed'
+]);
+
+export function verifyDetails(root, manifest, pin) {
+  const {manifest: reference, pinMatches} = readAnchor(root, manifest, pin);
+  if (!pinMatches) return incomplete('pin_mismatch');
+
+  let actual;
+  try { actual = scanPreview(root, true); } catch (error) {
+    return incomplete(scanReasons.has(error.message) ? error.message : 'tree_unreadable');
+  }
+
+  const expected = new Map(reference.files.map(file => [file.path, file]));
+  const found = new Map(actual.files.map(file => [file.path, file]));
+  const added = [], removed = [], changed = [];
+  for (const [path, file] of found) {
+    const before = expected.get(path);
+    if (!before) added.push(path);
+    else if (before.size !== file.size || before.sha256 !== file.sha256) changed.push(path);
+  }
+  for (const path of expected.keys()) if (!found.has(path)) removed.push(path);
+  const difference = added.length || removed.length || changed.length || actual.outOfScope;
+  return {verdict: difference ? 'MISMATCH' : pin === undefined ? 'UNANCHORED' : 'MATCH',
+    complete: true, added, removed, changed, out_of_scope_count: actual.outOfScope, reason: null};
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [mode, root, input, pin, ...extra] = process.argv.slice(2);
   try {
-    if (!root || !input || extra.length || !['record', 'verify'].includes(mode) ||
+    if (!root || !input || extra.length || !['record', 'verify', 'verify-details'].includes(mode) ||
         (mode === 'record' && pin !== undefined)) fail('usage');
     if (mode === 'record') process.stdout.write(record(root, input));
     else {
-      const result = verify(root, input, pin);
-      console.log(result);
-      process.exitCode = {MATCH: 0, MISMATCH: 1, UNANCHORED: 3}[result];
+      const result = mode === 'verify' ? verify(root, input, pin) : verifyDetails(root, input, pin);
+      console.log(mode === 'verify' ? result : JSON.stringify(result));
+      process.exitCode = {MATCH: 0, MISMATCH: 1, UNANCHORED: 3}[mode === 'verify' ? result : result.verdict];
     }
   } catch (error) {
     console.error('INVALID:', error.code ?? error.message);
