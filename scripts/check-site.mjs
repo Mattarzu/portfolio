@@ -1,3 +1,4 @@
+import { legacy404References } from "./prepare-pages-output.mjs";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 
@@ -20,7 +21,11 @@ function report(message) {
 }
 
 function publicPathToFile(urlPath, htmlPath) {
-  const clean = decodeURIComponent(urlPath.split("#")[0].split("?")[0]);
+  // Only the source 404 has the GitHub project-site mount prefix.
+  const mapped = htmlPath === join(root, "404.html") && legacy404References.includes(urlPath)
+    ? urlPath.slice("/portfolio".length)
+    : urlPath;
+  const clean = decodeURIComponent(mapped.split("#")[0].split("?")[0]);
   if (!clean) return null;
 
   const absolute = clean.startsWith("/")
