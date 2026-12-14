@@ -68,7 +68,12 @@
       return normalizeLanguage(urlLanguage);
     }
 
-    const savedLanguage = localStorage.getItem(STORAGE_KEY);
+    let savedLanguage;
+    try {
+      savedLanguage = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Storage can be denied even when the browser exposes the property.
+    }
 
     if (savedLanguage) {
       return normalizeLanguage(savedLanguage);
@@ -189,7 +194,11 @@
     });
 
     setMeta(dictionary, fallbackDictionary);
-    localStorage.setItem(STORAGE_KEY, nextLanguage);
+    try {
+      localStorage.setItem(STORAGE_KEY, nextLanguage);
+    } catch {
+      // Persisting the language is optional; the current page still uses it.
+    }
 
     if (shouldSyncUrl) {
       syncUrl(nextLanguage);
