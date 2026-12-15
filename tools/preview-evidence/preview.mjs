@@ -156,19 +156,33 @@ export function verifyDetails(root, manifest, pin) {
     complete: true, added, removed, changed, out_of_scope_count: actual.outOfScope, reason: null};
 }
 
+const HELP = [
+  'Usage:',
+  '  node tools/preview-evidence/preview.mjs record PREVIEW SOURCE_COMMIT',
+  '  node tools/preview-evidence/preview.mjs verify PREVIEW MANIFEST [PIN]',
+  '  node tools/preview-evidence/preview.mjs verify-details ROOT MANIFEST [PIN]',
+  '',
+].join('\n');
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [mode, root, input, pin, ...extra] = process.argv.slice(2);
-  try {
-    if (!root || !input || extra.length || !['record', 'verify', 'verify-details'].includes(mode) ||
-        (mode === 'record' && pin !== undefined)) fail('usage');
-    if (mode === 'record') process.stdout.write(record(root, input));
-    else {
-      const result = mode === 'verify' ? verify(root, input, pin) : verifyDetails(root, input, pin);
-      console.log(mode === 'verify' ? result : JSON.stringify(result));
-      process.exitCode = {MATCH: 0, MISMATCH: 1, UNANCHORED: 3}[mode === 'verify' ? result : result.verdict];
+  const argv = process.argv.slice(2);
+  if (argv.length === 1 && (argv[0] === '--help' || argv[0] === '-h')) {
+    process.stdout.write(HELP);
+    process.exitCode = 0;
+  } else {
+    const [mode, root, input, pin, ...extra] = argv;
+    try {
+      if (!root || !input || extra.length || !['record', 'verify', 'verify-details'].includes(mode) ||
+          (mode === 'record' && pin !== undefined)) fail('usage');
+      if (mode === 'record') process.stdout.write(record(root, input));
+      else {
+        const result = mode === 'verify' ? verify(root, input, pin) : verifyDetails(root, input, pin);
+        console.log(mode === 'verify' ? result : JSON.stringify(result));
+        process.exitCode = {MATCH: 0, MISMATCH: 1, UNANCHORED: 3}[mode === 'verify' ? result : result.verdict];
+      }
+    } catch (error) {
+      console.error('INVALID:', error.code ?? error.message);
+      process.exitCode = 2;
     }
-  } catch (error) {
-    console.error('INVALID:', error.code ?? error.message);
-    process.exitCode = 2;
   }
 }
