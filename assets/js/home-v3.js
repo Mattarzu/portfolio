@@ -285,7 +285,7 @@
       es:
         "ALLFICTION trabaja la IA como sistema, no como una llamada aislada. PolyLLM Router prioriza modelos locales y habilita cloud solo cuando hace falta, con rutas explícitas, presupuesto y trazabilidad. También hay experiencia en OCR, asistentes, entrenamiento LoRA y automatización con agentes.",
       en:
-        "ALLFICTION treats AI as a system rather than an isolated API call. PolyLLM Router prioritises local models and enables cloud only when needed, with explicit routes, budget controls and traceability. The portfolio also covers OCR, assistants, LoRA training and agent automation.",
+        "ALLFICTION treats AI as a system rather than an isolated API call. PolyLLM Router prioritises local models and enables cloud only when needed, with explicit routes, budget controls and traceability. Other experiments cover OCR, assistants, LoRA training and agent automation.",
       cta: { es: "Ver PolyLLM Router", en: "View PolyLLM Router", href: "./projects/router-llm.html" },
     },
     {
@@ -302,9 +302,9 @@
         "infraestructura",
       ],
       es:
-        "El portfolio público está en Cloudflare Pages. Qivox y Crypto Risk se operaron en AWS; esas demos y sus probes públicos ya no están en línea. El contacto sigue en el Worker de Cloudflare.",
+        "La portada del laboratorio tiene una copia en Cloudflare Pages y otra en GitHub Pages. Qivox y Crypto Risk se operaron en AWS; esas demos y sus probes públicos ya no están en línea. El contacto sigue en el Worker de Cloudflare.",
       en:
-        "The public portfolio is on Cloudflare Pages. Qivox and Crypto Risk were operated on AWS; those demos and their public probes are no longer online. Contact still runs on the Cloudflare Worker.",
+        "The lab’s site has a Cloudflare Pages copy and a GitHub Pages copy. Qivox and Crypto Risk were operated on AWS; those demos and their public probes are no longer online. Contact still runs on the Cloudflare Worker.",
       cta: { es: "Abrir caso técnico", en: "Open technical case", href: "./projects/crypto-risk-engine.html" },
     },
     {
@@ -380,10 +380,10 @@
         "hire",
       ],
       es:
-        "Matt puede ayudarte a convertir un proceso manual o una idea ambigua en un sistema verificable. El primer paso sería identificar usuario, frecuencia, datos, integraciones, riesgo y una entrega mínima demostrable. Si compartís el contexto por email o LinkedIn, puede evaluarlo sin venderte una arquitectura antes de entender el problema.",
+        "Para probar una automatización en chico, elegí una tarea repetida y guardá una entrada de ejemplo. Anotá el resultado manual y comparalo con la primera corrida. Si falla, anotá el paso exacto; eso sirve más que elegir el stack de entrada.",
       en:
-        "Matt can help turn a manual process or ambiguous idea into a verifiable system. The first step is identifying the user, frequency, data, integrations, risk and a minimum demonstrable delivery. Share the context by email or LinkedIn so it can be evaluated before prescribing an architecture.",
-      cta: { es: "Contactar a Matt", en: "Contact Matt", href: "mailto:matiasezequielarzu@gmail.com" },
+        "To try an automation on a small scale, pick a repeated task and keep one example input. Record the manual result and compare it with the first run. If it fails, note the exact step; that tells you more than picking a stack up front.",
+      cta: { es: "Ver notas de prueba", en: "See testing notes", href: "#metodo" },
     },
   ];
 
@@ -406,8 +406,8 @@
     if (!best) {
       return {
         reply: localized(
-          "Puedo responder sobre Crypto Risk Engine, Qivox/ERGO, PolyLLM Router, backend, IA aplicada, infraestructura, seguridad o la forma de trabajo. Probá preguntarme qué proyecto demuestra mejor una capacidad concreta.",
-          "I can answer questions about Crypto Risk Engine, Qivox/ERGO, PolyLLM Router, backend, applied AI, infrastructure, security or the working method. Try asking which project best demonstrates a specific capability.",
+          "Puedo responder sobre Crypto Risk Engine, Qivox/ERGO, PolyLLM Router, backend, IA aplicada, infraestructura, seguridad o la forma de trabajo. Probá preguntarme cómo funciona un proyecto o qué se pudo comprobar.",
+          "I can answer questions about Crypto Risk Engine, Qivox/ERGO, PolyLLM Router, backend, applied AI, infrastructure, security or the working method. Try asking how a project works or what was tested.",
         ),
         cta: { label: localized("Ver proyectos", "View projects"), href: "#trabajo" },
       };

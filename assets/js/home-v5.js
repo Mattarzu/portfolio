@@ -136,8 +136,8 @@
       if (heading) {
         const es = heading.querySelector("[data-lang='es']");
         const en = heading.querySelector("[data-lang='en']");
-        if (es) es.innerHTML = "Profundidad técnica.<br><em>Sin silos.</em>";
-        if (en) en.innerHTML = "Technical depth.<br><em>Without silos.</em>";
+        if (es) es.innerHTML = "Qué estoy<br><em>probando.</em>";
+        if (en) en.innerHTML = "What I’m<br><em>testing.</em>";
       }
     }
 
@@ -147,16 +147,16 @@
       if (heading) {
         const es = heading.querySelector("[data-lang='es']");
         const en = heading.querySelector("[data-lang='en']");
-        if (es) es.innerHTML = "¿Tenés algo difícil<br><em>para construir?</em>";
-        if (en) en.innerHTML = "Have something difficult<br><em>to build?</em>";
+        if (es) es.innerHTML = "¿Probaste algo<br><em>del laboratorio?</em>";
+        if (en) en.innerHTML = "Tried something<br><em>from the lab?</em>";
       }
 
       const sideCopy = contact.querySelector(".contact-side > p");
       if (sideCopy) {
         const es = sideCopy.querySelector("[data-lang='es']");
         const en = sideCopy.querySelector("[data-lang='en']");
-        if (es) es.textContent = "Contame el objetivo y la restricción principal. Lo convertimos en arquitectura, producto y una ruta verificable a producción.";
-        if (en) en.textContent = "Share the goal and the main constraint. We turn it into architecture, product and a verifiable path to production.";
+        if (es) es.textContent = "Contame qué probaste o qué se rompió. Con el nombre de la demo y dos pasos para repetirlo alcanza.";
+        if (en) en.textContent = "Tell me what you tried or what broke. The demo name and two steps to reproduce it are enough.";
       }
     }
 

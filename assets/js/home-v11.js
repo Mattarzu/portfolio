@@ -253,8 +253,8 @@
       );
       modeLabel.textContent = copy("AF Agent · esperando contexto", "AF Agent · awaiting context");
       input.placeholder = copy(
-        "Ej.: necesito una web para mostrar servicios y recibir consultas…",
-        "Example: I need a website to present services and receive enquiries…",
+        "Ej.: quiero probar una demo que ordene notas sin mandar datos a la nube…",
+        "Example: I want to test a demo that organises notes without sending them to the cloud…",
       );
       window.setTimeout(() => input.focus({ preventScroll: true }), 50);
     }
@@ -392,8 +392,8 @@
     document.addEventListener("allfiction:language", () => {
       if (awaitingIdea) {
         input.placeholder = copy(
-          "Ej.: necesito una web para mostrar servicios y recibir consultas…",
-          "Example: I need a website to present services and receive enquiries…",
+          "Ej.: quiero probar una demo que ordene notas sin mandar datos a la nube…",
+          "Example: I want to test a demo that organises notes without sending them to the cloud…",
         );
       }
     });

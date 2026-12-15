@@ -1,7 +1,7 @@
-# ALLFICTION Software Portfolio
+# ALLFICTION Labs
 
-Portfolio estático orientado a evidencia técnica: productos full stack, IA aplicada,
-automatización, infraestructura y sistemas reales en producción.
+Laboratorio de software de Matías Mercado: demos para probar, experimentos,
+casos históricos y notas sobre cómo se construyeron.
 
 La portada V3 incorpora AF Intelligence, un asistente híbrido con recuperación de
 contexto verificado, IA generativa real, enlaces de evidencia y fallback guiado.
