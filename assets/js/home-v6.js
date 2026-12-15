@@ -67,20 +67,20 @@
     // What we build: explain problem classes rather than sell capabilities.
     setHTML(
       ".v5-build-intro .overline",
-      `03 / ${bilingual("Lo que hacemos", "What we do")}`,
+      `03 / ${bilingual("Piezas del laboratorio", "Parts of the lab")}`,
     );
     setHTML(
       ".v5-build-intro h2",
       bilingual(
-        "Problemas que sabemos<br><em>resolver.</em>",
-        "Problems we know<br><em>how to solve.</em>",
+        "Herramientas que<br><em>estoy probando.</em>",
+        "Tools I’m<br><em>trying out.</em>",
       ),
     );
     setHTML(
       ".v5-build-intro > p",
       bilingual(
-        "A veces hace falta una API. Otras, visión, 3D, una cola de trabajos o una PWA. Elegimos la pieza por el problema, no al revés.",
-        "Sometimes the answer is an API. Other times it is vision, 3D, a job queue or a PWA. We choose the piece for the problem, not the other way around.",
+        "Una API, OCR, una escena 3D o una cola de trabajos: cada prueba parte de algo concreto que quiero entender.",
+        "An API, OCR, a 3D scene or a job queue: each test starts with something specific I want to understand.",
       ),
     );
     const buildIndex = document.querySelector(".v5-build-index small");
@@ -171,13 +171,13 @@
     // Principle: specific enough that it could only belong to this portfolio.
     setHTML(
       ".v5-statement .overline",
-      bilingual("ALLFICTION / CÓMO TRABAJAMOS", "ALLFICTION / HOW WE WORK"),
+      bilingual("ALLFICTION LABS / BITÁCORA", "ALLFICTION LABS / NOTEBOOK"),
     );
     setHTML(
       ".v5-statement h2",
       bilingual(
-        "No usamos la misma receta<br><em>para todo.</em>",
-        "We do not use the same recipe<br><em>for everything.</em>",
+        "La prueba cambia<br><em>con el problema.</em>",
+        "The test changes<br><em>with the problem.</em>",
       ),
     );
     setHTML(
@@ -191,28 +191,28 @@
     // Technical section and contact.
     setHTML(
       "#capacidades .section-heading h2 [data-lang='es']",
-      "Del navegador<br><em>al servidor.</em>",
+      "Qué estoy<br><em>probando.</em>",
     );
     setHTML(
       "#capacidades .section-heading h2 [data-lang='en']",
-      "From the browser<br><em>to the server.</em>",
+      "What I’m<br><em>testing.</em>",
     );
 
     setHTML(
       "#contacto h2 [data-lang='es']",
-      "Contame qué querés<br><em>hacer.</em>",
+      "¿Probaste algo<br><em>del laboratorio?</em>",
     );
     setHTML(
       "#contacto h2 [data-lang='en']",
-      "Tell me what you want<br><em>to make.</em>",
+      "Tried something<br><em>from the lab?</em>",
     );
     setText(
       "#contacto .contact-side > p [data-lang='es']",
-      "Con el objetivo, quién lo va a usar y qué restricción importa, alcanza para empezar. El resto se diseña.",
+      "Contame qué probaste, qué no entendiste o qué se rompió. Si fue un bug, pasame la demo y dos pasos para repetirlo.",
     );
     setText(
       "#contacto .contact-side > p [data-lang='en']",
-      "The goal, who will use it and the constraint that matters are enough to start. The rest can be designed.",
+      "Tell me what you tried, what wasn’t clear or what broke. For a bug, send the demo name and two steps to reproduce it.",
     );
   });
 })();

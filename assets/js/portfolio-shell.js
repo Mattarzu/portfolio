@@ -59,7 +59,7 @@
 
   const ergoTranslations = new Map(Object.entries({
     "← Volver a proyectos": "← Back to projects",
-    "ALLFICTION Software · Proyecto publicado": "ALLFICTION Software · Published project",
+    "ALLFICTION Labs · Proyecto publicado": "ALLFICTION Labs · Published project",
     "ERGO CLUB / ERGO V2": "ERGO CLUB / ERGO V2",
     "Gestión integral para gimnasios.": "End-to-end gym management.",
     "Plataforma web/PWA para administrar socios, membresías, pagos, staff, sedes, actividades y operaciones en tiempo real. La aplicación integra experiencia mobile para socios, panel de gestión para staff y flujos operativos multi-sede.": "A web/PWA platform for managing members, memberships, payments, staff, locations, activities and real-time operations. The application integrates a member mobile experience, a staff management panel and multi-site operational flows.",
@@ -71,7 +71,7 @@
     "Deploy": "Deployment",
     "Frontend y API desplegados bajo infraestructura ALLFICTION con HTTPS y reverse proxy. El frontend se sirve con nginx y la API Node/Express opera bajo un endpoint independiente.": "Frontend and API deployed under ALLFICTION infrastructure with HTTPS and reverse proxy. The frontend is served with nginx and the Node/Express API runs on an independent endpoint.",
     "Vista del producto": "Product preview",
-    "Captura real del despliegue público de ERGO CLUB, integrado como proyecto dentro de ALLFICTION Software.": "Real capture of the public ERGO CLUB deployment, integrated into the ALLFICTION Software portfolio.",
+    "Captura real del despliegue público de ERGO CLUB, integrado como proyecto dentro de ALLFICTION Labs.": "Real capture of the public ERGO CLUB deployment, documented in ALLFICTION Labs.",
     "Qué resuelve": "What it solves",
     "Experiencia de socios": "Member experience",
     "Acceso para socios desde celular vía PWA con consulta de planes, actividades y navegación responsive.": "Mobile access for members via PWA with plan details, activities and responsive navigation.",
@@ -133,7 +133,7 @@
     "Evolución del producto": "Product evolution",
     "El sistema está preparado para seguir creciendo con más módulos de gestión, reportes, automatizaciones, métricas y administración multi-sede.": "The system is prepared to grow with more management modules, reports, automation, metrics and multi-site administration.",
     "Stack técnico": "Technical stack",
-    "Proyecto full stack desarrollado como producto independiente dentro del ecosistema ALLFICTION Software.": "A full-stack project developed as an independent product within the ALLFICTION Software ecosystem.",
+    "Proyecto full stack desarrollado como producto independiente dentro del ecosistema ALLFICTION Labs.": "A full-stack project developed as an independent product within the ALLFICTION Labs ecosystem.",
     "Tecnologías": "Technologies",
     "ERGO CLUB se mantiene aislado del portfolio para conservar deploy, base de datos, backend, secretos y evolución técnica independientes.": "ERGO CLUB remains isolated from the portfolio so deployment, database, backend, secrets and technical evolution stay independent.",
     "Resumen técnico": "Technical summary",
@@ -262,7 +262,7 @@
     const menu = document.querySelector("[data-af-shell-actions]");
     header?.querySelector(".af-shell-brand")?.setAttribute(
       "aria-label",
-      english ? "ALLFICTION Software — home" : "ALLFICTION Software — inicio",
+      english ? "ALLFICTION Labs — home" : "ALLFICTION Labs — inicio",
     );
     nav?.setAttribute("aria-label", english ? "Main navigation" : "Navegación principal");
     languageGroup?.setAttribute("aria-label", english ? "Language" : "Idioma");
@@ -289,7 +289,7 @@
       <div class="af-shell-inner">
         <a class="af-shell-brand" href="../index.html">
           <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
-          <span><strong>ALLFICTION</strong><small>SOFTWARE</small></span>
+          <span><strong>ALLFICTION</strong><small>LABS</small></span>
         </a>
         <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
         <div class="af-shell-actions" data-af-shell-actions>

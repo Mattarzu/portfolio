@@ -1,4 +1,4 @@
-// Public frontend config for the ALLFICTION Software contact backend.
+// Public frontend config for the ALLFICTION Labs contact backend.
 // No secrets here. Provider and Telegram credentials live only in the backend.
 window.MMLAB_CONTACT_ENDPOINT = "https://mmlab-contact-api.mattm2.workers.dev/contact";
 window.MMLAB_AI_CHAT_ENDPOINT = "https://mmlab-contact-api.mattm2.workers.dev/ai-chat";
@@ -20,13 +20,13 @@ window.ALLFICTION_AI_ENABLED = true;
 // V8 warm yellow; V9 Automation Lab; V10 AF Agent; V11 intent routing; V12 scoped tool policy + brief context; V13 conversion handoff; V14 conversion state sync. V15 reliability gate.
 (() => {
   const v4Revision = "20261211-lab";
-  const v5Revision = "20261127-v5";
-  const v6Revision = "20261211-lab";
+  const v5Revision = "20261215-bitacora";
+  const v6Revision = "20261215-bitacora";
   const v7Revision = "20260812-v7";
   const v8Revision = "20260813-v8";
   const v9Revision = "20260815-v15b4";
   const v10Revision = "20260813-v10";
-  const v11Revision = "20260813-v14";
+  const v11Revision = "20261215-bitacora";
   const v13Revision = "20260813-v14";
   const v15Revision = "20260813-v15b1";
 

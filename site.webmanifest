@@ -1,7 +1,7 @@
 {
-  "name": "ALLFICTION Software",
+  "name": "ALLFICTION Labs",
   "short_name": "ALLFICTION",
-  "description": "Productos full stack, IA aplicada, automatización e infraestructura demostrados con sistemas reales.",
+  "description": "Demos jugables, experimentos de software y notas técnicas de ALLFICTION Labs.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
