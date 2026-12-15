@@ -3328,3 +3328,78 @@ html[lang="es-AR"] [data-lang="es"] {
   .recent-metrics b { font-size: 0.86rem; }
   .recent-metrics span { font-size: 0.58rem; }
 }
+
+.af-labs-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.af-labs-visual {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: radial-gradient(ellipse at 45% 45%, #142333, #0b1017 72%);
+}
+
+.af-labs-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.af-labs-console {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 0.875rem ui-monospace, monospace;
+  color: var(--gold-high);
+}
+
+.af-labs-copy h3 {
+  margin: 0.4rem 0;
+  font-size: clamp(1.55rem, 4vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.af-labs-copy > p:not(.recent-domain) {
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.af-labs-player {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.af-labs-player summary {
+  padding: 0.9rem 1rem;
+  color: var(--gold-high);
+  cursor: pointer;
+}
+
+.af-labs-game iframe {
+  display: block;
+  width: 100%;
+  height: clamp(490px, 78vh, 920px);
+  border: 0;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--bg);
+}
+
+@media (max-width: 650px) {
+  .af-labs-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
