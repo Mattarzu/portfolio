@@ -32,3 +32,5 @@ no significa que el árbol no tenga diferencias. Con manifiesto válido y
 árbol idéntico pero sin pin devuelve UNANCHORED, nunca MATCH. Códigos:
 MATCH 0, MISMATCH 1, error de entrada 2, UNANCHORED 3. Se conservan el
 formato v1, los límites y la salida original de `record` y `verify`.
+
+Pasá `--help` o `-h` como único argumento para ver el uso de `record`, `verify` y `verify-details`.
