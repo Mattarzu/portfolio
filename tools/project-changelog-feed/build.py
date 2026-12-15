@@ -136,6 +136,11 @@ def build(manifest, catalog):
 
 
 def main(argv):
+    if len(argv) == 1 and argv[0] in ("--help", "-h"):
+        print("Uso: python3 tools/project-changelog-feed/build.py MANIFEST CATALOGO\n"
+              "  MANIFEST   JSON con entradas del changelog.\n"
+              "  CATALOGO   JSON con los slugs de proyectos permitidos.")
+        return 0
     try:
         if len(argv) != 2:
             raise Invalid("usage")

@@ -15,3 +15,5 @@ Se incluyen sólo aprobadas con slug conocido. Las fechas son editoriales;
 no se usa reloj, Git ni sitemap. Éxito: XML en stdout. Entrada inválida:
 exit 2, motivo fijo en stderr y stdout vacío. No hay red, escritura de
 feed ni autorización de publicación.
+
+Usá `--help` o `-h` como único argumento para ver el uso y los dos argumentos requeridos.
