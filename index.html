@@ -121,7 +121,7 @@
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="manifest" href="./site.webmanifest" />
-    <link rel="stylesheet" href="./assets/css/home-v3.css?v=20261127-historical" />
+    <link rel="stylesheet" href="./assets/css/home-v3.css?v=20261215-labs" />
     <noscript><link rel="stylesheet" href="./assets/css/home-v3-static.css" /></noscript>
   </head>
   <body>
@@ -132,11 +132,11 @@
 
     <header class="site-header" data-header>
       <div class="shell header-inner">
-        <a class="brand" href="#inicio" aria-label="ALLFICTION — inicio">
+        <a class="brand" href="#inicio" aria-label="ALLFICTION Labs — inicio">
           <img src="./favicon.svg" width="40" height="40" alt="" aria-hidden="true" />
           <span class="brand-copy">
             <strong>ALLFICTION</strong>
-            <small>LAB</small>
+            <small>LABS</small>
           </span>
         </a>
 
@@ -146,6 +146,7 @@
               <span data-lang="es">Proyectos</span>
               <span data-lang="en">Projects</span>
             </a>
+            <a href="#labs">Labs</a>
             <a href="#capacidades">
               <span data-lang="es">Capacidades</span>
               <span data-lang="en">Capabilities</span>
@@ -630,6 +631,52 @@
         </div>
       </section>
 
+      <section id="labs" class="section shell af-labs" aria-labelledby="labs-title">
+        <header class="section-heading">
+          <div>
+            <p class="overline"><span data-lang="es">Demos jugables</span><span data-lang="en">Playable demos</span></p>
+            <h2 id="labs-title">ALLFICTION Labs</h2>
+          </div>
+          <p class="section-intro">
+            <span data-lang="es">Prototipos para probar, romper y discutir.</span>
+            <span data-lang="en">Prototypes to try, break and talk about.</span>
+          </p>
+        </header>
+
+        <article class="af-labs-card">
+          <div class="af-labs-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 186" fill="none" aria-hidden="true" focusable="false">
+              <path d="M31 57 175 12l153 47-146 55L31 57Z" fill="#151e25" stroke="#8da9d5" />
+              <path d="m31 57 151 57v36L31 94V57Zm151 57 146-55v36L182 150v-36Z" fill="#0d1419" stroke="#506174" />
+              <path d="m36 85 145 54L320 87" stroke="#d6ae62" stroke-dasharray="4 4" />
+              <path d="m111 62 35-11m47 28 47-17" stroke="#8da9d5" stroke-width="2" />
+              <path d="m134 35 25-7 108 32-25 9-108-34Zm-12 16 23-7 106 33-26 9-103-35Z" stroke="#8da9d5" />
+              <circle cx="234" cy="63" r="6" fill="#f0cf8d" />
+              <circle cx="234" cy="63" r="12" stroke="#f0cf8d" opacity=".5" />
+            </svg>
+            <div class="af-labs-console"><span>02:17</span><span>R02 / ALERT</span></div>
+          </div>
+          <div class="af-labs-copy">
+            <p class="recent-domain"><span data-lang="es">Juego de ingeniería · Pico térmico</span><span data-lang="en">Engineering game · Thermal spike</span></p>
+            <h3>¿Quién tocó prod?</h3>
+            <p>
+              <span data-lang="es">Un rack se está calentando. Recorré el data center, mirá la telemetría y probá tu decisión en una terminal Python simulada.</span>
+              <span data-lang="en">A rack is overheating. Walk the data centre, read the telemetry and try your decision in a simulated Python terminal.</span>
+            </p>
+            <a class="button button-primary" data-labs-game-link href="https://mattmercado.ezmatt1.chatgpt.site/quien-toco-prod/">
+              <span data-lang="es">Jugar en página completa</span><span data-lang="en">Open the full game</span>
+            </a>
+          </div>
+        </article>
+
+        <details class="af-labs-player" data-labs-player hidden>
+          <summary>
+            <span data-lang="es">Jugar acá mismo</span><span data-lang="en">Play right here</span>
+          </summary>
+          <div class="af-labs-game" data-labs-frame></div>
+        </details>
+      </section>
+
       <section id="capacidades" class="section section-tonal">
         <div class="shell">
           <header class="section-heading reveal">
@@ -1010,6 +1057,7 @@
 
     <script src="./contact-config.js?v=20261211-lab" defer></script>
     <script src="./assets/js/contact-form.js?v=20260813-v14" defer></script>
-    <script src="./assets/js/home-v3.js?v=20261127-historical" defer></script>
+    <script src="./assets/js/home-v3.js?v=20261215-labs" defer></script>
+    <script src="./assets/js/labs-game.js?v=20261215-labs" defer></script>
   </body>
 </html>

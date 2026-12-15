@@ -30,7 +30,7 @@
     const navToggleNode = document.querySelector("[data-nav-toggle]");
     const navOpen = navToggleNode?.getAttribute("aria-expanded") === "true";
     const localizedAttributes = [
-      [".brand", "aria-label", "ALLFICTION Software — inicio", "ALLFICTION Software — home"],
+      [".brand", "aria-label", "ALLFICTION Labs — inicio", "ALLFICTION Labs — home"],
       ["[data-nav]", "aria-label", "Navegación principal", "Main navigation"],
       [".language-switch", "aria-label", "Idioma", "Language"],
       ["[data-nav-toggle]", "aria-label", navOpen ? "Cerrar navegación" : "Abrir navegación", navOpen ? "Close navigation" : "Open navigation"],
