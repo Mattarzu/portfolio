@@ -1,4 +1,5 @@
 import { legacy404References } from "./prepare-pages-output.mjs";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 
@@ -168,6 +169,13 @@ const budgets = [
 for (const [path, maximum] of budgets) {
   const size = statSync(join(root, path)).size;
   if (size > maximum) report(`${path}: ${size} bytes supera el presupuesto de ${maximum}`);
+}
+
+const revealCheck = spawnSync(process.execPath, ["scripts/check-reveal-no-js.mjs"], {
+  stdio: "inherit",
+});
+if (revealCheck.status !== 0) {
+  report("scripts/check-reveal-no-js.mjs: .reveal debe verse cuando JavaScript está desactivado");
 }
 
 if (errors.length) {
