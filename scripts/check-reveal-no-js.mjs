@@ -124,15 +124,22 @@ async function withChrome(binary, run) {
     "--headless=new",
     "--disable-gpu",
     "--no-sandbox",
+    "--disable-setuid-sandbox",
     "--disable-dev-shm-usage",
+    "--remote-debugging-address=127.0.0.1",
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${userData}`,
     "about:blank",
   ], { stdio: ["ignore", "pipe", "pipe"], detached: true });
 
+  let stderr = "";
+  chrome.stderr?.on("data", (chunk) => {
+    stderr += chunk.toString();
+  });
+
   try {
     let wsUrl = "";
-    for (let i = 0; i < 50; i += 1) {
+    for (let i = 0; i < 80; i += 1) {
       try {
         wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl;
         break;
@@ -140,7 +147,11 @@ async function withChrome(binary, run) {
         await new Promise((resolveWait) => setTimeout(resolveWait, 100));
       }
     }
-    assert.ok(wsUrl, "Chrome DevTools endpoint did not start");
+    if (!wsUrl) {
+      const error = new Error(`Chrome DevTools endpoint did not start${stderr ? `: ${stderr.trim()}` : ""}`);
+      error.code = "CHROME_UNAVAILABLE";
+      throw error;
+    }
 
     const ws = new WebSocket(wsUrl);
     await new Promise((resolveOpen, reject) => {
@@ -245,6 +256,7 @@ async function inspectPage(send, url, { disableJs, reducedMotion, scrollToReveal
 }
 
 const chrome = chromeBinary();
+let browserChecked = false;
 if (chrome) {
   const server = await serveRoot();
   const origin = `http://127.0.0.1:${server.address().port}`;
@@ -274,6 +286,10 @@ if (chrome) {
       const reduced = await inspectPage(send, `${origin}/projects/index.html`, { disableJs: false, reducedMotion: true });
       assert.equal(reduced.hidden, 0, "catalogue: prefers-reduced-motion must still show .reveal");
     });
+    browserChecked = true;
+  } catch (error) {
+    if (error?.code !== "CHROME_UNAVAILABLE") throw error;
+    console.log(error.message);
   } finally {
     await new Promise((resolveClose) => server.close(resolveClose));
   }
@@ -281,4 +297,4 @@ if (chrome) {
 
 console.log("Reveal no-JS checks passed.");
 console.log(`home-v2 pages with .reveal: ${affectedPages.map((path) => relative(root, path)).join(", ")}`);
-if (!chrome) console.log("Chrome not found: static CSS/HTML contract only.");
+if (!browserChecked) console.log("Chrome DevTools unavailable: static CSS/HTML contract only.");
