@@ -1091,6 +1091,14 @@ html[lang="es-AR"] [data-lang="es"] {
   transform: translateY(0);
 }
 
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .page-hero,
 .case-hero {
   padding-block: clamp(84px, 11vw, 150px) 64px;
