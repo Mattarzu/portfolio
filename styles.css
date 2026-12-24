@@ -2113,7 +2113,7 @@ body[data-panda-section="contacto"] .panda-panel::before {
 
 .nav-toggle {
   display: none;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 214, 10, 0.2);
@@ -3316,5 +3316,16 @@ html[lang="zh-CN"] h3 {
 @media (max-width: 640px) {
   .llm-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-links a,
+  .brand,
+  .nav-toggle {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
   }
 }

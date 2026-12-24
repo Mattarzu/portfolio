@@ -21,3 +21,29 @@
 .af15-note a{color:#bca347;text-decoration:none;white-space:nowrap}
 @media(max-width:900px){.af15-head,.af15-score{grid-template-columns:1fr}.af15-categories,.af15-gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.af15-categories,.af15-gates{grid-template-columns:1fr 1fr}.af15-score{padding:20px}.af15-note{display:grid}}
+@media (max-width: 780px) {
+  .language-switch button,
+  .ai-nav-button,
+  .nav-toggle,
+  .text-link,
+  .contact-links a,
+  .footer-inner nav a,
+  .footer-brand,
+  .af9-examples button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .language-switch button,
+  .ai-nav-button,
+  .nav-toggle,
+  .text-link,
+  .contact-links a,
+  .footer-inner nav a,
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-toggle { width: 44px; height: 44px; }
+  .ai-nav-button { width: 44px; }
+}

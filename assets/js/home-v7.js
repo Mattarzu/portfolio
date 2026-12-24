@@ -42,8 +42,9 @@
     // Make the existing top navigation read like the rest of V6.
     const navCopy = [
       ["Proyectos", "Projects"],
-      ["Qué hacemos", "What we do"],
+      ["Labs", "Labs"],
       ["Cómo trabajamos", "How we work"],
+      ["Método", "Method"],
       ["Contacto", "Contact"],
     ];
     const whatWeBuildSection = document.getElementById("what-we-build");
