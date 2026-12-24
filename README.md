@@ -39,6 +39,8 @@ node --check assets/js/home-v3.js
 npm test --prefix mmlab-contact-worker
 node scripts/check-site.mjs
 node scripts/check-pages-cutover.mjs
+PLAYWRIGHT_CORE=/ruta/a/playwright-core CHROMIUM_PATH=/ruta/al/chrome \
+  node tools/anti-generic-checklist/check.mjs
 git diff --check
 ```
 
