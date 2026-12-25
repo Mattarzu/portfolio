@@ -16,6 +16,9 @@
     return String(value || "").toLowerCase().startsWith("en") ? "en-GB" : "es-AR";
   }
 
+  const readStored = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const writeStored = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+
   function currentLanguage() {
     return normalizeLanguage(root.lang);
   }
@@ -35,7 +38,7 @@
       [".language-switch", "aria-label", "Idioma", "Language"],
       ["[data-nav-toggle]", "aria-label", navOpen ? "Cerrar navegación" : "Abrir navegación", navOpen ? "Close navigation" : "Open navigation"],
       [".hero-stage", "aria-label", "Sistema visual de ALLFICTION", "ALLFICTION visual system"],
-      [".hero-trust", "aria-label", "Especialidades", "Expertise"],
+      [".hero-trust", "aria-label", "Formatos", "Formats"],
       [".monogram img[alt]", "alt", "Monograma AF", "AF monogram"],
       [".signal-bar", "aria-label", "Evidencia resumida", "Evidence summary"],
       [".mollchef-visual", "aria-label", "Vista conceptual de MollChef en modo cocina", "Conceptual MollChef cooking-mode view"],
@@ -43,9 +46,10 @@
       [".risk-console", "aria-label", "Vista conceptual del motor de riesgo", "Conceptual risk-engine view"],
       [".risk-chart svg[aria-label]", "aria-label", "Tendencia estable de health factor", "Stable health-factor trend"],
       [".product-preview", "aria-label", "Vistas de Qivox Gym", "Qivox Gym product views"],
-      [".product-preview img[alt]", "alt", "Aplicación móvil de Qivox Gym", "Qivox Gym mobile application"],
+      [".desktop-frame img[alt]", "alt", "Interfaz web de Qivox Gym", "Qivox Gym web interface"],
+      [".phone-frame img[alt]", "alt", "Aplicación móvil de Qivox Gym", "Qivox Gym mobile application"],
       [".router-console", "aria-label", "Consola conceptual de PolyLLM Router", "Conceptual PolyLLM Router console"],
-      [".evidence-panel", "aria-label", "Evidencia de entrega", "Delivery evidence"],
+      [".evidence-panel", "aria-label", "Notas de prueba", "Testing notes"],
       [".contact-links", "aria-label", "Perfiles profesionales", "Professional profiles"],
       [".site-footer nav", "aria-label", "Enlaces externos", "External links"],
       ["[data-ai-launcher]", "aria-label", "Abrir AF Intelligence", "Open AF Intelligence"],
@@ -90,8 +94,8 @@
 
     setMeta("meta[property='og:locale']", language === "en-GB" ? "en_GB" : "es_AR");
 
-    localStorage.setItem(languageKey, language);
-    localStorage.setItem(legacyLanguageKey, language);
+    writeStored(languageKey, language);
+    writeStored(legacyLanguageKey, language);
 
     if (syncUrl) {
       const url = new URL(window.location.href);
@@ -109,7 +113,7 @@
   });
 
   const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-  const savedLanguage = localStorage.getItem(languageKey) || localStorage.getItem(legacyLanguageKey);
+  const savedLanguage = readStored(languageKey) || readStored(legacyLanguageKey);
   setLanguage(requestedLanguage || savedLanguage || navigator.language, false);
 
   document.querySelectorAll("[data-current-year]").forEach((node) => {
@@ -424,10 +428,12 @@
 
   function safeHref(value) {
     if (!value) return null;
-    if (value.startsWith("#") || value.startsWith("./") || value.startsWith("/")) return value;
+    const href = String(value).trim();
+    if (!href || href.startsWith("//") || href.includes("\\")) return null;
+    if (href.startsWith("#") || href.startsWith("./") || href.startsWith("/")) return href;
     try {
-      const url = new URL(value);
-      if (["https:", "mailto:"].includes(url.protocol)) return value;
+      const url = new URL(href);
+      if (url.protocol === "https:" || url.protocol === "mailto:") return href;
     } catch {
       return null;
     }
