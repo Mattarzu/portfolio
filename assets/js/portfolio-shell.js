@@ -18,6 +18,22 @@
 
   const localized = (es, en) => (normalizeLanguage(root.lang) === "en-GB" ? en : es);
 
+  const readStored = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+
+  const writeStored = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Persistence is optional when storage is blocked.
+    }
+  };
+
   const proofByPage = {
     "crypto-risk-engine.html": [
       ["Histórico", "Historical", "probes públicos retirados", "public probes removed"],
@@ -226,8 +242,8 @@
   function setLanguage(value, syncUrl = true) {
     const language = normalizeLanguage(value);
     root.lang = language;
-    localStorage.setItem(languageKey, language);
-    localStorage.setItem(legacyLanguageKey, language);
+    writeStored(languageKey, language);
+    writeStored(legacyLanguageKey, language);
 
     if (isRouter && window.MMLAB_I18N?.setLanguage) {
       window.MMLAB_I18N.setLanguage(language, { syncUrl });
@@ -331,6 +347,15 @@
         toggle.textContent = "☰";
       });
     });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.classList.contains("is-open")) return;
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+      updateAccessibleCopy(normalizeLanguage(root.lang));
+      toggle.focus({ preventScroll: true });
+    });
   }
 
   function buildProofStrip() {
@@ -391,8 +416,8 @@
   window.addEventListener("mmlab:languagechange", (event) => {
     const language = normalizeLanguage(event.detail?.language || root.lang);
     root.lang = language;
-    localStorage.setItem(languageKey, language);
-    localStorage.setItem(legacyLanguageKey, language);
+    writeStored(languageKey, language);
+    writeStored(legacyLanguageKey, language);
     updateMetadata(language);
     translateErgo(language);
     syncLanguageButtons(language);
@@ -407,6 +432,6 @@
   body.dataset.afPage = isCatalog ? "catalog" : pageName.replace(/\.html$/, "");
 
   const requested = new URLSearchParams(window.location.search).get("lang");
-  const saved = localStorage.getItem(languageKey) || localStorage.getItem(legacyLanguageKey);
+  const saved = readStored(languageKey) || readStored(legacyLanguageKey);
   setLanguage(requested || saved || navigator.language, false);
 })();

@@ -40,15 +40,46 @@
       panel.textContent = "";
       const hero = document.createElement("article");
       hero.className = "af15-score";
-      hero.innerHTML = `<div><span>AF / EVAL SUITE</span><strong>${data.passed}<small> / ${data.total}</small></strong><b class="${data.failed === 0 ? "is-pass" : "is-fail"}">${data.failed === 0 ? "PASS" : "REGRESSION"}</b></div>
-        <dl><div><dt>FINGERPRINT</dt><dd>${data.fingerprint}</dd></div><div><dt>SCOPE</dt><dd>${data.scope}</dd></div><div><dt>SUITE</dt><dd>v${data.suiteVersion}</dd></div></dl>`;
+      const score = document.createElement("div");
+      const scoreLabel = document.createElement("span");
+      scoreLabel.textContent = "AF / EVAL SUITE";
+      const scoreValue = document.createElement("strong");
+      scoreValue.append(String(data.passed));
+      const scoreTotal = document.createElement("small");
+      scoreTotal.textContent = ` / ${data.total}`;
+      scoreValue.appendChild(scoreTotal);
+      const scoreState = document.createElement("b");
+      scoreState.className = data.failed === 0 ? "is-pass" : "is-fail";
+      scoreState.textContent = data.failed === 0 ? "PASS" : "REGRESSION";
+      score.append(scoreLabel, scoreValue, scoreState);
+      const details = document.createElement("dl");
+      [
+        ["FINGERPRINT", data.fingerprint],
+        ["SCOPE", data.scope],
+        ["SUITE", `v${data.suiteVersion}`],
+      ].forEach(([term, value]) => {
+        const wrap = document.createElement("div");
+        const dt = document.createElement("dt");
+        const dd = document.createElement("dd");
+        dt.textContent = term;
+        dd.textContent = String(value ?? "");
+        wrap.append(dt, dd);
+        details.appendChild(wrap);
+      });
+      hero.append(score, details);
       panel.appendChild(hero);
 
       const categories = document.createElement("div");
       categories.className = "af15-categories";
       Object.values(data.categories || {}).forEach((value) => {
         const card = document.createElement("article");
-        card.innerHTML = `<span>${value.label}</span><strong>${value.passed}/${value.total}</strong><small>${value.failed === 0 ? "PASS" : `${value.failed} FAIL`}</small>`;
+        const label = document.createElement("span");
+        const tally = document.createElement("strong");
+        const state = document.createElement("small");
+        label.textContent = value.label;
+        tally.textContent = `${value.passed}/${value.total}`;
+        state.textContent = value.failed === 0 ? "PASS" : `${value.failed} FAIL`;
+        card.append(label, tally, state);
         if (value.failed === 0) card.classList.add("is-pass");
         categories.appendChild(card);
       });

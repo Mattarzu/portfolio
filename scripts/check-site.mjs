@@ -178,6 +178,13 @@ if (revealCheck.status !== 0) {
   report("scripts/check-reveal-no-js.mjs: .reveal debe verse cuando JavaScript está desactivado");
 }
 
+const auditCheck = spawnSync(process.execPath, ["scripts/check-audit-regressions.mjs"], {
+  stdio: "inherit",
+});
+if (auditCheck.status !== 0) {
+  report("scripts/check-audit-regressions.mjs: verified audit regressions must stay fixed");
+}
+
 if (errors.length) {
   console.error("Site checks failed:\n");
   errors.forEach((error) => console.error(`- ${error}`));
