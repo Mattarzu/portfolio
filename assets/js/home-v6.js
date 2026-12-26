@@ -93,16 +93,16 @@
         enTitle: "Applied AI",
         esDetail: "Agentes · RAG · multimodal · routing",
         enDetail: "Agents · RAG · multimodal · routing",
-        esProjects: "MotorAtlas · MollChef · PolyLLM",
-        enProjects: "MotorAtlas · MollChef · PolyLLM",
+        esProjects: "AgentScan · Agent Ledger · PolyLLM",
+        enProjects: "AgentScan · Agent Ledger · PolyLLM",
       },
       {
         esTitle: "Aplicaciones completas",
         enTitle: "Full applications",
         esDetail: "Frontend · APIs · realtime · auth",
         enDetail: "Frontend · APIs · realtime · auth",
-        esProjects: "Qivox · MollChef",
-        enProjects: "Qivox · MollChef",
+        esProjects: "Economy · Qivox",
+        enProjects: "Economy · Qivox",
       },
       {
         esTitle: "Visión y extracción",
@@ -125,24 +125,24 @@
         enTitle: "Automation",
         esDetail: "Agentes · workflows · colas · orquestación",
         enDetail: "Agents · workflows · queues · orchestration",
-        esProjects: "MattMesh · AgentBridge",
-        enProjects: "MattMesh · AgentBridge",
+        esProjects: "Agent Ledger · Job Hunter",
+        enProjects: "Agent Ledger · Job Hunter",
       },
       {
         esTitle: "Datos y estado",
         enTitle: "Data and state",
         esDetail: "PostgreSQL · Redis · modelos · auditoría",
         enDetail: "PostgreSQL · Redis · models · audit",
-        esProjects: "Crypto Risk · MotorAtlas",
-        enProjects: "Crypto Risk · MotorAtlas",
+        esProjects: "Economy · Crypto Risk",
+        enProjects: "Economy · Crypto Risk",
       },
       {
         esTitle: "Infraestructura",
         enTitle: "Infrastructure",
         esDetail: "Linux · contenedores · redes · CI/CD",
         enDetail: "Linux · containers · networks · CI/CD",
-        esProjects: "AWS · Tailscale · observabilidad",
-        enProjects: "AWS · Tailscale · observability",
+        esProjects: "Redwatch · Linux · observabilidad",
+        enProjects: "Redwatch · Linux · observability",
       },
       {
         esTitle: "Mobile y PWA",
@@ -183,8 +183,8 @@
     setHTML(
       ".v5-statement-inner > p:last-child",
       bilingual(
-        "Un diagnóstico automotor, una cocina guiada y un sistema distribuido no tienen por qué verse ni comportarse igual. Primero manda el problema.",
-        "An automotive diagnostic tool, a guided kitchen and a distributed system should not look or behave the same. The problem comes first.",
+        "Un escáner de agentes, un ledger de handoff y un monitor de endpoint Linux no tienen por qué verse ni comportarse igual. Primero manda el problema.",
+        "An agent scanner, a handoff ledger and a Linux endpoint monitor should not look or behave the same. The problem comes first.",
       ),
     );
 
