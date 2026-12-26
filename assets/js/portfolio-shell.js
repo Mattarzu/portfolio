@@ -50,8 +50,8 @@
       ["Seguridad", "Security", "secretos fuera del frontend", "secrets outside frontend"],
     ],
     "index.html": [
-      ["9", "9", "proyectos documentados", "documented projects"],
-      ["3", "3", "casos destacados", "featured case studies"],
+      ["13", "13", "proyectos documentados", "documented projects"],
+      ["5", "5", "casos destacados", "featured case studies"],
       ["ES / EN", "ES / EN", "navegación consistente", "consistent navigation"],
       ["Evidencia", "Evidence", "estado explícito por proyecto", "explicit status per project"],
     ],
