@@ -880,7 +880,7 @@
               <span data-lang="en">Tell me what you tried, what wasn’t clear or what broke. For a bug, the demo name and a couple of steps to reproduce it are enough.</span>
             </p>
 
-            <form class="contact-form" data-contact-form novalidate>
+            <form class="contact-form" data-contact-form novalidate aria-describedby="contact-status">
               <div class="contact-form-grid">
                 <label>
                   <span data-lang="es">Nombre</span><span data-lang="en">Name</span>
@@ -933,7 +933,7 @@
                   <span data-lang="es">Enviar nota</span><span data-lang="en">Send a note</span>
                   <span aria-hidden="true">↗</span>
                 </button>
-                <p class="contact-status" role="status" aria-live="polite" data-contact-status>
+                <p class="contact-status" id="contact-status" role="status" aria-live="polite" aria-atomic="true" data-contact-status>
                   <span data-lang="es">Envío protegido por validación y rate limiting.</span>
                   <span data-lang="en">Protected by validation and rate limiting.</span>
                 </p>
