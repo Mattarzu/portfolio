@@ -1,4 +1,25 @@
+function safeContactPageUrl(href) {
+  const raw = String(href ?? "").trim();
+  if (!raw) return "";
+
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return `${url.origin}${url.pathname}`;
+  } catch {
+    return "";
+  }
+}
+
+const contactFormApi = { safeContactPageUrl };
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = contactFormApi;
+}
+
 (() => {
+  if (typeof document === "undefined") return;
+
   const form = document.querySelector("[data-contact-form]");
   const submit = document.querySelector("[data-contact-submit]");
   const status = document.querySelector("[data-contact-status]");
@@ -13,6 +34,12 @@
     status.textContent = isEnglish() ? en : es;
     status.classList.toggle("is-success", type === "success");
     status.classList.toggle("is-error", type === "error");
+    status.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+  }
+
+  function focusFirstInvalidField() {
+    const firstInvalid = form.querySelector("[aria-invalid='true']");
+    if (firstInvalid instanceof HTMLElement) firstInvalid.focus();
   }
 
   form.addEventListener("submit", async (event) => {
@@ -25,6 +52,7 @@
 
     if (!form.reportValidity()) {
       setStatus("error", "Revisá los campos obligatorios.", "Please review the required fields.");
+      focusFirstInvalidField();
       return;
     }
 
@@ -42,7 +70,7 @@
       name: String(formData.get("name") || "").trim(),
       contact: String(formData.get("contact") || "").trim(),
       message: String(formData.get("message") || "").trim(),
-      page: window.location.href,
+      page: safeContactPageUrl(window.location.href),
       createdAt: new Date().toISOString(),
       website: String(formData.get("website") || "").trim(),
     };
