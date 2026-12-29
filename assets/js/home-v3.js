@@ -28,17 +28,19 @@
     if (node && value) node.setAttribute("content", value);
   }
 
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const trustLabel = document.querySelector(".hero-trust")?.getAttribute("aria-label");
+
   function syncAccessibleLanguage(language) {
     const english = language === "en-GB";
-    const navToggleNode = document.querySelector("[data-nav-toggle]");
-    const navOpen = navToggleNode?.getAttribute("aria-expanded") === "true";
+    const navOpen = navToggle?.getAttribute("aria-expanded") === "true";
     const localizedAttributes = [
       [".brand", "aria-label", "ALLFICTION Labs — inicio", "ALLFICTION Labs — home"],
       ["[data-nav]", "aria-label", "Navegación principal", "Main navigation"],
       [".language-switch", "aria-label", "Idioma", "Language"],
       ["[data-nav-toggle]", "aria-label", navOpen ? "Cerrar navegación" : "Abrir navegación", navOpen ? "Close navigation" : "Open navigation"],
       [".hero-stage", "aria-label", "Sistema visual de ALLFICTION", "ALLFICTION visual system"],
-      [".hero-trust", "aria-label", "Formatos", "Formats"],
+      [".hero-trust", "aria-label", trustLabel, trustLabel === "Formatos" ? "Formats" : "Expertise"],
       [".monogram img[alt]", "alt", "Monograma AF", "AF monogram"],
       [".signal-bar", "aria-label", "Evidencia resumida", "Evidence summary"],
       [".mollchef-visual", "aria-label", "Vista conceptual de MollChef en modo cocina", "Conceptual MollChef cooking-mode view"],
@@ -125,7 +127,6 @@
   syncHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
 
-  const navToggle = document.querySelector("[data-nav-toggle]");
   const nav = document.querySelector("[data-nav]");
 
   function closeNav() {
@@ -427,17 +428,15 @@
   }
 
   function safeHref(value) {
-    if (!value) return null;
-    const href = String(value).trim();
-    if (!href || href.startsWith("//") || href.includes("\\")) return null;
-    if (href.startsWith("#") || href.startsWith("./") || href.startsWith("/")) return href;
+    const href = typeof value === "string" ? value.trim() : "";
+    if (!href || href.startsWith("//") || /[\\\t\r\n]/.test(href)) return null;
+    if (/^(#|\.?\/)/.test(href)) return href;
     try {
       const url = new URL(href);
-      if (url.protocol === "https:" || url.protocol === "mailto:") return href;
+      return ["https:", "mailto:"].includes(url.protocol) ? url.href : null;
     } catch {
       return null;
     }
-    return null;
   }
 
   function providerLabel(value) {

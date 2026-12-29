@@ -324,7 +324,9 @@
           </a>
         </div>
       </div>`;
-    body.prepend(header);
+    const skipLink = document.querySelector("body > .skip-link");
+    if (skipLink) skipLink.after(header);
+    else body.prepend(header);
 
     const toggle = header.querySelector("[data-af-shell-toggle]");
     const menu = header.querySelector("[data-af-shell-actions]");

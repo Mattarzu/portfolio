@@ -13,7 +13,7 @@ function render(path, language = "en") {
     dataset: {}, innerHTML: "", classList: { add() {}, remove() {}, contains() { return false; } },
     setAttribute() {}, getAttribute() { return null; }, addEventListener() {},
     querySelector() { return element(); }, querySelectorAll() { return []; },
-    prepend() {}, append() {}, before() {},
+    prepend() {}, append() {}, before() {}, after() {},
   });
   const root = element();
   const body = element();
