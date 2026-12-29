@@ -16,6 +16,9 @@
     return String(value || "").toLowerCase().startsWith("en") ? "en-GB" : "es-AR";
   }
 
+  const readStored = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const writeStored = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+
   function currentLanguage() {
     return normalizeLanguage(root.lang);
   }
@@ -25,17 +28,19 @@
     if (node && value) node.setAttribute("content", value);
   }
 
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const trustLabel = document.querySelector(".hero-trust")?.getAttribute("aria-label");
+
   function syncAccessibleLanguage(language) {
     const english = language === "en-GB";
-    const navToggleNode = document.querySelector("[data-nav-toggle]");
-    const navOpen = navToggleNode?.getAttribute("aria-expanded") === "true";
+    const navOpen = navToggle?.getAttribute("aria-expanded") === "true";
     const localizedAttributes = [
       [".brand", "aria-label", "ALLFICTION Labs — inicio", "ALLFICTION Labs — home"],
       ["[data-nav]", "aria-label", "Navegación principal", "Main navigation"],
       [".language-switch", "aria-label", "Idioma", "Language"],
       ["[data-nav-toggle]", "aria-label", navOpen ? "Cerrar navegación" : "Abrir navegación", navOpen ? "Close navigation" : "Open navigation"],
       [".hero-stage", "aria-label", "Sistema visual de ALLFICTION", "ALLFICTION visual system"],
-      [".hero-trust", "aria-label", "Especialidades", "Expertise"],
+      [".hero-trust", "aria-label", trustLabel, trustLabel === "Formatos" ? "Formats" : "Expertise"],
       [".monogram img[alt]", "alt", "Monograma AF", "AF monogram"],
       [".signal-bar", "aria-label", "Evidencia resumida", "Evidence summary"],
       [".agentscan-visual", "aria-label", "Inventario conceptual de AgentScan", "Conceptual AgentScan inventory"],
@@ -43,9 +48,10 @@
       [".risk-console", "aria-label", "Vista conceptual del motor de riesgo", "Conceptual risk-engine view"],
       [".risk-chart svg[aria-label]", "aria-label", "Tendencia estable de health factor", "Stable health-factor trend"],
       [".product-preview", "aria-label", "Vistas de Qivox Gym", "Qivox Gym product views"],
-      [".product-preview img[alt]", "alt", "Aplicación móvil de Qivox Gym", "Qivox Gym mobile application"],
+      [".desktop-frame img[alt]", "alt", "Interfaz web de Qivox Gym", "Qivox Gym web interface"],
+      [".phone-frame img[alt]", "alt", "Aplicación móvil de Qivox Gym", "Qivox Gym mobile application"],
       [".router-console", "aria-label", "Consola conceptual de PolyLLM Router", "Conceptual PolyLLM Router console"],
-      [".evidence-panel", "aria-label", "Evidencia de entrega", "Delivery evidence"],
+      [".evidence-panel", "aria-label", "Notas de prueba", "Testing notes"],
       [".contact-links", "aria-label", "Perfiles profesionales", "Professional profiles"],
       [".site-footer nav", "aria-label", "Enlaces externos", "External links"],
       ["[data-ai-launcher]", "aria-label", "Abrir AF Intelligence", "Open AF Intelligence"],
@@ -90,8 +96,8 @@
 
     setMeta("meta[property='og:locale']", language === "en-GB" ? "en_GB" : "es_AR");
 
-    localStorage.setItem(languageKey, language);
-    localStorage.setItem(legacyLanguageKey, language);
+    writeStored(languageKey, language);
+    writeStored(legacyLanguageKey, language);
 
     if (syncUrl) {
       const url = new URL(window.location.href);
@@ -109,7 +115,7 @@
   });
 
   const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-  const savedLanguage = localStorage.getItem(languageKey) || localStorage.getItem(legacyLanguageKey);
+  const savedLanguage = readStored(languageKey) || readStored(legacyLanguageKey);
   setLanguage(requestedLanguage || savedLanguage || navigator.language, false);
 
   document.querySelectorAll("[data-current-year]").forEach((node) => {
@@ -121,7 +127,6 @@
   syncHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
 
-  const navToggle = document.querySelector("[data-nav-toggle]");
   const nav = document.querySelector("[data-nav]");
 
   function closeNav() {
@@ -423,15 +428,15 @@
   }
 
   function safeHref(value) {
-    if (!value) return null;
-    if (value.startsWith("#") || value.startsWith("./") || value.startsWith("/")) return value;
+    const href = typeof value === "string" ? value.trim() : "";
+    if (!href || href.startsWith("//") || /[\\\t\r\n]/.test(href)) return null;
+    if (/^(#|\.?\/)/.test(href)) return href;
     try {
-      const url = new URL(value);
-      if (["https:", "mailto:"].includes(url.protocol)) return value;
+      const url = new URL(href);
+      return ["https:", "mailto:"].includes(url.protocol) ? url.href : null;
     } catch {
       return null;
     }
-    return null;
   }
 
   function providerLabel(value) {

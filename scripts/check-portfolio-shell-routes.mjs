@@ -8,12 +8,17 @@ function render(path, language = "en") {
   const elements = [];
   const listeners = new Map();
   const routerCalls = [];
+  const english = {
+    dataset: { afLanguage: "en-GB" },
+    addEventListener(name, callback) { if (name === "click") this.click = callback; },
+  };
   const text = { nodeValue: "Abrir demo", parentElement: { tagName: "P" } };
   const element = () => ({
     dataset: {}, innerHTML: "", classList: { add() {}, remove() {}, contains() { return false; } },
     setAttribute() {}, getAttribute() { return null; }, addEventListener() {},
-    querySelector() { return element(); }, querySelectorAll() { return []; },
-    prepend() {}, append() {}, before() {},
+    querySelector() { return element(); },
+    querySelectorAll(selector) { return selector === "[data-af-language]" ? [english] : []; },
+    prepend() {}, append() {}, before() {}, after() {},
   });
   const root = element();
   const body = element();
@@ -31,13 +36,14 @@ function render(path, language = "en") {
       documentElement: root, body,
       createElement() { const node = element(); elements.push(node); return node; },
       querySelector() { return element(); }, querySelectorAll() { return []; },
+      addEventListener() {},
       createTreeWalker() {
         let visited = false;
         return { currentNode: text, nextNode() { if (visited) return false; visited = true; return true; } };
       },
     },
   });
-  return { page: body.dataset.afPage, text, root, routerCalls, listeners,
+  return { page: body.dataset.afPage, text, root, routerCalls, listeners, english,
     proof: elements.find(node => node.className === "af-proof-strip").innerHTML };
 }
 
@@ -62,7 +68,13 @@ for (const path of ["/projects/ergo-v2", "/projects/ergo-v2.html"]) {
   assert.equal(result.text.nodeValue, "Abrir demo");
 }
 for (const path of ["/projects/router-llm", "/projects/router-llm.html"]) {
-  assert.deepEqual(render(path).routerCalls, [{ lang: "en-GB", syncUrl: false }]);
+  const result = render(path, "fr");
+  assert.deepEqual(result.routerCalls, [], "i18n.js initializes the router once");
+  result.root.lang = "fr";
+  result.listeners.get("mmlab:languagechange")({ detail: { language: "fr" } });
+  assert.equal(result.root.lang, "fr", "the ES/EN shell must preserve the router locale");
+  result.english.click();
+  assert.deepEqual(result.routerCalls, [{ lang: "en-GB", syncUrl: true }]);
 }
 assert.equal(render("/projects/unknown").proof, render("/projects/").proof);
 console.log("Portfolio shell routing checks passed: 5 project pairs, 4 catalog aliases, ERGO translation round-trip, Router i18n, unknown fallback.");

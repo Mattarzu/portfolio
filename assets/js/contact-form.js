@@ -47,6 +47,8 @@ if (typeof module !== "undefined" && module.exports) {
     if (busy) return;
 
     form.querySelectorAll("[required]").forEach((field) => {
+      // Let the browser announce the native required-field message for blank text.
+      if (!field.value.trim()) field.value = "";
       field.setAttribute("aria-invalid", String(!field.checkValidity()));
     });
 

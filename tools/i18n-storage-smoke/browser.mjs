@@ -76,7 +76,7 @@ try {
           const url = (route) => origin + prefix + route + "?keep=1#demo";
           await page.goto(url(""), { waitUntil: "load" });
           assert.ok(await page.locator('a[href="./projects/"]').count());
-          if (mode === "healthy") {
+          if (!observeBase || mode === "healthy") {
             await page.locator('[data-language="en-GB"]').click();
             const home = await page.evaluate(() => document.documentElement.lang);
             assert.equal(home, "en-GB");
@@ -85,8 +85,7 @@ try {
             assert.equal(new URL(page.url()).hash, "#demo");
             assert.deepEqual(errors, []);
           } else {
-            // Home uses home-v3.js, not i18n.js. Capture its existing behavior
-            // separately; it is not a green i18n result under denied storage.
+            // Record historical failures without treating them as a pass.
             console.log(JSON.stringify({ prefix, mode, homeErrors: errors.map((e) => e.name),
               homeLang: await page.evaluate(() => document.documentElement.lang),
               homeEvents: await page.evaluate(() => window.__homeEvents) }));
@@ -94,6 +93,7 @@ try {
           errors.length = 0;
           await page.goto(origin + prefix + "projects/", { waitUntil: "load" });
           assert.equal(await page.locator('a[href="./router-llm.html"]').count(), 1);
+          if (!observeBase || mode === "healthy") assert.deepEqual(errors, []);
           errors.length = 0;
           const script = page.waitForResponse((r) => r.url() === origin + prefix + "assets/js/i18n.js");
           await page.goto(url("projects/router-llm.html"), { waitUntil: "load" });
@@ -114,7 +114,7 @@ try {
             continue;
           }
           assert.equal(await page.locator("[data-language-selector]").inputValue(), "en-GB");
-          const initEvents = mode === "healthy" ? ["en-GB", "en-GB"] : ["en-GB"];
+          const initEvents = observeBase ? ["en-GB", "en-GB"] : ["en-GB"];
           assert.deepEqual(await page.evaluate(() => window.__i18nEvents), initEvents);
           assert.equal(new URL(page.url()).searchParams.get("lang"), "en-GB");
           await page.locator("[data-language-selector]").evaluate((select) => {
@@ -126,12 +126,12 @@ try {
           assert.equal(destination.pathname, prefix + "projects/router-llm.html");
           assert.equal(destination.search, "?keep=1");
           assert.equal(destination.hash, "#demo");
-          const unrelated = errors.filter((e) => !e.stack?.includes("/assets/js/portfolio-shell.js:")
-            && !(e.stack?.includes("/main.js:") && e.name === "SecurityError"));
-          assert.deepEqual(unrelated, []);
-          if (mode === "healthy") assert.deepEqual(errors, []);
-          if (errors.length) console.log(prefix + " " + mode + " scripts ajenos a i18n.js: " +
-            errors.map((e) => e.name).join(",") + " (outside i18n.js scope)");
+          await page.locator('[data-af-language="en-GB"]').click();
+          assert.equal(await page.locator("html").getAttribute("lang"), "en-GB");
+          assert.equal(await page.locator("[data-language-selector]").inputValue(), "en-GB");
+          assert.deepEqual(await page.evaluate(() => window.__i18nEvents), [...initEvents, "es-AR", "en-GB"]);
+          assert.equal(page.url(), origin + prefix + "projects/router-llm.html?keep=1&lang=en-GB#demo");
+          assert.deepEqual(errors, []);
           assert.deepEqual(escaped, []);
           console.log(prefix + " " + mode + " controles de i18n.js PASS");
         } finally { await context.close(); }

@@ -1,6 +1,6 @@
 (function () {
   const DEFAULT_LANGUAGE = "es-AR";
-  const STORAGE_KEY = "mmlab_language";
+  const STORAGE_KEYS = ["allfiction_language", "mmlab_language"];
 
   const SUPPORTED_LANGUAGES = [
     "es-AR",
@@ -68,15 +68,13 @@
       return normalizeLanguage(urlLanguage);
     }
 
-    let savedLanguage;
-    try {
-      savedLanguage = localStorage.getItem(STORAGE_KEY);
-    } catch {
-      // Storage can be denied even when the browser exposes the property.
-    }
-
-    if (savedLanguage) {
-      return normalizeLanguage(savedLanguage);
+    for (const key of STORAGE_KEYS) {
+      try {
+        const savedLanguage = localStorage.getItem(key);
+        if (savedLanguage) return normalizeLanguage(savedLanguage);
+      } catch {
+        // The other key may still be readable.
+      }
     }
 
     return normalizeLanguage(navigator.language || DEFAULT_LANGUAGE);
@@ -194,10 +192,12 @@
     });
 
     setMeta(dictionary, fallbackDictionary);
-    try {
-      localStorage.setItem(STORAGE_KEY, nextLanguage);
-    } catch {
-      // Persisting the language is optional; the current page still uses it.
+    for (const key of STORAGE_KEYS) {
+      try {
+        localStorage.setItem(key, nextLanguage);
+      } catch {
+        // Keep the page usable even when one or both writes are denied.
+      }
     }
 
     if (shouldSyncUrl) {

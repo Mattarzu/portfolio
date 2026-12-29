@@ -224,10 +224,7 @@ html.design-v4 .hero-stage {
 html.design-v4 .hero-stage::before {
   position: absolute;
   z-index: -2;
-  top: 8%;
-  right: -8%;
-  bottom: 8%;
-  left: -8%;
+  inset: 8% max(-8%, -24px);
   border-radius: 50%;
   background: radial-gradient(circle at 52% 45%, rgba(255, 107, 22, 0.21), rgba(255, 107, 22, 0.055) 34%, transparent 69%);
   filter: blur(22px);
@@ -443,21 +440,17 @@ html.design-v4 .recent-work {
 html.design-v4 .recent-work::before {
   position: absolute;
   z-index: -2;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
+  inset: 0;
   background:
     radial-gradient(circle at 86% 11%, rgba(255, 107, 22, 0.16), transparent 23rem),
     linear-gradient(180deg, #f1ebe2 0%, #e9e1d6 100%);
   content: "";
-  transform: translateX(-50%);
 }
 
 html.design-v4 .recent-work::after {
   position: absolute;
   z-index: -1;
-  inset: 0 calc((100vw - 100%) / -2);
+  inset: 0;
   background-image:
     linear-gradient(rgba(21, 18, 15, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(21, 18, 15, 0.035) 1px, transparent 1px);

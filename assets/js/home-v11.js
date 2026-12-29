@@ -82,8 +82,10 @@
     }
 
     function safeHref(value) {
+      const href = typeof value === "string" ? value.trim() : "";
+      if (!href || href.startsWith("//") || /[\\\t\r\n]/.test(href)) return null;
       try {
-        const url = new URL(value, window.location.href);
+        const url = new URL(href, window.location.href);
         if (url.protocol === "https:" || url.origin === window.location.origin) return url.href;
       } catch {
         return null;

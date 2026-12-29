@@ -6,9 +6,10 @@ import { constants, createContext, runInContext } from "node:vm";
 const scriptPath = process.env.I18N_SCRIPT || "assets/js/i18n.js";
 const source = readFileSync(scriptPath, "utf8");
 
-function fixture({ query = "keep=1", saved = null, browser = "es-AR" } = {}) {
+function fixture({ query = "keep=1", saved = null, preferred = null, browser = "es-AR" } = {}) {
   let readFault, writeFault, getterFault, init, selectChange;
   let reads = 0, writes = 0, replacements = 0;
+  const values = new Map([["mmlab_language", saved], ["allfiction_language", preferred]]);
   const attrs = new Map([["lang", "es-AR"]]);
   const events = [];
   const localized = { textContent: "Inicial", getAttribute: () => "hello" };
@@ -47,8 +48,16 @@ function fixture({ query = "keep=1", saved = null, browser = "es-AR" } = {}) {
     }
   };
   const storage = {
-    getItem(key) { assert.equal(key, "mmlab_language"); reads++; if (readFault) throw readFault; return saved; },
-    setItem(key, value) { assert.equal(key, "mmlab_language"); writes++; if (writeFault) throw writeFault; saved = value; }
+    getItem(key) {
+      reads++;
+      if (readFault === true || readFault === key) throw new DOMException("fixture", "SecurityError");
+      return values.get(key) ?? null;
+    },
+    setItem(key, value) {
+      writes++;
+      if (writeFault === true || writeFault === key) throw new DOMException("fixture", "QuotaExceededError");
+      values.set(key, value);
+    }
   };
   const context = {
     document, window, URL, URLSearchParams, navigator: { language: browser },
@@ -62,12 +71,13 @@ function fixture({ query = "keep=1", saved = null, browser = "es-AR" } = {}) {
     document, localized, attrNode, select, meta, events, window,
     init: () => init(),
     change: (language) => { select.value = language; selectChange(); },
-    get saved() { return saved; },
+    get saved() { return values.get("mmlab_language"); },
+    get preferred() { return values.get("allfiction_language"); },
     get reads() { return reads; },
     get writes() { return writes; },
     get replacements() { return replacements; },
-    denyRead: () => { readFault = new DOMException("fixture", "SecurityError"); },
-    denyWrite: () => { writeFault = new DOMException("fixture", "QuotaExceededError"); },
+    denyRead: (key = true) => { readFault = key; },
+    denyWrite: (key = true) => { writeFault = key; },
     denyGetter: () => { getterFault = new DOMException("fixture", "SecurityError"); }
   };
 }
@@ -126,7 +136,8 @@ test("query wins without reading; default clears only lang; syncUrl false still 
   assert.equal(f.window.location.search, "?keep=1");
   assert.deepEqual(f.events, [event("en-GB"), event("es-AR"), event("en-GB")]);
   assert.equal(f.replacements, 2);
-  assert.equal(f.writes, 3);
+  assert.equal(f.writes, 6);
+  assert.equal(f.preferred, "en-GB");
   assert.deepEqual(Array.from(f.window.MMLAB_I18N.supportedLanguages),
     ["es-AR", "en-GB", "es-ES", "ca", "it", "pt", "fr", "ru", "zh-CN"]);
 });
@@ -135,8 +146,36 @@ test("stored preference beats browser; DOM errors are not swallowed", () => {
   const f = fixture({ saved: "en-gb", browser: "fr" });
   f.init();
   assertEnglish(f);
-  assert.equal(f.reads, 1);
+  assert.equal(f.reads, 2);
   f.document.documentElement.setAttribute = () => { throw new Error("injected DOM error"); };
   assert.throws(() => f.change("es-AR"), /injected DOM error/);
   assert.equal(f.events.length, 1);
+});
+
+test("the current preference wins over stale legacy storage, as on the home page", () => {
+  const f = fixture({ preferred: "en-GB", saved: "es-AR" });
+  f.init();
+  assertEnglish(f);
+  assert.equal(f.reads, 1);
+  assert.equal(f.saved, "en-GB");
+});
+
+test("denying one storage key does not prevent reading or writing the other", () => {
+  const f = fixture({ preferred: "en-GB" });
+  f.denyRead("mmlab_language");
+  f.denyWrite("mmlab_language");
+  f.init();
+  assertEnglish(f);
+  f.change("es-AR");
+  assert.equal(f.preferred, "es-AR");
+  assert.equal(f.saved, null);
+
+  const legacy = fixture({ saved: "en-GB" });
+  legacy.denyRead("allfiction_language");
+  legacy.denyWrite("allfiction_language");
+  legacy.init();
+  assertEnglish(legacy);
+  legacy.change("es-AR");
+  assert.equal(legacy.saved, "es-AR");
+  assert.equal(legacy.preferred, null);
 });

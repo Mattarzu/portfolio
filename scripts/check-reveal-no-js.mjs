@@ -236,7 +236,7 @@ async function inspectPage(send, url, { disableJs, reducedMotion, scrollToReveal
       return {
         count: nodes.length,
         hidden: nodes.filter((node) => node.opacity === "0").length,
-        shown: nodes.filter((node) => node.opacity === "1").length,
+        shown: nodes.filter((node) => node.visible && node.opacity === "1").length,
         displaced: nodes.filter((node) => node.transform !== "none" && node.transform !== "matrix(1, 0, 0, 1, 0, 0)").length,
         ergo: ergoStyle && { opacity: ergoStyle.opacity, transform: ergoStyle.transform },
       };
@@ -247,9 +247,13 @@ async function inspectPage(send, url, { disableJs, reducedMotion, scrollToReveal
     await send("Runtime.evaluate", {
       expression: `document.querySelector("#catalogo")?.scrollIntoView()`,
     }, sessionId);
-    await new Promise((resolveWait) => setTimeout(resolveWait, 700));
-    const afterScroll = await send("Runtime.evaluate", { expression: snapshot, returnByValue: true }, sessionId);
-    visibleAfterScroll = afterScroll.result.value.shown;
+    // Smooth scrolling and the opacity transition can finish on different frames.
+    const deadline = performance.now() + 4000;
+    do {
+      await new Promise((resolveWait) => setTimeout(resolveWait, 50));
+      const afterScroll = await send("Runtime.evaluate", { expression: snapshot, returnByValue: true }, sessionId);
+      visibleAfterScroll = afterScroll.result.value.shown;
+    } while (!visibleAfterScroll && performance.now() < deadline);
   }
   await send("Target.closeTarget", { targetId });
   return { ...initial.result.value, initiallyHidden: initial.result.value.hidden, visibleAfterScroll };

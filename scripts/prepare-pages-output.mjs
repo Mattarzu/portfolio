@@ -44,6 +44,9 @@ function transform404(html, convert) {
     return tag.replace(attributes, (match, space, name, equals, double, single, bare) => {
       if (!/^(?:href|src)$/i.test(name)) return match;
       const value = double ?? single ?? bare;
+      if (name.toLowerCase() === "href" && value.startsWith("#") && bare === undefined) {
+        return match;
+      }
       const rule = legacy404Assets.find(([attr, legacy, root]) =>
         attr === name.toLowerCase() && value === (convert ? legacy : root));
       if (!rule || bare !== undefined) {
