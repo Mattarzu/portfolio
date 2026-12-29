@@ -383,18 +383,36 @@ if (chrome) {
 
       // Cover all three proof-strip layouts without depending on network or paint timing.
       for (const path of shellPages) {
-        for (const width of [412, 768, 1280]) {
-          const page = await openPage(send, `${origin}/${path}?lang=es`, "", width);
+        const layouts = [[412, "es"], [768, "es"], [1280, "es"]];
+        if (path === "projects/ergo-v2.html" || path === "projects/crypto-risk-engine.html") {
+          layouts.push([320, "en"], [320, "es"]);
+        }
+        for (const [width, lang] of layouts) {
+          const route = `${path}?lang=${lang}`;
+          const page = await openPage(send, `${origin}/${route}`, "", width);
           const [before, after] = await page.evaluate(`[
             window.mainTopBeforeShell,
             document.querySelector("body.af-shell-ready > .af-proof-strip + main")?.getBoundingClientRect().top
           ]`);
           assert.ok(before > 0 && Math.abs(after - before) <= 1,
-            `${path} at ${width}px: shell moved main from ${before} to ${after}px`);
+            `${route} at ${width}px: shell moved main from ${before} to ${after}px`);
+          if (width === 320) {
+            const { locale, viewport, overflow } = await page.evaluate(`({
+              locale: document.documentElement.lang,
+              viewport: document.documentElement.clientWidth,
+              overflow: [document.documentElement, document.body, document.querySelector("main")]
+                .map(node => node.scrollWidth - node.clientWidth)
+            })`);
+            assert.equal(locale, lang === "en" ? "en-GB" : "es-AR", route);
+            assert.equal(viewport, width, route);
+            assert.deepEqual(overflow, [0, 0, 0],
+              `${route} at ${width}px: html/body/main overflow ${overflow}px`);
+          }
           await send("Target.closeTarget", { targetId: page.targetId });
         }
       }
       console.log(`Shell layout checks passed: ${shellPages.length} pages at 412, 768 and 1280px.`);
+      console.log("320px layout and overflow checks passed: ERGO and Crypto Risk Engine in EN and ES.");
     });
     browserChecked = true;
   } catch (error) {
