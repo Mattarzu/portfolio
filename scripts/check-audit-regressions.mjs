@@ -1,10 +1,9 @@
 // Offline regression checks for verified audit bugs.
 import assert from "node:assert/strict";
-import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { createServer } from "node:http";
-import { tmpdir } from "node:os";
-import { extname, join, resolve, sep } from "node:path";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromeBinary, serveRoot, withChrome, openPage } from "./lib/audit-browser.mjs";
 import { cloudflare404 } from "./prepare-pages-output.mjs";
 
 const root = process.cwd();
@@ -25,7 +24,7 @@ assert.doesNotMatch(homeV3, /\["\.product-preview img\[alt\]"/);
 const trustLabel = index.match(/class="hero-trust" aria-label="([^"]+)"/)?.[1];
 assert.ok(trustLabel, "Missing hero list label");
 assert.match(homeV3, /\["\.evidence-panel", "aria-label", "Notas de prueba", "Testing notes"\]/);
-assert.match(homeV3, /href\.startsWith\("\/\/"\)/);
+assert.match(read("assets/js/af-client.js"), /href\.startsWith\("\/\/"\)/);
 assert.match(homeV3, /try \{ return localStorage\.getItem\(key\); \} catch \{ return null; \}/);
 assert.match(index, /alt="Interfaz web de Qivox Gym"/);
 assert.match(index, /alt="Aplicación móvil de Qivox Gym"/);
@@ -90,131 +89,6 @@ const published404 = cloudflare404(read("404.html"));
 assert.match(published404, /href="#contenido"/);
 assert.match(published404, /href="\/favicon\.svg"/);
 assert.doesNotMatch(published404, /\/portfolio\//);
-
-function chromeBinary() {
-  return [
-    process.env.CHROMIUM_PATH,
-    process.env.CHROMIUM,
-    "/opt/google/chrome/chrome",
-    "/usr/bin/google-chrome-stable",
-    "/usr/bin/google-chrome",
-    "/usr/local/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-  ].filter(Boolean).find((path) => existsSync(path)) || "";
-}
-
-const mime = {
-  ".html": "text/html",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".webp": "image/webp",
-  ".json": "application/json",
-};
-
-async function serveRoot() {
-  const server = createServer((req, res) => {
-    const urlPath = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
-    const local = resolve(root, `.${urlPath}${urlPath.endsWith("/") ? "index.html" : ""}`);
-    if (!local.startsWith(root + sep) || !existsSync(local)) {
-      res.writeHead(404).end();
-      return;
-    }
-    res.writeHead(200, {
-      "Content-Type": mime[extname(local)] || "application/octet-stream",
-      "Content-Security-Policy": "connect-src 'self'",
-    });
-    res.end(readFileSync(local));
-  });
-  await new Promise((ok, fail) => server.once("error", fail).listen(0, "127.0.0.1", ok));
-  return server;
-}
-
-async function withChrome(binary, run) {
-  const port = 9240 + Math.floor(Math.random() * 200);
-  const userData = mkdtempSync(join(tmpdir(), "audit-regressions-"));
-  const chrome = spawn(binary, [
-    "--headless=new",
-    "--disable-background-networking",
-    "--no-proxy-server",
-    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
-    "--disable-gpu",
-    "--no-sandbox",
-    "--disable-setuid-sandbox",
-    "--disable-dev-shm-usage",
-    "--remote-debugging-address=127.0.0.1",
-    `--remote-debugging-port=${port}`,
-    `--user-data-dir=${userData}`,
-    "about:blank",
-  ], { stdio: ["ignore", "pipe", "pipe"], detached: true });
-
-  try {
-    let wsUrl = "";
-    for (let i = 0; i < 80; i += 1) {
-      try {
-        wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl;
-        break;
-      } catch {
-        await new Promise((resolveWait) => setTimeout(resolveWait, 100));
-      }
-    }
-    if (!wsUrl) {
-      const error = new Error("Chrome DevTools endpoint did not start");
-      error.code = "CHROME_UNAVAILABLE";
-      throw error;
-    }
-
-    const ws = new WebSocket(wsUrl);
-    await new Promise((resolveOpen, reject) => {
-      ws.addEventListener("open", resolveOpen);
-      ws.addEventListener("error", reject);
-    });
-
-    let nextId = 0;
-    const pending = new Map();
-    ws.addEventListener("message", (event) => {
-      const message = JSON.parse(event.data);
-      if (!message.id || !pending.has(message.id)) return;
-      const { resolve, reject } = pending.get(message.id);
-      pending.delete(message.id);
-      if (message.error) reject(new Error(JSON.stringify(message.error)));
-      else resolve(message.result);
-    });
-
-    const send = (method, params = {}, sessionId) => {
-      const id = ++nextId;
-      ws.send(JSON.stringify({ id, method, params, sessionId }));
-      return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
-    };
-
-    try {
-      await run(send);
-    } finally {
-      ws.close();
-    }
-  } finally {
-    try { process.kill(-chrome.pid, "SIGTERM"); } catch { chrome.kill("SIGTERM"); }
-    try { rmSync(userData, { recursive: true, force: true, maxRetries: 8, retryDelay: 50 }); } catch {}
-  }
-}
-
-async function openPage(send, url, extras = "") {
-  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
-  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
-  await send("Page.enable", {}, sessionId);
-  await send("Runtime.enable", {}, sessionId);
-  if (extras) await send("Page.addScriptToEvaluateOnNewDocument", { source: extras }, sessionId);
-  await send("Page.navigate", { url }, sessionId);
-  await new Promise((resolveWait) => setTimeout(resolveWait, 1400));
-  const evaluate = async (expression) => {
-    const result = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, sessionId);
-    if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
-    return result.result.value;
-  };
-  return { targetId, sessionId, evaluate };
-}
 
 const chrome = chromeBinary();
 let browserChecked = false;

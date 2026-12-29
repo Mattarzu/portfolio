@@ -123,7 +123,7 @@ html.design-v4 .stage-ai-card {
 }
 
 html.design-v4 .stage-modules > div:nth-child(2) small {
-  color: var(--af-yellow-deep);
+  color: var(--af-yellow-deeper);
 }
 
 html.design-v4 .stage-ai-card small,
@@ -167,7 +167,7 @@ html.design-v4 .recent-card:not(.recent-card-featured) .recent-number,
 html.design-v4 .recent-card:not(.recent-card-featured) .recent-domain,
 html.design-v4 .recent-card:not(.recent-card-featured) .recent-metrics b,
 html.design-v4 .recent-work .section-heading h2 em {
-  color: var(--af-yellow-deep);
+  color: var(--af-yellow-deeper);
 }
 
 html.design-v4 .recent-card::before {
@@ -287,7 +287,7 @@ html.design-v5 .v5-build-intro .overline,
 html.design-v5 .v5-build-intro h2 em,
 html.design-v5 .v5-build-number,
 html.design-v5 .v5-build-arrow {
-  color: var(--af-yellow-deep);
+  color: var(--af-yellow-deeper);
 }
 
 html.design-v5 .v5-build-card::before {

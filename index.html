@@ -8,6 +8,7 @@
 >
   <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self'; form-action 'none'; connect-src 'self' https://mmlab-contact-api.mattm2.workers.dev; frame-src https://mattmercado.ezmatt1.chatgpt.site" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -30,6 +31,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mattarzu-portfolio.pages.dev/" />
     <meta property="og:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta property="og:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_AR" />
@@ -42,6 +44,7 @@
       content="Laboratorio de Matías Mercado: demos jugables, experimentos de software y notas sobre cómo están hechos."
     />
     <meta name="twitter:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta name="twitter:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
 
     <script type="application/ld+json">
       {
@@ -186,7 +189,7 @@
       </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <section id="inicio" class="hero shell">
         <div class="hero-copy">
           <p class="overline">
@@ -319,7 +322,7 @@
               <span class="status-pill"><i></i>
                 <span data-lang="es">Histórico · PWA</span><span data-lang="en">Historical · PWA</span>
               </span>
-              <span class="recent-date">AGO 2026</span>
+              <span class="recent-date"><span data-lang="es">AGO 2026</span><span data-lang="en">AUG 2026</span></span>
             </div>
 
             <div class="recent-featured-layout">
@@ -331,7 +334,7 @@
                   <span data-lang="en">A mobile-first cooking assistant that turns recipes, images and steps into a guided, persistent experience designed for real kitchen use.</span>
                 </p>
                 <div class="recent-proof">
-                  <span><b>IA multimodal</b><small data-lang="es">escaneo y Cleo contextual</small><small data-lang="en">scanning and contextual Cleo</small></span>
+                  <span><b><span data-lang="es">IA multimodal</span><span data-lang="en">Multimodal AI</span></b><small data-lang="es">escaneo y Cleo contextual</small><small data-lang="en">scanning and contextual Cleo</small></span>
                   <span><b>Cooking Mode</b><small data-lang="es">sesiones persistentes</small><small data-lang="en">persistent sessions</small></span>
                   <span><b>Stack</b><small>AWS · Docker · Caddy</small></span>
                 </div>
@@ -341,11 +344,22 @@
               <div class="recent-visual mollchef-visual" role="img" aria-label="Vista conceptual de MollChef en modo cocina">
                 <div class="mobile-product-frame">
                   <div class="mobile-product-top"><span>M</span><small>COOKING MODE</small><i></i></div>
-                  <div class="recipe-cover"><span>RECETA ACTIVA</span><strong>Ñoquis caseros</strong><small>Paso 4 de 9</small></div>
+                  <div class="recipe-cover">
+                    <span data-lang="es">RECETA ACTIVA</span><span data-lang="en">ACTIVE RECIPE</span>
+                    <strong data-lang="es">Ñoquis caseros</strong><strong data-lang="en">Homemade gnocchi</strong>
+                    <small data-lang="es">Paso 4 de 9</small><small data-lang="en">Step 4 of 9</small>
+                  </div>
                   <div class="cooking-progress"><i></i></div>
-                  <div class="cooking-step"><small>AHORA</small><p>Integrá la harina sin amasar de más.</p></div>
-                  <div class="cooking-timer"><span>Reposo</span><b>08:42</b><i>▶</i></div>
-                  <div class="cleo-tip"><b>C</b><div><small>CLEO</small><p>La masa debe quedar tierna, no pegajosa.</p></div></div>
+                  <div class="cooking-step">
+                    <small data-lang="es">AHORA</small><small data-lang="en">NOW</small>
+                    <p data-lang="es">Integrá la harina sin amasar de más.</p>
+                    <p data-lang="en">Mix in the flour without overworking the dough.</p>
+                  </div>
+                  <div class="cooking-timer"><span data-lang="es">Reposo</span><span data-lang="en">Rest</span><b>08:42</b><i>▶</i></div>
+                  <div class="cleo-tip"><b>C</b><div><small>CLEO</small>
+                    <p data-lang="es">La masa debe quedar tierna, no pegajosa.</p>
+                    <p data-lang="en">The dough should be soft and easy to handle.</p>
+                  </div></div>
                 </div>
                 <span class="visual-label">GUIDED · PERSISTENT · MOBILE</span>
               </div>
@@ -358,7 +372,7 @@
               <span class="status-pill status-build"><i></i>
                 <span data-lang="es">MVP validado</span><span data-lang="en">Validated MVP</span>
               </span>
-              <span class="recent-date">AGO 2026</span>
+              <span class="recent-date"><span data-lang="es">AGO 2026</span><span data-lang="en">AUG 2026</span></span>
             </div>
             <p class="recent-domain">3D SYSTEMS / DATA MODELLING</p>
             <h3>MotorAtlas 3D</h3>
@@ -385,7 +399,7 @@
               <span class="status-pill status-local"><i></i>
                 <span data-lang="es">Infra operativa</span><span data-lang="en">Operational infra</span>
               </span>
-              <span class="recent-date">JUL–AGO 2026</span>
+              <span class="recent-date"><span data-lang="es">JUL–AGO 2026</span><span data-lang="en">JUL–AUG 2026</span></span>
             </div>
             <p class="recent-domain">DISTRIBUTED SYSTEMS / AI AUTOMATION</p>
             <h3>MattMesh <em>/ AgentBridge</em></h3>
@@ -952,7 +966,7 @@
 
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a class="brand footer-brand" href="#inicio">
+        <a class="brand footer-brand" href="#inicio" aria-label="ALLFICTION Labs — inicio">
           <img src="./favicon.svg" width="34" height="34" alt="" aria-hidden="true" />
           <span class="brand-copy"><strong>ALLFICTION</strong><small>LABS</small></span>
         </a>
@@ -1049,6 +1063,7 @@
       </p>
     </aside>
 
+    <script src="./assets/js/af-client.js" defer></script>
     <script src="./contact-config.js?v=20261224-nav" defer></script>
     <script src="./assets/js/contact-form.js?v=20260813-v14" defer></script>
     <script src="./assets/js/home-v3.js?v=20261215-bitacora" defer></script>

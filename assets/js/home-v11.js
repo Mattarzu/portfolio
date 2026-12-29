@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  const { safeHref, sessionId } = window.ALLFICTION_CLIENT;
 
   function normalize(value) {
     return String(value || "")
@@ -69,28 +70,6 @@
 
     function openPanel() {
       if (!panel.classList.contains("is-open")) launcher.click();
-    }
-
-    function sessionId() {
-      const key = "allfiction_agent_session";
-      let value = sessionStorage.getItem(key);
-      if (!value) {
-        value = globalThis.crypto?.randomUUID?.() || `af-agent-${Date.now().toString(36)}`;
-        sessionStorage.setItem(key, value);
-      }
-      return value;
-    }
-
-    function safeHref(value) {
-      const href = typeof value === "string" ? value.trim() : "";
-      if (!href || href.startsWith("//") || /[\\\t\r\n]/.test(href)) return null;
-      try {
-        const url = new URL(href, window.location.href);
-        if (url.protocol === "https:" || url.origin === window.location.origin) return url.href;
-      } catch {
-        return null;
-      }
-      return null;
     }
 
     function appendMessage(role, text, options = {}) {
@@ -295,7 +274,7 @@
             body: JSON.stringify({
               message: question,
               locale: root.lang || "es-AR",
-              sessionId: sessionId(),
+              sessionId: sessionId("allfiction_agent_session"),
               intent: projectBrief ? "project-brief" : "",
               context: projectBrief ? previousContext : "",
               website: "",

@@ -40,11 +40,13 @@
     }
 
     const formData = new FormData(form);
+    const { origin, pathname, protocol } = window.location;
+    const page = origin + pathname;
     const payload = {
       name: String(formData.get("name") || "").trim(),
       contact: String(formData.get("contact") || "").trim(),
       message: String(formData.get("message") || "").trim(),
-      page: window.location.href,
+      page: /^https?:$/.test(protocol) && page.length <= 300 ? page : "",
       createdAt: new Date().toISOString(),
       website: String(formData.get("website") || "").trim(),
     };

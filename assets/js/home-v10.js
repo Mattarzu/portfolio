@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  const { safeHref, sessionId } = window.ALLFICTION_CLIENT;
   const ready = (fn) => document.readyState === "loading"
     ? document.addEventListener("DOMContentLoaded", fn, { once: true })
     : fn();
@@ -32,7 +33,8 @@
       </header>
       <div class="af10-console">
         <form class="af10-form" data-af10-form>
-          <textarea rows="3" maxlength="800" data-af10-input></textarea>
+          <label class="sr-only" for="af10-message">${bilingual("Pedido para AF Agent", "Request for AF Agent")}</label>
+          <textarea id="af10-message" rows="3" maxlength="800" data-af10-input></textarea>
           <div class="af10-actions">
             <button type="button" data-af10-example="evidence">AI EVIDENCE</button>
             <button type="button" data-af10-example="project">MOTORATLAS</button>
@@ -56,27 +58,6 @@
       project: ["Mostrame la evidencia pública y arquitectura principal de MotorAtlas.", "Show me MotorAtlas public evidence and its main architecture."],
       brief: ["Prepará un brief para automatizar consultas entrantes, clasificarlas y dejar revisión humana antes de responder.", "Draft a brief to automate inbound enquiries, classify them and keep human review before responding."],
     };
-
-    function sessionId() {
-      const key = "allfiction_agent_session";
-      let value = sessionStorage.getItem(key);
-      if (!value) {
-        value = globalThis.crypto?.randomUUID?.() || `af-agent-${Date.now().toString(36)}`;
-        sessionStorage.setItem(key, value);
-      }
-      return value;
-    }
-
-    function safeHref(value) {
-      const href = typeof value === "string" ? value.trim() : "";
-      if (!href || href.startsWith("//") || /[\\\t\r\n]/.test(href)) return null;
-      try {
-        const url = new URL(href, window.location.href);
-        return url.protocol === "https:" ? url.href : null;
-      } catch {
-        return null;
-      }
-    }
 
     function addTrace(trace) {
       const list = document.createElement("ol");
@@ -176,7 +157,7 @@
           body: JSON.stringify({
             message: value,
             locale: root.lang || "es-AR",
-            sessionId: sessionId(),
+            sessionId: sessionId("allfiction_agent_session"),
             website: "",
           }),
         });

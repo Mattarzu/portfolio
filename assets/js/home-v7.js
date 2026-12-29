@@ -39,27 +39,6 @@
     reduceMotion.addEventListener?.("change", setMotionTier);
     coarsePointer.addEventListener?.("change", setMotionTier);
 
-    // Make the existing top navigation read like the rest of V6.
-    const navCopy = [
-      ["Proyectos", "Projects"],
-      ["Labs", "Labs"],
-      ["Cómo trabajamos", "How we work"],
-      ["Método", "Method"],
-      ["Contacto", "Contact"],
-    ];
-    const whatWeBuildSection = document.getElementById("what-we-build");
-    document.querySelectorAll(".main-nav > a").forEach((link, index) => {
-      const copy = navCopy[index];
-      if (!copy) return;
-      const es = link.querySelector("[data-lang='es']");
-      const en = link.querySelector("[data-lang='en']");
-      if (es) es.textContent = copy[0];
-      if (en) en.textContent = copy[1];
-      if (index === 1 && whatWeBuildSection) {
-        link.setAttribute("href", "#what-we-build");
-      }
-    });
-
     const headerInner = document.querySelector(".header-inner");
     if (headerInner && !headerInner.querySelector(".af-section-readout")) {
       const readout = document.createElement("div");
@@ -125,7 +104,7 @@
     ].filter((item) => document.getElementById(item.id));
 
     if (sections.length && !document.querySelector(".af-context-rail")) {
-      const rail = document.createElement("aside");
+      const rail = document.createElement("nav");
       rail.className = "af-context-rail";
       rail.dataset.afV7Root = "rail";
       rail.setAttribute("aria-label", "Navegación por secciones");
@@ -205,6 +184,12 @@
 
     const syncLanguageLabels = () => {
       const english = String(root.lang || "").toLowerCase().startsWith("en");
+      document.querySelector(".af-context-rail")?.setAttribute(
+        "aria-label", english ? "Section navigation" : "Navegación por secciones",
+      );
+      document.querySelector(".af-system-map")?.setAttribute("aria-label", english
+        ? "Map of connected technical layers in ALLFICTION systems"
+        : "Mapa de capas técnicas conectadas en los sistemas de ALLFICTION");
       railLinks.forEach((link) => {
         const item = sections.find((section) => section.id === link.dataset.afSection);
         if (!item) return;

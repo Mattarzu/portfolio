@@ -172,7 +172,7 @@
     ["Navegación", "Navigation"],
     ["Resumen técnico", "Technical summary"],
     ["Vista previa de ERGO CLUB", "ERGO CLUB preview"],
-    ["Captura de la web pública de ERGO CLUB", "Public ERGO CLUB website screenshot"],
+    ["Captura de la aplicación ERGO CLUB", "ERGO CLUB application screenshot"],
     ["Superficies del producto ERGO CLUB", "ERGO CLUB product surfaces"],
     ["Estado del producto ERGO CLUB", "ERGO CLUB product status"],
     ["Arquitectura técnica de ERGO CLUB", "ERGO CLUB technical architecture"],
@@ -307,8 +307,8 @@
           <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
           <span><strong>ALLFICTION</strong><small>LABS</small></span>
         </a>
-        <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
-        <div class="af-shell-actions" data-af-shell-actions>
+        <button class="af-shell-toggle" type="button" aria-expanded="false" aria-controls="af-shell-actions" data-af-shell-toggle>☰</button>
+        <div id="af-shell-actions" class="af-shell-actions" data-af-shell-actions>
           <nav class="af-shell-nav" data-af-shell-nav>
             <a href="../index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
             <a href="./index.html" aria-current="page"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
