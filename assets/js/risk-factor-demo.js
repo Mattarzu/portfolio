@@ -67,14 +67,19 @@
       };
     }
 
-    const factorTimes100 = Math.round((collateralCents * thresholdHundredths) / debtCents);
+    // Compare the exact factor. Rounding is reserved for display only so
+    // boundary values such as 0.9992 stay below 1.00 and 1.4992 stay below 1.50.
+    const exactFactorTimes100 = (collateralCents * thresholdHundredths) / debtCents;
+    const factor = exactFactorTimes100 / 100;
     let state = LIQUIDATE;
-    if (factorTimes100 >= 150) state = SAFE;
-    else if (factorTimes100 >= 100) state = WATCH;
+    if (factor >= 1.5) state = SAFE;
+    else if (factor >= 1) state = WATCH;
+
+    const factorTimes100 = Math.round(exactFactorTimes100);
 
     return {
       state,
-      factor: factorTimes100 / 100,
+      factor,
       factorText: (factorTimes100 / 100).toFixed(2),
       collateralCents,
       debtCents,

@@ -171,6 +171,19 @@ for (const [path, maximum] of budgets) {
   if (size > maximum) report(`${path}: ${size} bytes supera el presupuesto de ${maximum}`);
 }
 
+const afRegressionCheck = spawnSync(
+  process.execPath,
+  [
+    "--test",
+    "tools/risk-factor-demo/risk-factor-demo.test.mjs",
+    "tools/contact-form/contact-page-url.test.mjs",
+  ],
+  { stdio: "inherit" },
+);
+if (afRegressionCheck.status !== 0) {
+  report("AF-P0/AF-P1 regression tests failed");
+}
+
 const revealCheck = spawnSync(process.execPath, ["scripts/check-reveal-no-js.mjs"], {
   stdio: "inherit",
 });

@@ -75,12 +75,29 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function sanitizeContactPage(value) {
+  const text = cleanText(value);
+  if (!text) return "";
+
+  try {
+    const url = new URL(text);
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return `${url.origin}${url.pathname}`;
+    }
+    return "";
+  } catch {
+    // Fall through and strip query/hash from non-URL values.
+  }
+
+  return text.split(/[?#]/, 1)[0];
+}
+
 function validateContactPayload(raw) {
   const payload = {
     name: cleanText(raw?.name),
     contact: cleanText(raw?.contact),
     message: cleanText(raw?.message),
-    page: cleanText(raw?.page),
+    page: sanitizeContactPage(raw?.page),
     createdAt: cleanText(raw?.createdAt),
     website: cleanText(raw?.website),
   };

@@ -55,6 +55,28 @@ for (const field of ["name", "contact", "message"]) {
   });
 }
 
+test("contact page strips query parameters and hash fragments before delivery", async () => {
+  let telegramText = "";
+  globalThis.fetch = async (_url, init) => {
+    telegramText = JSON.parse(init.body).text;
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+
+  const res = await worker.fetch(
+    post("/contact", {
+      ...base,
+      page: "https://mattarzu-portfolio.pages.dev/?email=secret@example.com&token=abc#access_token=hidden",
+    }),
+    env,
+  );
+
+  assert.equal(res.status, 200);
+  assert.match(telegramText, /https:\/\/mattarzu-portfolio\.pages\.dev\//);
+  assert.equal(telegramText.includes("email=secret@example.com"), false);
+  assert.equal(telegramText.includes("token=abc"), false);
+  assert.equal(telegramText.includes("access_token=hidden"), false);
+});
+
 test("routes: each endpoint answers only its own method", async () => {
   const cases = [
     ["GET", "/contact"], ["GET", "/ai-chat"], ["POST", "/health"], ["PUT", "/health"],
