@@ -70,7 +70,7 @@
 
     let savedLanguage;
     try {
-      savedLanguage = localStorage.getItem(STORAGE_KEY);
+      savedLanguage = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("allfiction_language");
     } catch {
       // Storage can be denied even when the browser exposes the property.
     }
@@ -196,6 +196,7 @@
     setMeta(dictionary, fallbackDictionary);
     try {
       localStorage.setItem(STORAGE_KEY, nextLanguage);
+      localStorage.setItem("allfiction_language", nextLanguage);
     } catch {
       // Persisting the language is optional; the current page still uses it.
     }

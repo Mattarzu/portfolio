@@ -31,6 +31,7 @@ function render(path, language = "en") {
       documentElement: root, body,
       createElement() { const node = element(); elements.push(node); return node; },
       querySelector() { return element(); }, querySelectorAll() { return []; },
+      addEventListener() {},
       createTreeWalker() {
         let visited = false;
         return { currentNode: text, nextNode() { if (visited) return false; visited = true; return true; } };

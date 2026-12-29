@@ -81,8 +81,13 @@
       list.className = "af10-trace";
       (trace || []).forEach((item) => {
         const row = document.createElement("li");
-        row.innerHTML = `<span>${item.id}</span><b>${item.label}</b><small></small>`;
-        row.querySelector("small").textContent = item.status;
+        const id = document.createElement("span");
+        const label = document.createElement("b");
+        const status = document.createElement("small");
+        id.textContent = item.id;
+        label.textContent = item.label;
+        status.textContent = item.status;
+        row.append(id, label, status);
         list.appendChild(row);
       });
       output.appendChild(list);

@@ -47,7 +47,9 @@ if (typeof module !== "undefined" && module.exports) {
     if (busy) return;
 
     form.querySelectorAll("[required]").forEach((field) => {
-      field.setAttribute("aria-invalid", String(!field.checkValidity()));
+      const blank = !String(field.value || "").trim();
+      field.setCustomValidity(blank ? "required" : "");
+      field.setAttribute("aria-invalid", String(blank || !field.checkValidity()));
     });
 
     if (!form.reportValidity()) {
@@ -126,6 +128,7 @@ if (typeof module !== "undefined" && module.exports) {
   form.addEventListener("input", (event) => {
     const field = event.target;
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      field.setCustomValidity("");
       field.removeAttribute("aria-invalid");
     }
   });
