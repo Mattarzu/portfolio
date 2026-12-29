@@ -63,8 +63,10 @@ const skipPages = [
   "projects/traductor-ia.html",
 ];
 
+const shellPages = [];
 for (const path of skipPages) {
   const html = read(path);
+  if (html.includes("portfolio-shell.js")) shellPages.push(path);
   assert.match(html, /class="skip-link"/, `${path}: missing skip link`);
   const target = html.match(/class="skip-link"[^>]*href="(#[^"]+)"/) || html.match(/href="(#[^"]+)"[^>]*class="skip-link"/);
   assert.ok(target, `${path}: skip link needs an in-page href`);
@@ -126,6 +128,10 @@ async function serveRoot() {
       "Content-Type": mime[extname(local)] || "application/octet-stream",
       "Content-Security-Policy": "connect-src 'self'",
     });
+    // Measure after blocking CSS has loaded, immediately before the deferred shell runs.
+    if (urlPath === "/assets/js/portfolio-shell.js") {
+      res.write('window.mainTopBeforeShell = document.querySelector("main").getBoundingClientRect().top;\n');
+    }
     res.end(readFileSync(local));
   });
   await new Promise((ok, fail) => server.once("error", fail).listen(0, "127.0.0.1", ok));
@@ -200,11 +206,16 @@ async function withChrome(binary, run) {
   }
 }
 
-async function openPage(send, url, extras = "") {
+async function openPage(send, url, extras = "", width) {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   await send("Page.enable", {}, sessionId);
   await send("Runtime.enable", {}, sessionId);
+  if (width) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width, height: 823, deviceScaleFactor: 1, mobile: width < 900,
+    }, sessionId);
+  }
   if (extras) await send("Page.addScriptToEvaluateOnNewDocument", { source: extras }, sessionId);
   await send("Page.navigate", { url }, sessionId);
   const evaluate = async (expression) => {
@@ -369,6 +380,21 @@ if (chrome) {
       assert.equal(skip.target, true);
       assert.equal(skip.icon, origin + "/favicon.svg", "ERGO should use the local favicon");
       await send("Target.closeTarget", { targetId: ergo.targetId });
+
+      // Cover all three proof-strip layouts without depending on network or paint timing.
+      for (const path of shellPages) {
+        for (const width of [412, 768, 1280]) {
+          const page = await openPage(send, `${origin}/${path}?lang=es`, "", width);
+          const [before, after] = await page.evaluate(`[
+            window.mainTopBeforeShell,
+            document.querySelector("body.af-shell-ready > .af-proof-strip + main")?.getBoundingClientRect().top
+          ]`);
+          assert.ok(before > 0 && Math.abs(after - before) <= 1,
+            `${path} at ${width}px: shell moved main from ${before} to ${after}px`);
+          await send("Target.closeTarget", { targetId: page.targetId });
+        }
+      }
+      console.log(`Shell layout checks passed: ${shellPages.length} pages at 412, 768 and 1280px.`);
     });
     browserChecked = true;
   } catch (error) {

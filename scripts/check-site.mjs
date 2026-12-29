@@ -143,14 +143,39 @@ const cohesivePages = [
   "projects/index.html",
   "projects/crypto-risk-engine.html",
   "projects/ergo-v2.html",
-  "projects/router-llm.html"
+  "projects/router-llm.html",
+  "projects/contact-worker.html",
+  "projects/local-translator.html"
 ];
 
 for (const path of cohesivePages) {
-  const html = readFileSync(join(root, path), "utf8");
+  const html = readFileSync(join(root, path), "utf8").replace(/<!--[\s\S]*?-->/g, "");
   for (const marker of ["portfolio-shell.css", "portfolio-shell.js"]) {
     if (!html.includes(marker)) report(`${path}: falta capa V3 compartida "${marker}"`);
   }
+  const head = html.split("</head>")[0];
+  const beforeMain = html.split(/<main\b/)[0];
+  if (!/<link\b[^>]*rel="stylesheet"[^>]*portfolio-shell\.css/.test(head) ||
+      !/<(?:header|div) class="site-header"/.test(beforeMain)) {
+    report(`${path}: el shell debe reservar su cabecera antes de main desde el HTML inicial`);
+  }
+}
+
+// Keep the reservation contract even when Chromium isn't available in CI.
+const shellCss = readFileSync(join(root, "assets/css/portfolio-shell.css"), "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "");
+const reservation = shellCss.match(/body\s*>\s*\.site-header\s*\{([^}]*)\}/)?.[1] || "";
+if (!/--af-shell-bar-height:\s*[1-9]\d*px/.test(shellCss) ||
+    !/min-height:[^;]*var\(--af-shell-bar-height\)/.test(reservation) ||
+    !/margin-bottom:[^;]*var\(--af-proof-rows\)/.test(reservation)) {
+  report("assets/css/portfolio-shell.css: falta reservar el alto de la cabecera y la franja de evidencia");
+}
+
+const homeHead = home.split("</head>")[0];
+if (!/<html\b[^>]*class="design-v4"/.test(homeHead) ||
+    !/<link\b[^>]*rel="stylesheet"[^>]*home-v4\.css[^>]*data-allfiction-v4/.test(homeHead) ||
+    !/<header class="site-header" data-header>/.test(home.split(/<main\b/)[0])) {
+  report("index.html: la cabecera y sus estilos V4 deben estar presentes en la primera pintura");
 }
 
 const manifest = JSON.parse(readFileSync(join(root, "site.webmanifest"), "utf8"));
