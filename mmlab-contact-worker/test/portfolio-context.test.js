@@ -33,6 +33,30 @@ test("retrieves recent product and mobile engineering evidence", () => {
   assert.equal(sources[0].id, "mollchef");
 });
 
+test("retrieves flagship agent, security and finance evidence", () => {
+  const agentScan = retrievePortfolioContext(
+    "Cómo audita AgentScan servidores MCP, skills y credenciales",
+  );
+  const ledger = retrievePortfolioContext(
+    "Qué registra Agent Ledger en el handoff multiagente",
+  );
+  const redwatch = retrievePortfolioContext(
+    "Redwatch endpoint Linux ClamAV y exposición MCP",
+  );
+  const economy = retrievePortfolioContext(
+    "Economy cashflow ARS USD y pronóstico de runway",
+  );
+  const jobs = retrievePortfolioContext(
+    "Job Hunter matching Greenhouse y tracker de postulaciones",
+  );
+
+  assert.equal(agentScan[0].id, "agentscan");
+  assert.equal(ledger[0].id, "agent-ledger");
+  assert.equal(redwatch[0].id, "redwatch");
+  assert.equal(economy[0].id, "economy");
+  assert.equal(jobs[0].id, "job-hunter");
+});
+
 test("retrieves recent 3D and distributed-systems evidence", () => {
   const motorAtlas = retrievePortfolioContext(
     "Contame sobre MotorAtlas 3D, sus procedimientos y MinIO",

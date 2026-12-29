@@ -114,19 +114,19 @@
     <main>
       <section class="container page-hero">
         <p class="eyebrow">
-          <span data-lang="es">Archivo de experimentos</span>
-          <span data-lang="en">Experiment archive</span>
+          <span data-lang="es">Sistemas y archivo</span>
+          <span data-lang="en">Systems and archive</span>
         </p>
         <h1>
-          <span data-lang="es">Notas del <span class="accent">laboratorio.</span></span>
-          <span data-lang="en">The lab <span class="accent">notebook.</span></span>
+          <span data-lang="es">Ingeniería de <span class="accent">Matías Mercado.</span></span>
+          <span data-lang="en">Engineering by <span class="accent">Matías Mercado.</span></span>
         </h1>
         <p class="section-intro">
           <span data-lang="es">
-            Acá conviven experimentos nuevos y sistemas anteriores. Abrí una ficha para ver qué se intentó, cómo se armó y qué se llegó a comprobar.
+            Infraestructura para agentes de IA, seguridad Linux y sistemas full stack, junto con casos anteriores del laboratorio.
           </span>
           <span data-lang="en">
-            New experiments sit alongside older systems. Open a write-up to see what was tried, how it was built and what could be verified.
+            AI-agent infrastructure, Linux security and full-stack systems, alongside earlier lab cases.
           </span>
         </p>
 
@@ -153,6 +153,122 @@
 
       <section id="catalogo" class="section container">
         <div class="catalog-grid">
+          <article class="catalog-card reveal" data-project-category="ai tools">
+            <span class="status local">
+              <span data-lang="es">Prototipo · solo lectura</span>
+              <span data-lang="en">Prototype · read-only</span>
+            </span>
+            <h3>AgentScan</h3>
+            <p>
+              <span data-lang="es">
+                Escáner de seguridad y auditoría estática/de comportamiento para agentes de IA,
+                servidores MCP y skills. Inventario local, sin red y con secretos redactados.
+              </span>
+              <span data-lang="en">
+                Security scanner and static/behavioural audit tool for AI agents, MCP servers
+                and skills. Local inventory, no network, with secrets redacted.
+              </span>
+            </p>
+            <ul class="chip-list">
+              <li>Python</li>
+              <li>MCP</li>
+              <li>SARIF</li>
+            </ul>
+            <div class="card-actions">
+              <a class="button compact" href="../index.html#agentscan">
+                <span data-lang="es">Ver sistema</span>
+                <span data-lang="en">View system</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-card reveal" data-project-category="ai tools">
+            <span class="status local">
+              <span data-lang="es">MVP interno · local</span>
+              <span data-lang="en">Internal MVP · local</span>
+            </span>
+            <h3>Agent Ledger</h3>
+            <p>
+              <span data-lang="es">
+                Ledger de handoff, ejecución y memoria estructurada para flujos multiagente,
+                con consumo por tarea aceptada y evidencia de auditoría.
+              </span>
+              <span data-lang="en">
+                Handoff, execution ledger and structured memory for multi-agent workflows,
+                with consumption per accepted task and audit evidence.
+              </span>
+            </p>
+            <ul class="chip-list">
+              <li>Python</li>
+              <li>SQLite</li>
+              <li>Handoff</li>
+            </ul>
+            <div class="card-actions">
+              <a class="button compact" href="../index.html#agent-ledger">
+                <span data-lang="es">Ver sistema</span>
+                <span data-lang="en">View system</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-card reveal" data-project-category="fullstack">
+            <span class="status local">
+              <span data-lang="es">Laboratorio privado</span>
+              <span data-lang="en">Private lab</span>
+            </span>
+            <h3>Economy</h3>
+            <p>
+              <span data-lang="es">
+                Seguimiento y pronóstico financiero personal y multi-moneda, con cashflow,
+                runway y reportes de solo lectura. Sin custodia ni pagos.
+              </span>
+              <span data-lang="en">
+                Personal and multi-currency finance tracking and forecasting, with cashflow,
+                runway and read-only reports. No custody or payments.
+              </span>
+            </p>
+            <ul class="chip-list">
+              <li>FastAPI</li>
+              <li>Next.js</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <div class="card-actions">
+              <a class="button compact" href="../index.html#economy">
+                <span data-lang="es">Ver sistema</span>
+                <span data-lang="en">View system</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-card reveal" data-project-category="ai tools">
+            <span class="status local">
+              <span data-lang="es">Pipeline privado</span>
+              <span data-lang="en">Private pipeline</span>
+            </span>
+            <h3>Job Hunter</h3>
+            <p>
+              <span data-lang="es">
+                Descubrimiento, matching y seguimiento de postulaciones sobre ofertas públicas.
+                Arma borradores para revisión humana y no envía mails ni postula solo.
+              </span>
+              <span data-lang="en">
+                Job discovery, matching and application tracking over public postings.
+                It drafts notes for human review and does not send mail or apply on its own.
+              </span>
+            </p>
+            <ul class="chip-list">
+              <li>Python</li>
+              <li>SQLite</li>
+              <li>Greenhouse</li>
+            </ul>
+            <div class="card-actions">
+              <a class="button compact" href="../index.html#job-hunter">
+                <span data-lang="es">Ver sistema</span>
+                <span data-lang="en">View system</span>
+              </a>
+            </div>
+          </article>
+
           <article class="catalog-card reveal" data-project-category="production fullstack">
             <span class="status historical">
               <span data-lang="es">Histórico · AWS</span>
@@ -271,17 +387,18 @@
             <h3>Redwatch</h3>
             <p>
               <span data-lang="es">
-                Panel público de señales de seguridad, hardening y observabilidad de sistemas
-                Linux.
+                Seguridad de endpoint Linux y monitoreo de amenazas ligadas a agentes, con
+                ClamAV, YARA, auditoría de exposición y export público sanitizado.
               </span>
               <span data-lang="en">
-                Public panel for Linux security signals, hardening and system observability.
+                Linux endpoint security and agentic threat monitoring, with ClamAV, YARA,
+                exposure audit and a sanitised public export.
               </span>
             </p>
             <ul class="chip-list">
               <li>Linux</li>
-              <li>Security</li>
-              <li>Observability</li>
+              <li>ClamAV</li>
+              <li>YARA</li>
             </ul>
             <div class="card-actions">
               <a class="button compact" href="../panels/redwatch.html">
@@ -449,6 +566,6 @@
     </footer>
 
     <script src="../assets/js/home-v2.js" defer></script>
-      <script src="../assets/js/portfolio-shell.js?v=20261215-labs" defer></script>
+      <script src="../assets/js/portfolio-shell.js?v=20261226-flagships" defer></script>
   </body>
 </html>

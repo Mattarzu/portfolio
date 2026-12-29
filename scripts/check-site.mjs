@@ -87,10 +87,14 @@ for (const htmlPath of collectFiles(root, ".html")) {
 
 const home = readFileSync(join(root, "index.html"), "utf8");
 for (const marker of [
+  "AgentScan",
+  "Agent Ledger",
+  "Redwatch",
+  "Economy",
+  "Job Hunter",
   "MollChef",
   "MotorAtlas 3D",
   "MattMesh",
-  "5/5",
   "Crypto Risk Engine",
   "Qivox Gym",
   "PolyLLM Router",

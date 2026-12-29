@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { executeAgentTool } from "../src/agent-tool-runtime.js";
 
 test("get_project returns exactly the requested project, not another match", () => {
-  for (const id of ["mollchef", "motoratlas", "mattmesh", "crypto-risk", "qivox", "polyllm"]) {
+  for (const id of ["agentscan", "agent-ledger", "redwatch", "economy", "job-hunter", "mollchef", "motoratlas", "mattmesh", "crypto-risk", "qivox", "polyllm"]) {
     const result = executeAgentTool("get_project", { projectId: id });
     assert.equal(result.ok, true, id);
     assert.equal(result.data.id, id);

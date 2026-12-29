@@ -89,10 +89,10 @@ export function executeAgentTool(name, args, locale = "es-AR") {
       return { ok: false, reason: "unknown-capability" };
     }
     const queryMap = {
-      ai: "ai llm agent rag ocr",
-      automation: "automation agent workflow manual process",
-      backend: "backend api fastapi redis postgresql",
-      infrastructure: "infrastructure production aws docker cicd",
+      ai: "ai llm agent rag ocr agentscan mcp",
+      automation: "automation agent workflow manual process job hunter",
+      backend: "backend api fastapi redis postgresql economy",
+      infrastructure: "infrastructure production aws docker cicd redwatch linux",
       vision: "vision ocr multimodal scanner",
       "3d": "3d three motoratlas",
       mobile: "mobile pwa qivox mollchef",

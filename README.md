@@ -7,10 +7,11 @@ La portada V3 incorpora AF Intelligence, un asistente híbrido con recuperación
 contexto verificado, IA generativa real, enlaces de evidencia y fallback guiado.
 La credencial del proveedor existe únicamente en el Worker; nunca se expone al navegador.
 
-La sección de ingeniería reciente presenta MollChef, MotorAtlas 3D y
-MattMesh/AgentBridge con evidencia de producto, modelado de dominio, pruebas,
-rendimiento e infraestructura. Los casos anteriores permanecen como evidencia
-complementaria en otros dominios.
+La sección de ingeniería reciente presenta AgentScan, Agent Ledger, Redwatch,
+Economy y Job Hunter: auditoría de agentes, ledger de handoff, seguridad de
+endpoint Linux, finanzas multi-moneda y seguimiento de postulaciones. Los casos
+anteriores, incluidos MollChef, MotorAtlas 3D y MattMesh/AgentBridge, permanecen
+como evidencia complementaria.
 
 ## Producción
 

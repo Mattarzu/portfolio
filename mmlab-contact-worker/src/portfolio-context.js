@@ -20,9 +20,115 @@ const SOURCES = [
       "engineer",
     ],
     es:
-      "ALLFICTION Software es el estudio técnico de Matías Mercado. Diseña, construye y opera productos full stack, sistemas de IA e infraestructura, con foco en arquitectura, código, validación y operación real.",
+      "Matías Mercado trabaja en Ingeniería en Sistemas en UTN Córdoba. Construye infraestructura para agentes de IA, herramientas de seguridad Linux y sistemas full stack en la nube. ALLFICTION Labs publica demos, casos y notas verificables de ese trabajo.",
     en:
-      "ALLFICTION Software is Matías Mercado's engineering studio. It designs, builds and operates full-stack products, AI systems and infrastructure, focusing on architecture, code, validation and real operation.",
+      "Matías Mercado studies Information Systems Engineering at UTN Córdoba. He builds AI-agent infrastructure, Linux security tooling and full-stack cloud systems. ALLFICTION Labs publishes demos, cases and verifiable notes from that work.",
+  },
+  {
+    id: "agentscan",
+    title: "AgentScan",
+    href: "https://mattarzu-portfolio.pages.dev/#agentscan",
+    keywords: [
+      "agentscan",
+      "agent scan",
+      "mcp",
+      "skills",
+      "scanner",
+      "escaner",
+      "auditoria",
+      "audit",
+      "sarif",
+      "credenciales",
+      "credentials",
+    ],
+    es:
+      "AgentScan es un CLI de solo lectura para Linux que inventaría agentes de IA, servidores MCP y skills. Revisa binarios, configs MCP, credenciales en disco, persistencia y puertos, redacta secretos y exporta JSON, Markdown, HTML o SARIF. También compara manifiestos y arma un grafo de permisos. No abre red, no escribe archivos y no necesita root.",
+    en:
+      "AgentScan is a read-only Linux CLI that inventories AI agents, MCP servers and skills. It inspects binaries, MCP configs, on-disk credentials, persistence and ports, redacts secrets and exports JSON, Markdown, HTML or SARIF. It can also diff manifests and build a permission graph. It does not open the network, write files or require root.",
+  },
+  {
+    id: "agent-ledger",
+    title: "Agent Ledger",
+    href: "https://mattarzu-portfolio.pages.dev/#agent-ledger",
+    keywords: [
+      "agent ledger",
+      "ledger",
+      "handoff",
+      "multiagente",
+      "multi-agent",
+      "auditoria",
+      "audit",
+      "sqlite",
+      "memoria",
+      "memory",
+    ],
+    es:
+      "Agent Ledger es un MVP local de ledger continuo para flujos multiagente: handoff, ejecución, memoria estructurada y pista de auditoría. Mide consumo por tarea aceptada, guarda precios versionados y expone una API de solo lectura en 127.0.0.1. Usa Python y sqlite3. En esta etapa no hay demo pública ni deploy.",
+    en:
+      "Agent Ledger is a local MVP for a continuous multi-agent ledger: handoff, execution, structured memory and an audit trail. It measures consumption per accepted task, stores versioned prices and exposes a read-only API on 127.0.0.1. It uses Python and sqlite3. This stage has no public demo or deploy.",
+  },
+  {
+    id: "redwatch",
+    title: "Redwatch",
+    href: "https://mattarzu-portfolio.pages.dev/#redwatch",
+    keywords: [
+      "redwatch",
+      "endpoint",
+      "linux",
+      "clamav",
+      "yara",
+      "seguridad",
+      "security",
+      "exposicion",
+      "exposure",
+      "cuarentena",
+      "quarantine",
+    ],
+    es:
+      "Redwatch es una plataforma beta de seguridad de endpoint Linux y monitoreo de amenazas ligadas a agentes, pensada primero para Arch Linux. Combina ClamAV, YARA, heurística local, auditoría de exposición MCP/agente, cuarentena y un dashboard de solo lectura en loopback. El export público omite rutas, hashes y nombres originales. El modo por defecto es audit.",
+    en:
+      "Redwatch is a beta Linux endpoint-security and agentic threat-monitoring platform, designed first for Arch Linux. It combines ClamAV, YARA, local heuristics, MCP/agent exposure audit, quarantine and a read-only loopback dashboard. The public export omits paths, hashes and original names. The default mode is audit.",
+  },
+  {
+    id: "economy",
+    title: "Economy",
+    href: "https://mattarzu-portfolio.pages.dev/#economy",
+    keywords: [
+      "economy",
+      "finanzas",
+      "finance",
+      "cashflow",
+      "runway",
+      "ars",
+      "usd",
+      "fastapi",
+      "pronostico",
+      "forecast",
+    ],
+    es:
+      "Economy es un laboratorio privado de seguimiento y pronóstico financiero personal y multi-moneda. Usa FastAPI, Next.js, PostgreSQL y Docker Compose. Cubre cashflow, runway, inflación y reportes de solo lectura sobre movimientos ARS/USD. Quedan fuera de alcance el exchange real, la custodia, los pagos y el asesoramiento financiero definitivo.",
+    en:
+      "Economy is a private lab for personal and multi-currency finance tracking and forecasting. It uses FastAPI, Next.js, PostgreSQL and Docker Compose. It covers cashflow, runway, inflation and read-only reports over ARS/USD movements. Live exchange, custody, payments and definitive financial advice stay out of scope.",
+  },
+  {
+    id: "job-hunter",
+    title: "Job Hunter",
+    href: "https://mattarzu-portfolio.pages.dev/#job-hunter",
+    keywords: [
+      "job hunter",
+      "empleo",
+      "jobs",
+      "greenhouse",
+      "lever",
+      "postulacion",
+      "application",
+      "matching",
+      "tracker",
+    ],
+    es:
+      "Job Hunter es un pipeline privado de descubrimiento, matching y seguimiento de postulaciones. Lee ofertas públicas de Greenhouse y Lever, puntúa contra un perfil y guarda el tracker en SQLite. Puede armar borradores para revisión humana. No envía mails ni postula de forma automática.",
+    en:
+      "Job Hunter is a private pipeline for job discovery, matching and application tracking. It reads public Greenhouse and Lever postings, scores them against a profile and stores the tracker in SQLite. It can draft notes for human review. It does not send mail or apply automatically.",
   },
   {
     id: "mollchef",
