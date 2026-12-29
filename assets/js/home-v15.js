@@ -110,6 +110,7 @@
       const data = await response.json();
       if (!response.ok || typeof data?.total !== "number") throw new Error("invalid");
       render(data);
+      document.addEventListener("allfiction:language", () => render(data));
       root.classList.add("design-v15");
     } catch {
       panel.innerHTML = `<p class="af15-unavailable">${bi(

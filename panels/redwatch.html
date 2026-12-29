@@ -1,7 +1,14 @@
 <!doctype html>
-<html lang="es-AR">
+<html
+  lang="es-AR"
+  data-title-es="Redwatch Security Panel | ALLFICTION Software"
+  data-title-en="Redwatch Security Panel | ALLFICTION Software"
+  data-description-es="Panel público read-only de Redwatch para Arch Linux con Rust, ClamAV, SQLite y export sanitizado."
+  data-description-en="Public, read-only Redwatch panel for Arch Linux with Rust, ClamAV, SQLite and a sanitised data export."
+>
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self'; form-action 'self'; connect-src 'self'; frame-src 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Redwatch Security Panel | ALLFICTION Software</title>
     <meta name="description" content="Panel público read-only de Redwatch para Arch Linux con Rust, ClamAV, SQLite y export sanitizado." />
@@ -10,53 +17,59 @@
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido"><span data-lang="es">Saltar al contenido</span><span data-lang="en">Skip to content</span></a>
 
     <header class="site-header">
       <div class="container nav">
         <a class="brand" href="../index.html#inicio">ALLFICTION Software</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span data-lang="es">Menú</span><span data-lang="en">Menu</span></button>
         <nav id="main-nav" class="nav-links" aria-label="Navegación principal">
-          <a href="../index.html#inicio">Inicio</a>
-          <a href="../index.html#trabajo">Redwatch</a>
-          <a href="../index.html#trabajo">Proyectos</a>
+          <a href="../index.html#inicio"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+          <a href="../projects/"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
+          <div class="language-switch" role="group" aria-label="Idioma">
+            <button type="button" data-language="es-AR" aria-pressed="true">ES</button>
+            <button type="button" data-language="en-GB" aria-pressed="false">EN</button>
+          </div>
         </nav>
       </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <section class="section container redwatch-isolated-page" data-redwatch-panel data-redwatch-source="../assets/data/redwatch-public.json">
         <div class="section-heading">
-          <p class="eyebrow">SEGURIDAD · ARCH LINUX · RUST</p>
+          <p class="eyebrow"><span data-lang="es">SEGURIDAD · ARCH LINUX · RUST</span><span data-lang="en">SECURITY · ARCH LINUX · RUST</span></p>
           <h1>Redwatch Security Panel</h1>
-          <p>Panel read-only alimentado por un agente local en Rust. Usa ClamAV, SQLite y un export público sanitizado.</p>
+          <p><span data-lang="es">Panel read-only alimentado por un agente local en Rust. Usa ClamAV, SQLite y un export público sanitizado.</span><span data-lang="en">A local Rust agent supplies this read-only panel with sanitised public data from ClamAV and SQLite.</span></p>
         </div>
 
-        <div class="redwatch-isolated-status"><span data-rw-status>Cargando estado…</span></div>
+        <div class="redwatch-isolated-status"><span role="status" data-rw-status><span data-lang="es">Cargando estado…</span><span data-lang="en">Loading status…</span></span></div>
 
         <div class="redwatch-isolated-grid">
-          <article class="redwatch-isolated-card"><p>Archivos escaneados</p><strong data-rw-files>—</strong></article>
-          <article class="redwatch-isolated-card"><p>Detecciones</p><strong data-rw-infected>—</strong></article>
-          <article class="redwatch-isolated-card"><p>Cuarentena</p><strong data-rw-quarantined>—</strong></article>
-          <article class="redwatch-isolated-card"><p>Scans exportados</p><strong data-rw-scans>—</strong></article>
+          <article class="redwatch-isolated-card"><p><span data-lang="es">Archivos escaneados</span><span data-lang="en">Files scanned</span></p><strong data-rw-files>—</strong></article>
+          <article class="redwatch-isolated-card"><p><span data-lang="es">Detecciones</span><span data-lang="en">Detections</span></p><strong data-rw-infected>—</strong></article>
+          <article class="redwatch-isolated-card"><p><span data-lang="es">Cuarentena</span><span data-lang="en">Quarantined</span></p><strong data-rw-quarantined>—</strong></article>
+          <article class="redwatch-isolated-card"><p><span data-lang="es">Scans exportados</span><span data-lang="en">Exported scans</span></p><strong data-rw-scans>—</strong></article>
         </div>
 
         <article class="detail-card redwatch-isolated-note">
-          <h2>Último escaneo</h2>
-          <p data-rw-last>Cargando último escaneo…</p>
+          <h2><span data-lang="es">Último escaneo</span><span data-lang="en">Latest scan</span></h2>
+          <p data-rw-last><span data-lang="es">Cargando último escaneo…</span><span data-lang="en">Loading latest scan…</span></p>
         </article>
 
         <article class="detail-card redwatch-isolated-note">
-          <h2>Privacidad</h2>
-          <p data-rw-privacy>El export público no incluye rutas reales, hashes, nombres originales ni rutas de cuarentena.</p>
+          <h2><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></h2>
+          <p data-rw-privacy><span data-lang="es">El export público no incluye rutas reales, hashes, nombres originales ni rutas de cuarentena.</span><span data-lang="en">The public export omits real paths, hashes, original file names and quarantine paths.</span></p>
         </article>
 
         <div class="section-actions">
-          <a class="btn secondary" href="../assets/data/redwatch-public.json">Ver JSON público</a>
-          <a class="btn primary" href="../index.html#trabajo">Volver a la home</a>
+          <a class="btn secondary" href="../assets/data/redwatch-public.json"><span data-lang="es">Ver JSON público</span><span data-lang="en">View public JSON</span></a>
+          <a class="btn primary" href="../index.html#trabajo"><span data-lang="es">Volver a la home</span><span data-lang="en">Back to home</span></a>
         </div>
       </section>
     </main>
 
+    <script src="../assets/js/home-v2.js"></script>
+    <script src="../main.js"></script>
     <script src="../assets/js/redwatch-panel.js"></script>
   </body>
 </html>

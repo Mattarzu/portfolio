@@ -8,6 +8,7 @@
 >
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self'; form-action 'self'; connect-src 'self'; frame-src 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="El recurso solicitado no existe o fue movido." />
     <meta name="theme-color" content="#050505" />
@@ -35,7 +36,7 @@
       </div>
     </header>
 
-    <main id="contenido" class="container page-hero">
+    <main id="contenido" tabindex="-1" class="container page-hero">
       <p class="eyebrow">HTTP 404</p>
       <h1>
         <span data-lang="es">Esta ruta no <span class="accent">existe.</span></span>

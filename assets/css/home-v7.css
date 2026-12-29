@@ -127,7 +127,8 @@ html.design-v7 .af-context-link.is-active i {
 }
 
 html.design-v7 .af-context-link:focus-visible {
-  outline: none;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
   color: #fff;
 }
 

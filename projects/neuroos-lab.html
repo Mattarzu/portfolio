@@ -1,7 +1,14 @@
 <!doctype html>
-<html lang="es-AR">
+<html
+  lang="es-AR"
+  data-title-es="NeuroOS Lab — Archivo | ALLFICTION Labs"
+  data-title-en="NeuroOS Lab — Archive | ALLFICTION Labs"
+  data-description-es="Página archivada de un experimento histórico de ALLFICTION. Ya no forma parte del catálogo activo y no se publican claims técnicos sin evidencia verificable disponible."
+  data-description-en="Archived ALLFICTION experiment, outside the current catalogue. Technical claims without verifiable evidence have been removed."
+>
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self'; form-action 'self'; connect-src 'self'; frame-src 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>NeuroOS Lab — Archivo | ALLFICTION Labs</title>
     <meta name="description" content="Página archivada de un experimento histórico de ALLFICTION. Ya no forma parte del catálogo activo y no se publican claims técnicos sin evidencia verificable disponible." />
@@ -17,6 +24,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mattarzu-portfolio.pages.dev/projects/neuroos-lab.html" />
     <meta property="og:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta property="og:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="ALLFICTION Labs" />
 
@@ -24,6 +32,7 @@
     <meta name="twitter:title" content="NeuroOS Lab — Archivo | ALLFICTION Labs" />
     <meta name="twitter:description" content="Página archivada de un experimento histórico de ALLFICTION. Ya no forma parte del catálogo activo y no se publican claims técnicos sin evidencia verificable disponible." />
     <meta name="twitter:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta name="twitter:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
 
     <link rel="stylesheet" href="../styles.css" />
     <style>
@@ -293,47 +302,50 @@
   </style>
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido"><span data-lang="es">Saltar al contenido</span><span data-lang="en">Skip to content</span></a>
 
     <header class="site-header">
       <div class="container nav">
         <a class="brand" href="../index.html#inicio">ALLFICTION LABS</a>
 
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-          Menú
-        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span data-lang="es">Menú</span><span data-lang="en">Menu</span></button>
 
         <nav id="main-nav" class="nav-links" aria-label="Navegación principal">
-          <a href="../index.html#inicio">Inicio</a>
-          <a href="./index.html">Proyectos</a>
-          <a href="../index.html#metodo">Método</a>
-          <a href="../index.html#contacto">Contacto</a>
+          <a href="../index.html#inicio"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+          <a href="./index.html"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
+          <a href="../index.html#metodo"><span data-lang="es">Método</span><span data-lang="en">Method</span></a>
+          <a href="../index.html#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+          <div class="language-switch" role="group" aria-label="Idioma">
+            <button type="button" data-language="es-AR" aria-pressed="true">ES</button>
+            <button type="button" data-language="en-GB" aria-pressed="false">EN</button>
+          </div>
         </nav>
       </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <section class="project-detail-hero container">
-        <a class="back-link" href="./index.html">← Volver a proyectos</a>
+        <a class="back-link" href="./index.html"><span data-lang="es">← Volver a proyectos</span><span data-lang="en">← Back to projects</span></a>
 
         <article class="project-detail-card">
-          <p class="eyebrow">ARCHIVO</p>
+          <p class="eyebrow"><span data-lang="es">ARCHIVO</span><span data-lang="en">ARCHIVE</span></p>
           <h1>NeuroOS Lab</h1>
-          <p class="lead">Esta página corresponde a un experimento histórico que ya no forma parte del catálogo activo de ALLFICTION.</p>
+          <p class="lead"><span data-lang="es">Esta página corresponde a un experimento histórico que ya no forma parte del catálogo activo de ALLFICTION.</span><span data-lang="en">This experiment is no longer part of the active ALLFICTION catalogue.</span></p>
 
           <div class="archive-body">
-            <p>No hay una fuente pública verificable disponible en el repositorio actual para sostener los detalles técnicos que aparecían anteriormente en esta ficha. Por ese motivo, se conserva únicamente como referencia histórica, sin atribuir capacidades o resultados no verificables.</p>
-            <p>Los proyectos actualmente documentados y respaldados por evidencia pública están disponibles en el catálogo vigente.</p>
+            <p><span data-lang="es">No hay una fuente pública verificable disponible en el repositorio actual para sostener los detalles técnicos que aparecían anteriormente en esta ficha. Por ese motivo, se conserva únicamente como referencia histórica, sin atribuir capacidades o resultados no verificables.</span><span data-lang="en">The current repository has no verifiable public source for the technical details that once appeared here. This page remains as a historical reference, without unverified claims about capabilities or results.</span></p>
+            <p><span data-lang="es">Los proyectos actualmente documentados y respaldados por evidencia pública están disponibles en el catálogo vigente.</span><span data-lang="en">The current catalogue lists documented projects with public evidence.</span></p>
           </div>
 
           <div class="archive-actions">
-            <a class="btn btn-primary" href="./index.html">Ver proyectos actuales</a>
-            <a class="btn btn-secondary" href="../index.html">Volver al inicio</a>
+            <a class="btn btn-primary" href="./index.html"><span data-lang="es">Ver proyectos actuales</span><span data-lang="en">View current projects</span></a>
+            <a class="btn btn-secondary" href="../index.html"><span data-lang="es">Volver al inicio</span><span data-lang="en">Back to home</span></a>
           </div>
         </article>
       </section>
     </main>
 
+    <script src="../assets/js/home-v2.js"></script>
     <script src="../main.js"></script>
   </body>
 </html>

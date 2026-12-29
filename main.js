@@ -43,7 +43,9 @@ const mmLabTranslate = (key) => {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
+    closeMenu();
+    toggle?.focus();
   });
 
   document.addEventListener("click", (event) => {

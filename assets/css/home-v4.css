@@ -10,7 +10,7 @@
   --text: #f5f0e7;
   --text-soft: #ded7cb;
   --muted: #aaa297;
-  --muted-dark: #746d64;
+  --muted-dark: #9b948b;
   --gold: #ff6b16;
   --gold-high: #ff8a3d;
   --gold-low: #9d3d0f;
@@ -309,7 +309,7 @@ html.design-v4 .stage-label {
 }
 
 html.design-v4 .stage-label small {
-  color: #7e766d;
+  color: var(--muted-dark);
   font-size: 0.55rem;
   letter-spacing: 0.24em;
 }
@@ -364,7 +364,7 @@ html.design-v4 .stage-modules > div:nth-child(3) {
 }
 
 html.design-v4 .stage-modules small {
-  color: #817a71;
+  color: var(--muted-dark);
   font-size: 0.53rem;
   letter-spacing: 0.08em;
 }
@@ -430,6 +430,11 @@ html.design-v4 .signal-grid strong {
 html.design-v4 .signal-grid span {
   color: rgba(30, 15, 7, 0.76);
   font-weight: 720;
+}
+
+/* Keep the full-bleed backgrounds and tilted phone inside the page edges. */
+html.design-v4 main {
+  overflow-x: clip;
 }
 
 /* Selected systems — warm editorial section */
@@ -525,6 +530,7 @@ html.design-v4 .recent-card:not(.recent-card-featured) .recent-number {
 
 html.design-v4 .recent-card:not(.recent-card-featured) .status-pill {
   border-color: rgba(21, 18, 15, 0.12);
+  color: #364d6b;
 }
 
 html.design-v4 .recent-card:not(.recent-card-featured) .recent-domain {
@@ -625,8 +631,9 @@ html.design-v4 .mesh-node {
   color: #21342a;
 }
 
+html.design-v4 .mesh-bus span,
 html.design-v4 .mesh-node small {
-  color: #6e766f;
+  color: #45574c;
 }
 
 html.design-v4 .mesh-node-main {
