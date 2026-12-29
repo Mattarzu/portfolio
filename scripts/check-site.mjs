@@ -171,6 +171,16 @@ if (!/--af-shell-bar-height:\s*[1-9]\d*px/.test(shellCss) ||
   report("assets/css/portfolio-shell.css: falta reservar el alto de la cabecera y la franja de evidencia");
 }
 
+// A bare 1fr lets the translated title or table set the mobile grid's minimum width.
+for (const [path, grid] of [
+  ["projects/ergo-v2.html", "hero"],
+  ["assets/css/home-v2.css", "case-grid"]
+]) {
+  const css = readFileSync(join(root, path), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const column = new RegExp(String.raw`\.${grid}\s*\{[^}]*grid-template-columns:\s*minmax\(\s*0\s*,\s*1fr\s*\)\s*[;}]`);
+  if (!column.test(css)) report(`${path}: falta una columna móvil minmax(0, 1fr) en .${grid} a 320 px`);
+}
+
 const homeHead = home.split("</head>")[0];
 if (!/<html\b[^>]*class="design-v4"/.test(homeHead) ||
     !/<link\b[^>]*rel="stylesheet"[^>]*home-v4\.css[^>]*data-allfiction-v4/.test(homeHead) ||
