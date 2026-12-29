@@ -22,15 +22,15 @@ const index = read("index.html");
 assert.match(homeV3, /\["\.desktop-frame img\[alt\]", "alt", "Interfaz web de Qivox Gym"/);
 assert.match(homeV3, /\["\.phone-frame img\[alt\]", "alt", "Aplicación móvil de Qivox Gym"/);
 assert.doesNotMatch(homeV3, /\["\.product-preview img\[alt\]"/);
-assert.match(homeV3, /\["\.hero-trust", "aria-label", "Formatos", "Formats"\]/);
+const trustLabel = index.match(/class="hero-trust" aria-label="([^"]+)"/)?.[1];
+assert.ok(trustLabel, "Missing hero list label");
 assert.match(homeV3, /\["\.evidence-panel", "aria-label", "Notas de prueba", "Testing notes"\]/);
 assert.match(homeV3, /href\.startsWith\("\/\/"\)/);
 assert.match(homeV3, /try \{ return localStorage\.getItem\(key\); \} catch \{ return null; \}/);
 assert.match(index, /alt="Interfaz web de Qivox Gym"/);
 assert.match(index, /alt="Aplicación móvil de Qivox Gym"/);
 
-assert.match(contactForm, /setCustomValidity\(blank \? "required" : ""\)/);
-assert.match(contactForm, /field\.setCustomValidity\(""\)/);
+assert.match(contactForm, /field\.value\.trim\(\)/);
 
 assert.match(homeV2, /legacyLanguageKey = "mmlab_language"/);
 assert.match(homeV2, /localStorage\.getItem\(key\)/);
@@ -81,6 +81,7 @@ for (const path of [
   "projects/traductor-ia.html",
 ]) {
   const html = read(path);
+  assert.match(html, /class="skip-link"[^>]*data-i18n="skip\.content"/, path);
   assert.match(html, /rel="noopener noreferrer"/, `${path}: external link needs noopener noreferrer`);
   assert.doesNotMatch(html, /rel="noreferrer"/, `${path}: noreferrer-only rel is incomplete`);
 }
@@ -121,7 +122,10 @@ async function serveRoot() {
       res.writeHead(404).end();
       return;
     }
-    res.writeHead(200, { "Content-Type": mime[extname(local)] || "application/octet-stream" });
+    res.writeHead(200, {
+      "Content-Type": mime[extname(local)] || "application/octet-stream",
+      "Content-Security-Policy": "connect-src 'self'",
+    });
     res.end(readFileSync(local));
   });
   await new Promise((ok, fail) => server.once("error", fail).listen(0, "127.0.0.1", ok));
@@ -133,6 +137,9 @@ async function withChrome(binary, run) {
   const userData = mkdtempSync(join(tmpdir(), "audit-regressions-"));
   const chrome = spawn(binary, [
     "--headless=new",
+    "--disable-background-networking",
+    "--no-proxy-server",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
     "--disable-gpu",
     "--no-sandbox",
     "--disable-setuid-sandbox",
@@ -225,16 +232,18 @@ if (chrome) {
       })`);
       assert.equal(alts.desktop, "Interfaz web de Qivox Gym");
       assert.equal(alts.phone, "Aplicación móvil de Qivox Gym");
-      assert.equal(alts.trust, "Formatos");
+      assert.equal(alts.trust, trustLabel);
       assert.equal(alts.notes, "Notas de prueba");
 
       await home.evaluate(`document.querySelector('[data-language="en-GB"]').click()`);
       const englishAlts = await home.evaluate(`({
         desktop: document.querySelector(".desktop-frame img")?.alt,
         phone: document.querySelector(".phone-frame img")?.alt,
+        trust: document.querySelector(".hero-trust")?.getAttribute("aria-label"),
       })`);
       assert.equal(englishAlts.desktop, "Qivox Gym web interface");
       assert.equal(englishAlts.phone, "Qivox Gym mobile application");
+      assert.equal(englishAlts.trust, trustLabel === "Formatos" ? "Formats" : "Expertise");
 
       const contact = await home.evaluate(`(() => {
         const form = document.querySelector("[data-contact-form]");
@@ -242,12 +251,20 @@ if (chrome) {
         form.contact.value = "   ";
         form.message.value = "   ";
         form.requestSubmit();
-        return {
-          nameInvalid: form.name.getAttribute("aria-invalid"),
+        const result = {
+          missing: [...form.querySelectorAll("[required]")].every(field =>
+            field.validity.valueMissing && field.getAttribute("aria-invalid") === "true"),
+          focused: document.activeElement === form.name,
           status: document.querySelector("[data-contact-status]")?.textContent,
         };
+        form.name.value = "Ana";
+        form.name.dispatchEvent(new Event("input", { bubbles: true }));
+        result.corrected = form.name.validity.valid && !form.name.hasAttribute("aria-invalid");
+        return result;
       })()`);
-      assert.equal(contact.nameInvalid, "true");
+      assert.equal(contact.missing, true);
+      assert.equal(contact.focused, true);
+      assert.equal(contact.corrected, true);
       assert.match(contact.status, /required fields|campos obligatorios/i);
       await send("Target.closeTarget", { targetId: home.targetId });
 
@@ -293,17 +310,24 @@ if (chrome) {
       const menu = await catalog.evaluate(`({
         open: document.querySelector("[data-af-shell-actions]")?.classList.contains("is-open"),
         expanded: document.querySelector("[data-af-shell-toggle]")?.getAttribute("aria-expanded"),
+        focused: document.activeElement.matches("[data-af-shell-toggle]"),
       })`);
       assert.equal(menu.open, false);
       assert.equal(menu.expanded, "false");
+      assert.equal(menu.focused, true);
       await send("Target.closeTarget", { targetId: catalog.targetId });
 
       const ergo = await openPage(send, `${origin}/projects/ergo-v2.html?lang=es`);
+      await send("Input.dispatchKeyEvent", {
+        type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9,
+      }, ergo.sessionId);
       const skip = await ergo.evaluate(`({
+        first: document.activeElement.matches(".skip-link"),
         href: document.querySelector(".skip-link")?.getAttribute("href"),
         target: !!document.querySelector("#contenido"),
       })`);
       assert.equal(skip.href, "#contenido");
+      assert.equal(skip.first, true);
       assert.equal(skip.target, true);
       await send("Target.closeTarget", { targetId: ergo.targetId });
     });

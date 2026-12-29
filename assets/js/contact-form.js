@@ -20,9 +20,9 @@
     if (busy) return;
 
     form.querySelectorAll("[required]").forEach((field) => {
-      const blank = !String(field.value || "").trim();
-      field.setCustomValidity(blank ? "required" : "");
-      field.setAttribute("aria-invalid", String(blank || !field.checkValidity()));
+      // Let the browser announce the native required-field message for blank text.
+      if (!field.value.trim()) field.value = "";
+      field.setAttribute("aria-invalid", String(!field.checkValidity()));
     });
 
     if (!form.reportValidity()) {
@@ -100,7 +100,6 @@
   form.addEventListener("input", (event) => {
     const field = event.target;
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
-      field.setCustomValidity("");
       field.removeAttribute("aria-invalid");
     }
   });
