@@ -23,7 +23,7 @@
             <div class="af9-card-head"><span>PROCESS / INPUT</span><b>STRUCTURED AI</b></div>
             <label class="sr-only" for="af9-process">${bi("Proceso a analizar", "Process to analyse")}</label>
             <textarea id="af9-process" rows="7" maxlength="1200" data-af9-input placeholder="Describí un proceso repetitivo o manual…"></textarea>
-            <div class="af9-examples"><button type="button" data-example="leads">CONSULTAS</button><button type="button" data-example="csv">CSV</button><button type="button" data-example="docs">DOCUMENTOS</button></div>
+            <div class="af9-examples"><button type="button" data-example="leads">${bi("CONSULTAS", "ENQUIRIES")}</button><button type="button" data-example="csv">CSV</button><button type="button" data-example="docs">${bi("DOCUMENTOS", "DOCUMENTS")}</button></div>
             <div class="af9-runtime" data-af9-runtime><span>RUNTIME</span><b>CHECKING</b></div>
             <button class="button button-primary" type="submit" data-af9-submit>${bi("Analizar proceso", "Analyze process")} ↗</button>
           </form>
@@ -46,6 +46,11 @@
     const endpoint = String(window.ALLFICTION_AUTOMATION_ENDPOINT || "");
     const healthEndpoint = String(window.ALLFICTION_AUTOMATION_HEALTH_ENDPOINT || "");
     const english = () => String(root.lang).toLowerCase().startsWith("en");
+    function syncPlaceholder() {
+      input.placeholder = english() ? "Describe a repetitive or manual process…" : "Describí un proceso repetitivo o manual…";
+    }
+    syncPlaceholder();
+    document.addEventListener("allfiction:language", syncPlaceholder);
     const examples = {
       leads: ["Recibo consultas, clasifico cada pedido, copio datos a una planilla y aviso manualmente al equipo.", "I receive enquiries, classify each request, copy data into a spreadsheet and notify the team manually."],
       csv: ["Cada mañana descargo un CSV, comparo filas nuevas, actualizo estados y aviso cuando aparece una excepción.", "Every morning I download a CSV, compare new rows, update statuses and notify the team when an exception appears."],

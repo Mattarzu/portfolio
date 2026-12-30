@@ -44,7 +44,6 @@
       [".monogram img[alt]", "alt", "Monograma AF", "AF monogram"],
       [".signal-bar", "aria-label", "Evidencia resumida", "Evidence summary"],
       [".agentscan-visual", "aria-label", "Inventario conceptual de AgentScan", "Conceptual AgentScan inventory"],
-      [".mesh-visual", "aria-label", "Topología conceptual de MattMesh con tres nodos", "Conceptual three-node MattMesh topology"],
       [".risk-console", "aria-label", "Vista conceptual del motor de riesgo", "Conceptual risk-engine view"],
       [".risk-chart svg[aria-label]", "aria-label", "Tendencia estable de health factor", "Stable health-factor trend"],
       [".product-preview", "aria-label", "Vistas de Qivox Gym", "Qivox Gym product views"],
@@ -141,6 +140,7 @@
       const open = navToggle.getAttribute("aria-expanded") !== "true";
       navToggle.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("is-open", open);
+      if (open) nav.querySelector("a")?.focus({ preventScroll: true });
       syncAccessibleLanguage(currentLanguage());
     });
 
@@ -228,6 +228,7 @@
     return;
   }
 
+  const { safeHref, sessionId } = window.ALLFICTION_CLIENT;
   const conversation = [];
   let busy = false;
   let welcomedLanguage = null;
@@ -427,18 +428,6 @@
     };
   }
 
-  function safeHref(value) {
-    const href = typeof value === "string" ? value.trim() : "";
-    if (!href || href.startsWith("//") || /[\\\t\r\n]/.test(href)) return null;
-    if (/^(#|\.?\/)/.test(href)) return href;
-    try {
-      const url = new URL(href);
-      return ["https:", "mailto:"].includes(url.protocol) ? url.href : null;
-    } catch {
-      return null;
-    }
-  }
-
   function providerLabel(value) {
     if (value === "gemini") return "Gemini";
     if (value === "openai") return "OpenAI";
@@ -470,7 +459,7 @@
 
     item.append(label, bubble);
 
-    const href = safeHref(options.cta?.href);
+    const href = safeHref(options.cta?.href, { allowMail: true });
     if (href && options.cta?.label) {
       const link = document.createElement("a");
       link.className = "ai-message-link";
@@ -492,7 +481,7 @@
       sourceList.appendChild(sourceLabel);
 
       sources.forEach((source, index) => {
-        const sourceHref = safeHref(source?.href);
+        const sourceHref = safeHref(source?.href, { allowMail: true });
         if (!sourceHref || !source?.label) return;
         const link = document.createElement("a");
         link.href = sourceHref;
@@ -525,11 +514,17 @@
 
   let lastActiveElement = null;
 
+  const background = new Set();
   function updateBackgroundInert(active) {
+    if (!active) {
+      for (const el of background) el.inert = false;
+      background.clear();
+      return;
+    }
     for (const el of document.body.children) {
-      if (el === aiPanel || el === aiBackdrop || el.tagName === "SCRIPT") continue;
-      el.inert = active;
-      active ? el.setAttribute("aria-hidden", "true") : el.removeAttribute("aria-hidden");
+      if (el === aiPanel || el === aiBackdrop || el.inert || el.tagName === "SCRIPT") continue;
+      background.add(el);
+      el.inert = true;
     }
   }
 
@@ -558,10 +553,10 @@
     aiPanel.setAttribute("aria-hidden", "false");
     aiLauncher.setAttribute("aria-expanded", "true");
     addWelcome();
-    window.setTimeout(() => {
+    requestAnimationFrame(() => {
       if (!aiPanel.classList.contains("is-open")) return;
       (aiInput.disabled ? getFocusableElements(aiPanel)[0] : aiInput)?.focus({ preventScroll: true });
-    }, 80);
+    });
   }
 
   function closeAI(options = {}) {
@@ -598,17 +593,6 @@
     aiInput.disabled = nextBusy;
   }
 
-  function sessionId() {
-    const key = "allfiction_ai_session";
-    const saved = sessionStorage.getItem(key);
-    if (saved) return saved;
-    const value =
-      globalThis.crypto?.randomUUID?.() ||
-      `af-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-    sessionStorage.setItem(key, value);
-    return value;
-  }
-
   async function askAI(rawQuestion, trigger) {
     const question = String(rawQuestion || "").trim();
     if (!question || busy) return;
@@ -636,7 +620,7 @@
             message: question,
             locale: currentLanguage(),
             history: conversation.slice(-4),
-            sessionId: sessionId(),
+            sessionId: sessionId("allfiction_ai_session"),
             website: "",
           }),
         });
@@ -690,6 +674,13 @@
     if (aiPanel.classList.contains("is-open")) closeAI();
     else openAI(aiLauncher);
   });
+  aiMessages.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    const target = link && document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    if (target.tabIndex < 0) target.tabIndex = -1;
+    closeAI({ restoreFocus: false });
+  });
   aiClose?.addEventListener("click", () => closeAI());
   aiBackdrop.addEventListener("click", () => closeAI());
 
@@ -726,7 +717,10 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      closeNav();
+      if (nav?.classList.contains("is-open")) {
+        closeNav();
+        navToggle.focus();
+      }
       if (aiPanel.classList.contains("is-open")) closeAI();
     } else if (event.key === "Tab" && aiPanel.classList.contains("is-open")) {
       const list = getFocusableElements(aiPanel);

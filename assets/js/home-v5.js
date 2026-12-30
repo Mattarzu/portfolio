@@ -308,6 +308,10 @@
       const english = String(root.lang || "").toLowerCase().startsWith("en");
       const cinemaVisual = document.querySelector(".v5-cinema-visual");
       if (cinemaVisual) {
+        cinemaVisual.querySelector(".v5-browser-frame img").alt = english
+          ? "Qivox Gym web interface" : "Interfaz web real de Qivox Gym";
+        cinemaVisual.querySelector(".v5-phone-frame img").alt = english
+          ? "Qivox Gym mobile application" : "Interfaz móvil real de Qivox Gym";
         cinemaVisual.setAttribute(
           "aria-label",
           english ? "Real responsive Qivox product interfaces" : "Interfaces reales y responsivas del producto Qivox",

@@ -56,6 +56,12 @@ test("safeContactPageUrl strips query and hash together", () => {
   );
 });
 
+test("safeContactPageUrl applies the length limit after removing query and fragment", () => {
+  const page = "https://example.test/".padEnd(300, "a");
+  assert.equal(safeContactPageUrl(page + "?lang=en#contact"), page);
+  assert.equal(safeContactPageUrl(page + "b"), "");
+});
+
 test("safeContactPageUrl rejects non-http(s) values", () => {
   assert.equal(safeContactPageUrl("javascript:alert(1)"), "");
   assert.equal(safeContactPageUrl("not a url"), "");

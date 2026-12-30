@@ -5,7 +5,8 @@ function safeContactPageUrl(href) {
   try {
     const url = new URL(raw);
     if (url.protocol !== "http:" && url.protocol !== "https:") return "";
-    return `${url.origin}${url.pathname}`;
+    const page = `${url.origin}${url.pathname}`;
+    return page.length <= 300 ? page : "";
   } catch {
     return "";
   }

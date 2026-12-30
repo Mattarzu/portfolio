@@ -1,10 +1,9 @@
 // Offline regression checks for verified audit bugs.
 import assert from "node:assert/strict";
-import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { createServer } from "node:http";
-import { tmpdir } from "node:os";
-import { extname, join, resolve, sep } from "node:path";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromeBinary, serveRoot, withChrome, openPage } from "./lib/audit-browser.mjs";
 import { cloudflare404 } from "./prepare-pages-output.mjs";
 
 const root = process.cwd();
@@ -25,7 +24,7 @@ assert.doesNotMatch(homeV3, /\["\.product-preview img\[alt\]"/);
 const trustLabel = index.match(/class="hero-trust" aria-label="([^"]+)"/)?.[1];
 assert.ok(trustLabel, "Missing hero list label");
 assert.match(homeV3, /\["\.evidence-panel", "aria-label", "Notas de prueba", "Testing notes"\]/);
-assert.match(homeV3, /href\.startsWith\("\/\/"\)/);
+assert.match(read("assets/js/af-client.js"), /href\.startsWith\("\/\/"\)/);
 assert.match(homeV3, /try \{ return localStorage\.getItem\(key\); \} catch \{ return null; \}/);
 assert.match(index, /alt="Interfaz web de Qivox Gym"/);
 assert.match(index, /alt="Aplicación móvil de Qivox Gym"/);
@@ -93,145 +92,6 @@ assert.match(published404, /href="#contenido"/);
 assert.match(published404, /href="\/favicon\.svg"/);
 assert.doesNotMatch(published404, /\/portfolio\//);
 
-function chromeBinary() {
-  return [
-    process.env.CHROMIUM_PATH,
-    process.env.CHROMIUM,
-    "/opt/google/chrome/chrome",
-    "/usr/bin/google-chrome-stable",
-    "/usr/bin/google-chrome",
-    "/usr/local/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-  ].filter(Boolean).find((path) => existsSync(path)) || "";
-}
-
-const mime = {
-  ".html": "text/html",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".webp": "image/webp",
-  ".json": "application/json",
-};
-
-async function serveRoot() {
-  const server = createServer((req, res) => {
-    const urlPath = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
-    const local = resolve(root, `.${urlPath}${urlPath.endsWith("/") ? "index.html" : ""}`);
-    if (!local.startsWith(root + sep) || !existsSync(local)) {
-      res.writeHead(404).end();
-      return;
-    }
-    res.writeHead(200, {
-      "Content-Type": mime[extname(local)] || "application/octet-stream",
-      "Content-Security-Policy": "connect-src 'self'",
-    });
-    // Measure after blocking CSS has loaded, immediately before the deferred shell runs.
-    if (urlPath === "/assets/js/portfolio-shell.js") {
-      res.write('window.mainTopBeforeShell = document.querySelector("main").getBoundingClientRect().top;\n');
-    }
-    res.end(readFileSync(local));
-  });
-  await new Promise((ok, fail) => server.once("error", fail).listen(0, "127.0.0.1", ok));
-  return server;
-}
-
-async function withChrome(binary, run) {
-  const port = 9240 + Math.floor(Math.random() * 200);
-  const userData = mkdtempSync(join(tmpdir(), "audit-regressions-"));
-  const chrome = spawn(binary, [
-    "--headless=new",
-    "--disable-background-networking",
-    "--no-proxy-server",
-    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
-    "--disable-gpu",
-    "--no-sandbox",
-    "--disable-setuid-sandbox",
-    "--disable-dev-shm-usage",
-    "--remote-debugging-address=127.0.0.1",
-    `--remote-debugging-port=${port}`,
-    `--user-data-dir=${userData}`,
-    "about:blank",
-  ], { stdio: ["ignore", "pipe", "pipe"], detached: true });
-
-  try {
-    let wsUrl = "";
-    for (let i = 0; i < 80; i += 1) {
-      try {
-        wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl;
-        break;
-      } catch {
-        await new Promise((resolveWait) => setTimeout(resolveWait, 100));
-      }
-    }
-    if (!wsUrl) {
-      const error = new Error("Chrome DevTools endpoint did not start");
-      error.code = "CHROME_UNAVAILABLE";
-      throw error;
-    }
-
-    const ws = new WebSocket(wsUrl);
-    await new Promise((resolveOpen, reject) => {
-      ws.addEventListener("open", resolveOpen);
-      ws.addEventListener("error", reject);
-    });
-
-    let nextId = 0;
-    const pending = new Map();
-    ws.addEventListener("message", (event) => {
-      const message = JSON.parse(event.data);
-      if (!message.id || !pending.has(message.id)) return;
-      const { resolve, reject } = pending.get(message.id);
-      pending.delete(message.id);
-      if (message.error) reject(new Error(JSON.stringify(message.error)));
-      else resolve(message.result);
-    });
-
-    const send = (method, params = {}, sessionId) => {
-      const id = ++nextId;
-      ws.send(JSON.stringify({ id, method, params, sessionId }));
-      return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
-    };
-
-    try {
-      await run(send);
-    } finally {
-      ws.close();
-    }
-  } finally {
-    try { process.kill(-chrome.pid, "SIGTERM"); } catch { chrome.kill("SIGTERM"); }
-    try { rmSync(userData, { recursive: true, force: true, maxRetries: 8, retryDelay: 50 }); } catch {}
-  }
-}
-
-async function openPage(send, url, extras = "", width) {
-  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
-  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
-  await send("Page.enable", {}, sessionId);
-  await send("Runtime.enable", {}, sessionId);
-  if (width) {
-    await send("Emulation.setDeviceMetricsOverride", {
-      width, height: 823, deviceScaleFactor: 1, mobile: width < 900,
-    }, sessionId);
-  }
-  if (extras) await send("Page.addScriptToEvaluateOnNewDocument", { source: extras }, sessionId);
-  await send("Page.navigate", { url }, sessionId);
-  const evaluate = async (expression) => {
-    const result = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, sessionId);
-    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
-    return result.result.value;
-  };
-  const deadline = performance.now() + 8000;
-  while (!await evaluate(`location.href !== "about:blank" && document.readyState === "complete" &&
-      (location.pathname !== "/" || document.documentElement.classList.contains("design-v15"))`)) {
-    if (performance.now() >= deadline) throw new Error(`Page did not finish loading: ${url}`);
-    await new Promise(resolve => setTimeout(resolve, 50));
-  }
-  return { targetId, sessionId, evaluate };
-}
-
 const chrome = chromeBinary();
 let browserChecked = false;
 if (chrome) {
@@ -239,7 +99,12 @@ if (chrome) {
   const origin = `http://127.0.0.1:${server.address().port}`;
   try {
     await withChrome(chrome, async (send) => {
-      const home = await openPage(send, `${origin}/?lang=es`);
+      async function openHome(setup = "") {
+        const page = await openPage(send, `${origin}/?lang=es`, setup);
+        await page.waitFor('document.documentElement.classList.contains("design-v15") && !!document.querySelector(".af9-head")');
+        return page;
+      }
+      const home = await openHome();
       const alts = await home.evaluate(`({
         desktop: document.querySelector(".desktop-frame img")?.alt,
         phone: document.querySelector(".phone-frame img")?.alt,
@@ -251,17 +116,37 @@ if (chrome) {
       assert.equal(alts.trust, trustLabel);
       assert.equal(alts.notes, "Notas de prueba");
 
-      for (const width of [1280, 320]) {
+      async function checkOverflow(page, route, width, lang) {
+        const { locale, viewport, overflow } = await page.evaluate(`(() => {
+          const nodes = [document.documentElement, document.body, document.querySelector("main")];
+          const isHome = location.pathname === "/";
+          if (isHome) nodes.push(document.querySelector(".af9-head"));
+          return {
+            locale: document.documentElement.lang,
+            viewport: isHome ? window.innerWidth : document.documentElement.clientWidth,
+            overflow: nodes.map(node => node.scrollWidth - node.clientWidth)
+          };
+        })()`);
+        assert.equal(locale, lang === "en" ? "en-GB" : "es-AR", route);
+        assert.equal(viewport, width, route);
+        const labels = page === home ? "html/body/main/automation" : "html/body/main";
+        const tolerance = width === 320 ? 0 : 1;
+        assert.ok(overflow.every(px => px <= tolerance),
+          `${route} (${locale}) at ${width}px: ${labels} overflow ${overflow}px`);
+      }
+
+      async function checkHomeWidth(width, lang) {
         await send("Emulation.setDeviceMetricsOverride", {
           width, height: 844, deviceScaleFactor: 1, mobile: false,
         }, home.sessionId);
         await home.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))");
-        const overflow = await home.evaluate(`[document.body, document.querySelector(".af9-head")]
-          .map(node => node.scrollWidth - node.clientWidth)`);
-        assert.ok(overflow.every(px => px <= 1), `Home at ${width}px: body/automation overflow ${overflow}px`);
+        await checkOverflow(home, "Home", width, lang);
       }
+      await checkHomeWidth(1280, "es");
+      await checkHomeWidth(320, "es");
 
       await home.evaluate(`document.querySelector('[data-language="en-GB"]').click()`);
+      await checkHomeWidth(320, "en");
       const englishAlts = await home.evaluate(`({
         desktop: document.querySelector(".desktop-frame img")?.alt,
         phone: document.querySelector(".phone-frame img")?.alt,
@@ -301,7 +186,7 @@ if (chrome) {
           get() { return { getItem: boom, setItem: boom, removeItem: boom }; },
         });
       `;
-      const lockedHome = await openPage(send, `${origin}/?lang=es`, denied);
+      const lockedHome = await openHome(denied);
       await lockedHome.evaluate(`document.querySelector("[data-ai-open]")?.click()`);
       await new Promise((resolveWait) => setTimeout(resolveWait, 200));
       const lockedHomeState = await lockedHome.evaluate(`({
@@ -382,37 +267,28 @@ if (chrome) {
       await send("Target.closeTarget", { targetId: ergo.targetId });
 
       // Cover all three proof-strip layouts without depending on network or paint timing.
-      for (const path of shellPages) {
-        const layouts = [[412, "es"], [768, "es"], [1280, "es"]];
-        if (path === "projects/ergo-v2.html" || path === "projects/crypto-risk-engine.html") {
-          layouts.push([320, "en"], [320, "es"]);
-        }
+      const projects = skipPages.filter(path => path.startsWith("projects/"));
+      for (const path of projects) {
+        const hasShell = shellPages.includes(path);
+        const layouts = [[320, "en"], [320, "es"]];
+        if (hasShell) layouts.push([412, "es"], [768, "es"], [1280, "es"]);
         for (const [width, lang] of layouts) {
           const route = `${path}?lang=${lang}`;
-          const page = await openPage(send, `${origin}/${route}`, "", width);
-          const [before, after] = await page.evaluate(`[
-            window.mainTopBeforeShell,
-            document.querySelector("body.af-shell-ready > .af-proof-strip + main")?.getBoundingClientRect().top
-          ]`);
-          assert.ok(before > 0 && Math.abs(after - before) <= 1,
-            `${route} at ${width}px: shell moved main from ${before} to ${after}px`);
-          if (width === 320) {
-            const { locale, viewport, overflow } = await page.evaluate(`({
-              locale: document.documentElement.lang,
-              viewport: document.documentElement.clientWidth,
-              overflow: [document.documentElement, document.body, document.querySelector("main")]
-                .map(node => node.scrollWidth - node.clientWidth)
-            })`);
-            assert.equal(locale, lang === "en" ? "en-GB" : "es-AR", route);
-            assert.equal(viewport, width, route);
-            assert.deepEqual(overflow, [0, 0, 0],
-              `${route} at ${width}px: html/body/main overflow ${overflow}px`);
+          const page = await openPage(send, `${origin}/${route}`, "", { width, mobile: width < 900 });
+          if (hasShell) {
+            const [before, after] = await page.evaluate(`[
+              window.mainTopBeforeShell,
+              document.querySelector("body.af-shell-ready > .af-proof-strip + main")?.getBoundingClientRect().top
+            ]`);
+            assert.ok(before > 0 && Math.abs(after - before) <= 1,
+              `${route} at ${width}px: shell moved main from ${before} to ${after}px`);
           }
+          if (width === 320) await checkOverflow(page, route, width, lang);
           await send("Target.closeTarget", { targetId: page.targetId });
         }
       }
       console.log(`Shell layout checks passed: ${shellPages.length} pages at 412, 768 and 1280px.`);
-      console.log("320px layout and overflow checks passed: ERGO and Crypto Risk Engine in EN and ES.");
+      console.log(`320px layout and overflow checks passed: Home and ${projects.length} project pages in EN and ES.`);
     });
     browserChecked = true;
   } catch (error) {

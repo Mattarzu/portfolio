@@ -1582,6 +1582,11 @@ html[lang="es-AR"] [data-lang="es"] {
 }
 
 @media (max-width: 400px) {
+  .page-hero h1 {
+    font-size: min(3rem, 12vw);
+    overflow-wrap: anywhere;
+  }
+
   .validation-table th,
   .validation-table td {
     padding-inline: 8px;
@@ -1605,5 +1610,32 @@ html[lang="es-AR"] [data-lang="es"] {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (scripting: none) {
+  .nav-toggle,
+  .language-switch,
+  .catalog-toolbar {
+    display: none;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .header-inner,
+  .nav-shell,
+  .nav-links {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    position: static;
+    display: flex;
+    padding: 0;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
   }
 }

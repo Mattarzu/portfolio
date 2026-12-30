@@ -8,7 +8,7 @@
   --text: #f4f1e9;
   --text-soft: #d8d4ca;
   --muted: #9b9b93;
-  --muted-dark: #70736d;
+  --muted-dark: #93968f;
   --gold: #d6ae62;
   --gold-high: #f0cf8d;
   --gold-low: #7d602d;
@@ -1887,6 +1887,7 @@ svg {
 }
 
 .ai-panel.is-open {
+  transition-property: opacity, transform;
   opacity: 1;
   transform: translateX(0);
   visibility: visible;
@@ -2249,6 +2250,7 @@ html[lang="es-AR"] [data-lang="es"] {
   }
 
   .main-nav.is-open {
+    transition-property: opacity, transform;
     opacity: 1;
     transform: translateY(0);
     visibility: visible;

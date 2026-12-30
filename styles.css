@@ -2269,7 +2269,20 @@ body[data-panda-section="contacto"] .panda-panel::before {
 @media (max-width: 900px) {
   .detail-hero-grid,
   .project-pager {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .project-detail-hero,
+  .project-detail-grid,
+  .detail-note,
+  .project-pager {
+    overflow-wrap: anywhere;
+  }
+
+  .detail-hero-grid h1 {
+    font-size: min(3rem, 12vw);
   }
 }
 
@@ -2439,7 +2452,7 @@ body[data-panda-section="contacto"] .panda-panel::before {
   color: var(--accent);
 }
 
-.skip-link {
+body > a.skip-link {
   position: fixed;
   left: 16px;
   top: 16px;
@@ -2448,7 +2461,7 @@ body[data-panda-section="contacto"] .panda-panel::before {
   border-radius: 999px;
   padding: 10px 14px;
   background: var(--accent);
-  color: #111008;
+  color: #111008 !important; /* Override project-wide gold links. */
   font-weight: 900;
 }
 
@@ -3327,5 +3340,54 @@ html[lang="zh-CN"] h3 {
     min-width: 44px;
     min-height: 44px;
     align-items: center;
+  }
+}
+
+/* Bilingual pages that use the original header. */
+html:not([lang|="en"]) [data-lang="en"],
+html[lang|="en"] [data-lang="es"] {
+  display: none;
+}
+
+.nav .language-switch {
+  display: flex;
+  gap: 4px;
+}
+
+.nav .language-switch button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--panel);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav .language-switch [aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+@media (scripting: none) {
+  .nav .nav-toggle,
+  .nav .language-switch,
+  .nav .language-switcher {
+    display: none;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .nav,
+  .nav .nav-links {
+    display: flex;
+    position: static;
+    flex-flow: row wrap;
+    width: auto;
+    gap: 8px;
+    padding-block: 8px;
   }
 }
