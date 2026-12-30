@@ -8,6 +8,7 @@
 >
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self'; form-action 'self'; connect-src 'self'; frame-src 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -40,6 +41,7 @@
       property="og:image"
       content="https://mattarzu-portfolio.pages.dev/preview.png"
     />
+    <meta property="og:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="ALLFICTION Labs" />
 
@@ -53,8 +55,10 @@
       name="twitter:image"
       content="https://mattarzu-portfolio.pages.dev/preview.png"
     />
+    <meta name="twitter:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
 
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <script src="../assets/js/initial-language.js"></script>
     <link rel="stylesheet" href="../assets/css/home-v2.css?v=20261127-historical" />
       <link rel="stylesheet" href="../assets/css/portfolio-shell.css?v=20261127-historical" />
   </head>
@@ -151,7 +155,7 @@
         </div>
       </section>
 
-      <section id="catalogo" class="section container">
+      <section id="catalogo" tabindex="-1" class="section container">
         <div class="catalog-grid">
           <article class="catalog-card reveal" data-project-category="ai tools">
             <span class="status local">

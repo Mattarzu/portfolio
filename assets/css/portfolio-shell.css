@@ -10,11 +10,33 @@
   --af-shell-line: rgba(214, 174, 98, 0.16);
   --af-shell-line-soft: rgba(255, 255, 255, 0.065);
   --af-shell-width: 1200px;
+  --af-shell-bar-height: 76px;
+  --af-proof-gap: 28px;
+  --af-proof-row-height: 78px;
+  --af-proof-rows: 1;
   --af-shell-shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
 }
 
 html {
   scroll-padding-top: 92px;
+}
+
+body > a.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1200;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--af-shell-gold);
+  color: #080808 !important; /* Override project-wide gold links. */
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 [data-lang="en"] {
@@ -39,6 +61,15 @@ body.af-shell-ready {
   color: var(--af-shell-text);
 }
 
+/* Reserve both blocks before the deferred script replaces the fallback header.
+   Include the header's bottom border and the strip's two outer borders. */
+@media (scripting: enabled) {
+  body > .site-header {
+    min-height: calc(var(--af-shell-bar-height) + 1px);
+    margin-bottom: calc(var(--af-proof-gap) + var(--af-proof-rows) * var(--af-proof-row-height) + 2px);
+  }
+}
+
 body.af-shell-ready > .site-header {
   display: none !important;
 }
@@ -55,7 +86,7 @@ body.af-shell-ready > .site-header {
 .af-shell-inner {
   display: flex;
   width: min(calc(100% - 40px), var(--af-shell-width));
-  min-height: 76px;
+  min-height: var(--af-shell-bar-height);
   align-items: center;
   justify-content: space-between;
   gap: 22px;
@@ -179,7 +210,7 @@ body.af-shell-ready > .site-header {
   display: grid;
   width: min(calc(100% - 40px), var(--af-shell-width));
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 28px auto 0;
+  margin: var(--af-proof-gap) auto 0;
   overflow: hidden;
   border: 1px solid var(--af-shell-line-soft);
   border-radius: 16px;
@@ -189,7 +220,7 @@ body.af-shell-ready > .site-header {
 
 .af-proof-item {
   display: grid;
-  min-height: 78px;
+  min-height: var(--af-proof-row-height);
   align-content: center;
   gap: 5px;
   padding: 15px 18px;
@@ -278,23 +309,31 @@ body.af-shell-ready > .site-header {
   color: #090a09 !important;
 }
 
-body.af-shell-ready .page,
-body.af-shell-ready main > .container,
-body.af-shell-ready main .container {
+/* Use the final geometry and line breaks on the first paint. */
+body .page,
+body main .container {
   width: min(calc(100% - 40px), var(--af-shell-width));
   max-width: var(--af-shell-width);
 }
 
-body.af-shell-ready .page {
+body .page {
   margin-inline: auto;
 }
 
-body.af-shell-ready .topbar {
+body .topbar {
   margin-top: 28px;
   border-color: var(--af-shell-line-soft) !important;
   border-radius: 14px;
   padding: 12px 15px;
   background: rgba(255, 255, 255, 0.02);
+}
+
+main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+main :is(p, li) {
+  text-wrap: pretty;
 }
 
 body.af-shell-ready main .card,
@@ -311,12 +350,6 @@ body.af-shell-ready main h1,
 body.af-shell-ready main h2,
 body.af-shell-ready main h3 {
   color: var(--af-shell-text);
-  text-wrap: balance;
-}
-
-body.af-shell-ready main p,
-body.af-shell-ready main li {
-  text-wrap: pretty;
 }
 
 body.af-shell-ready .eyebrow,
@@ -380,6 +413,10 @@ body.af-shell-ready .status.historical::before {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --af-proof-rows: 2;
+  }
+
   .af-shell-toggle {
     display: grid;
   }
@@ -439,13 +476,16 @@ body.af-shell-ready .status.historical::before {
 }
 
 @media (max-width: 560px) {
+  :root {
+    --af-proof-rows: 4;
+  }
+
   .af-shell-inner,
   .af-proof-strip,
   .af-conversion,
   .af-shell-footer-note,
-  body.af-shell-ready .page,
-  body.af-shell-ready main > .container,
-  body.af-shell-ready main .container {
+  body .page,
+  body main .container {
     width: min(calc(100% - 28px), var(--af-shell-width));
   }
 

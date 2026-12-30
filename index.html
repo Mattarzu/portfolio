@@ -1,6 +1,7 @@
 <!doctype html>
 <html
   lang="es-AR"
+  class="design-v4"
   data-title-es="Matías Mercado · Infraestructura de agentes, Linux y full stack"
   data-title-en="Matías Mercado · Agent infrastructure, Linux and full stack"
   data-description-es="Matías Mercado, Ingeniería en Sistemas en UTN Córdoba: infraestructura para agentes de IA, herramientas de seguridad Linux y sistemas full stack en la nube."
@@ -8,6 +9,7 @@
 >
   <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self'; form-action 'none'; connect-src 'self' https://mmlab-contact-api.mattm2.workers.dev; frame-src https://mattmercado.ezmatt1.chatgpt.site" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -30,6 +32,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mattarzu-portfolio.pages.dev/" />
     <meta property="og:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta property="og:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_AR" />
@@ -42,6 +45,7 @@
       content="Matías Mercado, Ingeniería en Sistemas en UTN Córdoba: infraestructura para agentes de IA, herramientas de seguridad Linux y sistemas full stack en la nube."
     />
     <meta name="twitter:image" content="https://mattarzu-portfolio.pages.dev/preview.png" />
+    <meta name="twitter:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
 
     <script type="application/ld+json">
       {
@@ -116,7 +120,9 @@
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="manifest" href="./site.webmanifest" />
+    <script src="./assets/js/initial-language.js"></script>
     <link rel="stylesheet" href="./assets/css/home-v3.css?v=20261215-labs" />
+    <link rel="stylesheet" href="./assets/css/home-v4.css?v=20261211-lab" data-allfiction-v4 />
     <noscript><link rel="stylesheet" href="./assets/css/home-v3-static.css" /></noscript>
   </head>
   <body>
@@ -181,7 +187,7 @@
       </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <section id="inicio" class="hero shell">
         <div class="hero-copy">
           <p class="overline">
@@ -292,8 +298,8 @@
         </div>
       </section>
 
-      <section id="ingenieria-reciente" class="section recent-work shell">
-        <header class="section-heading reveal">
+      <section id="ingenieria-reciente" class="section recent-work">
+        <header class="section-heading shell reveal">
           <div>
             <p class="overline">01 / <span data-lang="es">Sistemas de ingeniería</span><span data-lang="en">Engineering systems</span></p>
             <h2>
@@ -307,7 +313,7 @@
           </p>
         </header>
 
-        <div class="recent-grid">
+        <div class="recent-grid shell">
           <article id="agentscan" class="recent-card recent-card-featured reveal">
             <div class="recent-card-head">
               <span class="recent-number">01</span>
@@ -978,7 +984,7 @@
 
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a class="brand footer-brand" href="#inicio">
+        <a class="brand footer-brand" href="#inicio" aria-label="ALLFICTION Labs — inicio">
           <img src="./favicon.svg" width="34" height="34" alt="" aria-hidden="true" />
           <span class="brand-copy"><strong>ALLFICTION</strong><small>LABS</small></span>
         </a>
@@ -1075,6 +1081,7 @@
       </p>
     </aside>
 
+    <script src="./assets/js/af-client.js" defer></script>
     <script src="./contact-config.js?v=20261226-flagships" defer></script>
     <script src="./assets/js/contact-form.js?v=20260813-v14" defer></script>
     <script src="./assets/js/home-v3.js?v=20261226-flagships" defer></script>

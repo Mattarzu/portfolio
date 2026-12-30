@@ -10,7 +10,7 @@
   --text: #f5f0e7;
   --text-soft: #ded7cb;
   --muted: #aaa297;
-  --muted-dark: #746d64;
+  --muted-dark: #9b948b;
   --gold: #ff6b16;
   --gold-high: #ff8a3d;
   --gold-low: #9d3d0f;
@@ -224,10 +224,7 @@ html.design-v4 .hero-stage {
 html.design-v4 .hero-stage::before {
   position: absolute;
   z-index: -2;
-  top: 8%;
-  right: -8%;
-  bottom: 8%;
-  left: -8%;
+  inset: 8% max(-8%, -24px);
   border-radius: 50%;
   background: radial-gradient(circle at 52% 45%, rgba(255, 107, 22, 0.21), rgba(255, 107, 22, 0.055) 34%, transparent 69%);
   filter: blur(22px);
@@ -309,7 +306,7 @@ html.design-v4 .stage-label {
 }
 
 html.design-v4 .stage-label small {
-  color: #7e766d;
+  color: var(--muted-dark);
   font-size: 0.55rem;
   letter-spacing: 0.24em;
 }
@@ -364,7 +361,7 @@ html.design-v4 .stage-modules > div:nth-child(3) {
 }
 
 html.design-v4 .stage-modules small {
-  color: #817a71;
+  color: var(--muted-dark);
   font-size: 0.53rem;
   letter-spacing: 0.08em;
 }
@@ -432,6 +429,11 @@ html.design-v4 .signal-grid span {
   font-weight: 720;
 }
 
+/* Keep the full-bleed backgrounds and tilted phone inside the page edges. */
+html.design-v4 main {
+  overflow-x: clip;
+}
+
 /* Selected systems — warm editorial section */
 html.design-v4 .recent-work {
   position: relative;
@@ -443,21 +445,17 @@ html.design-v4 .recent-work {
 html.design-v4 .recent-work::before {
   position: absolute;
   z-index: -2;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
+  inset: 0;
   background:
     radial-gradient(circle at 86% 11%, rgba(255, 107, 22, 0.16), transparent 23rem),
     linear-gradient(180deg, #f1ebe2 0%, #e9e1d6 100%);
   content: "";
-  transform: translateX(-50%);
 }
 
 html.design-v4 .recent-work::after {
   position: absolute;
   z-index: -1;
-  inset: 0 calc((100vw - 100%) / -2);
+  inset: 0;
   background-image:
     linear-gradient(rgba(21, 18, 15, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(21, 18, 15, 0.035) 1px, transparent 1px);
@@ -525,6 +523,7 @@ html.design-v4 .recent-card:not(.recent-card-featured) .recent-number {
 
 html.design-v4 .recent-card:not(.recent-card-featured) .status-pill {
   border-color: rgba(21, 18, 15, 0.12);
+  color: #364d6b;
 }
 
 html.design-v4 .recent-card:not(.recent-card-featured) .recent-domain {
@@ -625,8 +624,9 @@ html.design-v4 .mesh-node {
   color: #21342a;
 }
 
+html.design-v4 .mesh-bus span,
 html.design-v4 .mesh-node small {
-  color: #6e766f;
+  color: #45574c;
 }
 
 html.design-v4 .mesh-node-main {

@@ -1,6 +1,23 @@
 (() => {
   const root = document.documentElement;
   const languageKey = "allfiction_language";
+  const legacyLanguageKey = "mmlab_language";
+
+  function readStored(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function writeStored(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Persistence is optional when storage is blocked.
+    }
+  }
   const languageButtons = Array.from(document.querySelectorAll("[data-language]"));
   const pageTitle = {
     "es-AR": root.dataset.titleEs,
@@ -23,6 +40,15 @@
   function setLanguage(value, syncUrl = true) {
     const language = normalizeLanguage(value);
     root.lang = language;
+    const english = language === "en-GB";
+    document.querySelector(".language-switch")?.setAttribute("aria-label", english ? "Language" : "Idioma");
+    document.querySelector("#main-nav")?.setAttribute("aria-label", english ? "Main navigation" : "Navegación principal");
+    const brand = document.querySelector(".brand[aria-label]");
+    if (brand) {
+      const name = brand.getAttribute("aria-label").split(" — ")[0];
+      brand.setAttribute("aria-label", name + (english ? " — home" : " — inicio"));
+    }
+    setMeta("meta[property='og:locale']", english ? "en_GB" : "es_AR");
 
     languageButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
@@ -40,7 +66,9 @@
       setMeta("meta[name='twitter:description']", pageDescription[language]);
     }
 
-    localStorage.setItem(languageKey, language);
+    document.dispatchEvent(new CustomEvent("allfiction:language", { detail: { language } }));
+    writeStored(languageKey, language);
+    writeStored(legacyLanguageKey, language);
 
     if (syncUrl) {
       const url = new URL(window.location.href);
@@ -55,7 +83,7 @@
   });
 
   const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-  const savedLanguage = localStorage.getItem(languageKey);
+  const savedLanguage = readStored(languageKey) || readStored(legacyLanguageKey);
   setLanguage(requestedLanguage || savedLanguage || navigator.language, false);
 
   document.querySelectorAll("[data-current-year]").forEach((node) => {

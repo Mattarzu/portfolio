@@ -11,12 +11,28 @@
     : basename.includes(".") ? basename : `${basename}.html`;
   const isCatalog = /\/projects\/?$/.test(window.location.pathname) || pageName === "index.html";
   const isErgo = pageName === "ergo-v2.html";
-  const isRouter = pageName === "router-llm.html";
+  const routerI18n = pageName === "router-llm.html" ? window.MMLAB_I18N : null;
 
   const normalizeLanguage = (value) =>
     String(value || "").toLowerCase().startsWith("en") ? "en-GB" : "es-AR";
 
   const localized = (es, en) => (normalizeLanguage(root.lang) === "en-GB" ? en : es);
+
+  const readStored = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+
+  const writeStored = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Persistence is optional when storage is blocked.
+    }
+  };
 
   const proofByPage = {
     "crypto-risk-engine.html": [
@@ -156,7 +172,7 @@
     ["Navegación", "Navigation"],
     ["Resumen técnico", "Technical summary"],
     ["Vista previa de ERGO CLUB", "ERGO CLUB preview"],
-    ["Captura de la web pública de ERGO CLUB", "Public ERGO CLUB website screenshot"],
+    ["Captura de la aplicación ERGO CLUB", "ERGO CLUB application screenshot"],
     ["Superficies del producto ERGO CLUB", "ERGO CLUB product surfaces"],
     ["Estado del producto ERGO CLUB", "ERGO CLUB product status"],
     ["Arquitectura técnica de ERGO CLUB", "ERGO CLUB technical architecture"],
@@ -224,14 +240,17 @@
   }
 
   function setLanguage(value, syncUrl = true) {
+    if (routerI18n) {
+      routerI18n.setLanguage(value, { syncUrl });
+      return;
+    }
+
     const language = normalizeLanguage(value);
     root.lang = language;
-    localStorage.setItem(languageKey, language);
-    localStorage.setItem(legacyLanguageKey, language);
+    writeStored(languageKey, language);
+    writeStored(legacyLanguageKey, language);
 
-    if (isRouter && window.MMLAB_I18N?.setLanguage) {
-      window.MMLAB_I18N.setLanguage(language, { syncUrl });
-    } else if (syncUrl) {
+    if (syncUrl) {
       const url = new URL(window.location.href);
       if (language === "es-AR") url.searchParams.delete("lang");
       else url.searchParams.set("lang", "en");
@@ -291,8 +310,8 @@
           <img src="../favicon.svg" width="38" height="38" alt="" aria-hidden="true" />
           <span><strong>ALLFICTION</strong><small>LABS</small></span>
         </a>
-        <button class="af-shell-toggle" type="button" aria-expanded="false" data-af-shell-toggle>☰</button>
-        <div class="af-shell-actions" data-af-shell-actions>
+        <button class="af-shell-toggle" type="button" aria-expanded="false" aria-controls="af-shell-actions" data-af-shell-toggle>☰</button>
+        <div id="af-shell-actions" class="af-shell-actions" data-af-shell-actions>
           <nav class="af-shell-nav" data-af-shell-nav>
             <a href="../index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
             <a href="./index.html" aria-current="page"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
@@ -308,7 +327,9 @@
           </a>
         </div>
       </div>`;
-    body.prepend(header);
+    const skipLink = document.querySelector("body > .skip-link");
+    if (skipLink) skipLink.after(header);
+    else body.prepend(header);
 
     const toggle = header.querySelector("[data-af-shell-toggle]");
     const menu = header.querySelector("[data-af-shell-actions]");
@@ -330,6 +351,15 @@
         toggle.setAttribute("aria-expanded", "false");
         toggle.textContent = "☰";
       });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.classList.contains("is-open")) return;
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+      updateAccessibleCopy(normalizeLanguage(root.lang));
+      toggle.focus({ preventScroll: true });
     });
   }
 
@@ -388,17 +418,6 @@
     });
   }
 
-  window.addEventListener("mmlab:languagechange", (event) => {
-    const language = normalizeLanguage(event.detail?.language || root.lang);
-    root.lang = language;
-    localStorage.setItem(languageKey, language);
-    localStorage.setItem(legacyLanguageKey, language);
-    updateMetadata(language);
-    translateErgo(language);
-    syncLanguageButtons(language);
-    updateAccessibleCopy(language);
-  });
-
   buildHeader();
   buildProofStrip();
   buildConversion();
@@ -406,7 +425,20 @@
   body.classList.add("af-shell-ready");
   body.dataset.afPage = isCatalog ? "catalog" : pageName.replace(/\.html$/, "");
 
-  const requested = new URLSearchParams(window.location.search).get("lang");
-  const saved = localStorage.getItem(languageKey) || localStorage.getItem(legacyLanguageKey);
-  setLanguage(requested || saved || navigator.language, false);
+  if (routerI18n) {
+    // i18n.js owns the router's locale, metadata, URL and storage for all nine languages.
+    const syncRouter = () => {
+      syncLanguageButtons(root.lang);
+      updateAccessibleCopy(root.lang);
+    };
+    window.addEventListener("mmlab:languagechange", syncRouter);
+    syncRouter();
+  } else {
+    window.addEventListener("mmlab:languagechange", (event) => {
+      setLanguage(event.detail?.language || root.lang, false);
+    });
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    const saved = readStored(languageKey) || readStored(legacyLanguageKey);
+    setLanguage(requested || saved || navigator.language, false);
+  }
 })();

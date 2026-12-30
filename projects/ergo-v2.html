@@ -8,6 +8,7 @@
 >
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self'; form-action 'self'; connect-src 'self'; frame-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ERGO CLUB — Proyecto ALLFICTION Labs</title>
   <meta name="description" content="ERGO CLUB es una plataforma web/PWA para gestión de gimnasio, socios, staff, membresías, pagos y experiencia mobile. Proyecto desarrollado por ALLFICTION Labs.">
@@ -17,16 +18,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mattarzu-portfolio.pages.dev/projects/ergo-v2.html">
   <meta property="og:image" content="https://mattarzu-portfolio.pages.dev/preview.png">
+  <meta property="og:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="ALLFICTION Labs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ERGO CLUB — Proyecto ALLFICTION Labs">
   <meta name="twitter:description" content="Plataforma multi-sede para gimnasios con experiencia pública, administración y operaciones en tiempo real.">
   <meta name="twitter:image" content="https://mattarzu-portfolio.pages.dev/preview.png">
+  <meta name="twitter:image:alt" content="AF Systems Studio, Córdoba. Engineering that reaches production. Crypto Risk, Qivox, PolyLLM Router." />
   <link rel="canonical" href="https://mattarzu-portfolio.pages.dev/projects/ergo-v2.html">
   <link rel="alternate" hreflang="es-AR" href="https://mattarzu-portfolio.pages.dev/projects/ergo-v2.html">
   <link rel="alternate" hreflang="en" href="https://mattarzu-portfolio.pages.dev/projects/ergo-v2.html?lang=en">
   <meta name="theme-color" content="#080808">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
   <style>
     :root {
@@ -524,7 +528,7 @@
 
     @media (max-width: 820px) {
       .hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .topbar {
@@ -542,6 +546,13 @@
 
       .btn {
         width: 100%;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero-main h1 {
+        font-size: max(2rem, 10.4vw);
+        overflow-wrap: anywhere;
       }
     }
   </style>
@@ -842,7 +853,12 @@
   </head>
 
 <body>
-  <main class="page">
+  <a class="skip-link" href="#contenido">
+    <span data-lang="es">Saltar al contenido</span>
+    <span data-lang="en">Skip to content</span>
+  </a>
+  <div class="site-header" aria-hidden="true"></div>
+  <main id="contenido" tabindex="-1" class="page">
     <nav class="topbar" aria-label="Navegación">
       <a class="back" href="./index.html">← Volver a proyectos</a>
       <span class="badge">ALLFICTION Labs · Proyecto publicado</span>
@@ -1117,64 +1133,7 @@
     </section>
   </main>
 
-  <script id="MM-LAB-SCROLL-REVEAL-JS">
-    (() => {
-      const revealSelector = [
-        'section',
-        '.project-card',
-        '.ergo-home-card',
-        '.ergo-v2-card',
-        '.card',
-        '.item',
-        '.metric',
-        '.surface-card',
-        '.status-card',
-        '.arch-node',
-        '.arch-note',
-        '.roadmap-item',
-        '.tech-card',
-        '.service-card',
-        '.redwatch-isolated-card'
-      ].join(',')
-
-      const prepareReveal = () => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-        const nodes = Array
-          .from(document.querySelectorAll(revealSelector))
-          .filter((node) => {
-            if (node.closest('[data-no-reveal]')) return false
-            if (node.classList.contains('mm-reveal')) return false
-            return true
-          })
-
-        nodes.forEach((node, index) => {
-          node.classList.add('mm-reveal')
-          node.classList.add(`mm-reveal-delay-${index % 4}`)
-        })
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return
-            entry.target.classList.add('mm-visible')
-            observer.unobserve(entry.target)
-          })
-        }, {
-          root: null,
-          threshold: 0.12,
-          rootMargin: '0px 0px -8% 0px'
-        })
-
-        nodes.forEach((node) => observer.observe(node))
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', prepareReveal)
-      } else {
-        prepareReveal()
-      }
-    })()
-  </script>
+  <script src="../assets/js/ergo-reveal.js" defer></script>
 
     <script src="../assets/js/portfolio-shell.js?v=20261215-labs" defer></script>
   </body>
