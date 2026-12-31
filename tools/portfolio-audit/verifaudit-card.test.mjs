@@ -16,11 +16,16 @@ test("VerifAudit public project has consistent home and catalog references", () 
   };
   for (const card of [article(home, "verifaudit"), article(catalog, "verifaudit-card")]) {
     assert.match(card, /<h3>VerifAudit Core<\/h3>/);
-    assert.match(card, /data-lang="es">Código abierto · MIT</);
-    assert.match(card, /data-lang="en">Open source · MIT</);
+    assert.match(card, /data-lang="es">Código abierto · Apache-2\.0</);
+    assert.match(card, /data-lang="en">Open source · Apache-2\.0</);
+    assert.match(card, /La revisión presentada a Codex for Open Source \(e8ce55cb\) se publicó bajo MIT\./);
+    assert.match(card, /The revision submitted to Codex for Open Source \(e8ce55cb\) was licensed under MIT\./);
+    assert.doesNotMatch(card, /(?:Código abierto|Open source) · MIT|<(?:li|b)>MIT<\//);
     assert.ok(card.includes('href="' + repo + '"'));
     assert.doesNotMatch(card, /mattarzu\.github\.io/);
   }
+  assert.match(article(home, "verifaudit"), /<b>Apache-2\.0<\/b>/);
+  assert.match(article(catalog, "verifaudit-card"), /<li>Apache-2\.0<\/li>/);
   assert.match(article(catalog, "verifaudit-card"), /data-project-category="ai tools"/);
   assert.match(article(catalog, "verifaudit-card"), /href="\.\.\/index\.html#verifaudit"/);
   const projects = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])
@@ -46,6 +51,9 @@ test("VerifAudit card is bilingual, reachable, responsive and filterable", { ski
             const button = filter => 'document.querySelector(\'[data-project-filter="' + filter + '"]\')';
             assert.ok(await list.evaluate("!!" + card));
             assert.equal(await list.evaluate(card + ".querySelector('h3').textContent"), "VerifAudit Core");
+            const status = lang === "es" ? "Código abierto · Apache-2.0" : "Open source · Apache-2.0";
+            assert.equal(await list.evaluate(card + ".querySelector('.status [data-lang=" + lang + "]').textContent"), status);
+            assert.match(await list.evaluate(card + ".querySelector('p [data-lang=" + lang + "]').textContent"), /e8ce55cb.*MIT/s);
             assert.ok(await list.evaluate("getComputedStyle(" + card + ".querySelector('[data-lang=" + lang + "]')).display !== 'none'"));
             for (const [filter, hidden] of [["ai", false], ["tools", false], ["production", true], ["all", false]]) {
               await list.evaluate(button(filter) + ".click()");
@@ -56,6 +64,8 @@ test("VerifAudit card is bilingual, reachable, responsive and filterable", { ski
             await list.evaluate(card + ".querySelector('a').click()");
             await list.waitFor('location.hash === "#verifaudit" && document.readyState === "complete" && !!document.getElementById("verifaudit")');
             assert.equal(await list.evaluate('document.querySelector("#verifaudit a").href'), repo);
+            assert.equal(await list.evaluate('document.querySelector("#verifaudit .status-pill [data-lang=' + lang + ']").textContent'), status);
+            assert.match(await list.evaluate('document.querySelector("#verifaudit .recent-summary [data-lang=' + lang + ']").textContent'), /e8ce55cb.*MIT/s);
             assert.ok(await list.evaluate('getComputedStyle(document.querySelector("#verifaudit [data-lang=' + lang + ']")).display !== "none"'));
             assert.equal(await list.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 0);
           } finally {
