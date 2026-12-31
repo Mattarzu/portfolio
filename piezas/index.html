@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:">
+  <title>Proyectos en movimiento · Matías Mercado</title>
+  <link rel="stylesheet" href="galeria.css">
+  <script defer src="arte.js"></script>
+  <script defer src="galeria.js"></script>
+</head>
+<body>
+  <main>
+    <header><strong>Matías Mercado</strong><span>PORTFOLIO &nbsp; / &nbsp; 2026</span></header>
+    <h1>Proyectos en movimiento</h1>
+    <noscript>Activá JavaScript para generar las piezas en tu navegador.</noscript>
+    <section aria-label="Reel de proyectos">
+      <div id="reel" role="img"></div>
+      <div class="barra">
+        <button id="pausa" type="button">Reproducir</button>
+        <button id="previo" type="button" aria-label="Proyecto anterior">←</button>
+        <button id="proximo" type="button" aria-label="Proyecto siguiente">→</button>
+        <span>LOOP · 12,5 s</span>
+      </div>
+    </section>
+    <section aria-labelledby="posts">
+      <div class="barra">
+        <h2 id="posts">Plantillas</h2>
+        <label>Proyecto <select id="proyecto"></select></label>
+      </div>
+      <div class="grilla">
+        <article>
+          <h3>Open Graph</h3>
+          <div class="marco"><img id="og" width="1200" height="630" alt=""></div>
+          <button type="button" data-png="og">PNG ↓ 1200 × 630</button>
+        </article>
+        <article>
+          <h3>Post cuadrado</h3>
+          <div class="marco"><img id="cuadrado" width="1080" height="1080" alt=""></div>
+          <button type="button" data-png="cuadrado">PNG ↓ 1080 × 1080</button>
+        </article>
+        <article>
+          <h3>Historia</h3>
+          <div class="marco"><img id="vertical" width="1080" height="1920" alt=""></div>
+          <button type="button" data-png="vertical">PNG ↓ 1080 × 1920</button>
+        </article>
+      </div>
+      <p id="estado" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
