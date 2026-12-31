@@ -23,7 +23,7 @@
     updateMotion();
   });
 
-  function showRoute() {
+  function showRoute(event) {
     const target = document.getElementById(location.hash.slice(1));
     const next = target?.closest(".route") || (target ? current : null) || routes[0];
     if (next !== current) {
@@ -36,6 +36,12 @@
       renderBlueprint(current);
       current.querySelector("figure").append(toggle);
       updateMotion();
+      // Los destinos ocultos no reciben el foco nativo al cambiar el hash.
+      if (event && target === current) {
+        const heading = current.querySelector("h1");
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
     }
     if (target === current || !target) window.scrollTo(0, 0);
     else if (target.closest(".route")) target.scrollIntoView();
