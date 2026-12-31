@@ -1,0 +1,281 @@
+:root {
+  color-scheme: dark;
+  --ink: #f2f7fc;
+  --muted: #b0c1d2;
+  --cyan: #65e3ff;
+  --rule: #223750;
+  --night: #050c16;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--night);
+}
+* { box-sizing: border-box }
+[hidden], .symbols { display: none !important }
+body, figure, h1, h2, h3, p, ul, ol { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { cursor: pointer; font: inherit; background: transparent; color: inherit; border: 0; padding: 0 }
+a, button { -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 3px solid #ffe596; outline-offset: 4px }
+main:focus { outline: none }
+::selection { color: var(--night); background: var(--cyan) }
+.skip { position: absolute; left: 10px; top: 10px; padding: 12px; z-index: 3; background: #102033; transform: translateY(-150%) }
+.skip:focus { transform: none }
+.wrap { width: min(86%, 1240px); margin-inline: auto }
+a, .mast, .tools, nav, .languages, .actions, .heading, footer .wrap { display: flex; align-items: center }
+a { gap: .65em }
+a:not(.brand) > svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.up { transform: rotate(-45deg) }
+.down { transform: rotate(90deg) }
+header { background: #060d17; border-bottom: 1px solid var(--rule) }
+.mast, .heading, footer .wrap { justify-content: space-between }
+.mast { min-height: 82px }
+.brand { font-size: 20px; font-weight: 700; letter-spacing: -.045em; gap: 12px }
+.brand svg, .more, footer a { color: var(--cyan) }
+nav { align-self: stretch; gap: clamp(26px, 3vw, 52px) }
+nav a { position: relative; height: 100%; color: var(--muted); font-size: 15px; font-weight: 500 }
+nav a[aria-current] { color: var(--cyan) }
+nav a[aria-current]::after {
+  position: absolute;
+  content: "";
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  box-shadow: 0 -3px 15px #47dfff55;
+}
+.tools { gap: 24px }
+.languages { gap: 2px; color: var(--muted); font: 14px var(--mono) }
+.languages::before { content: "/"; color: #56728a; order: 1 }
+.languages button { min-width: 32px; min-height: 44px }
+.languages button:last-child { order: 2 }
+.languages [aria-pressed="true"] { color: var(--cyan); font-weight: bold }
+.home, .secondary { border: 1px solid #34506b; background: #0a152287 }
+.home { font-size: 14px; padding: 10px 16px; border-radius: 6px }
+a:hover, button:hover { color: var(--cyan) }
+.home:hover, .secondary:hover, .card:hover, .pause:hover { border-color: var(--cyan) }
+.route { position: relative; isolation: isolate; scroll-margin-top: 120px }
+.route::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(880px, 100%);
+  background:
+    linear-gradient(90deg, #050c1699, transparent 80%),
+    linear-gradient(#4c9ab815 1px, transparent 1px) center top / 36px 36px,
+    linear-gradient(90deg, #4c9ab815 1px, transparent 1px) center top / 36px 36px,
+    radial-gradient(ellipse 42% 55% at 74% 32%, #07325b99, transparent),
+    linear-gradient(180deg, #081422, var(--night));
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.hero { display: grid; grid-template-columns: 49% 51%; align-items: center; padding-block: 30px 34px }
+.intro { padding-block: 52px; z-index: 1 }
+.eyebrow, .tag, figcaption {
+  color: var(--cyan);
+  font: 600 12px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.eyebrow { display: flex; gap: 14px; align-items: center; font-size: 13px; letter-spacing: .16em }
+.eyebrow::before, h2::before {
+  content: "";
+  width: 27px;
+  height: 14px;
+  transform: skew(-27deg);
+  margin-left: 4px;
+  background: repeating-linear-gradient(90deg, var(--cyan) 0 5px, transparent 5px 10px);
+}
+h1 { font-size: clamp(52px, 5.9vw, 86px); line-height: 1.025; letter-spacing: -.062em; margin-block: 24px }
+h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--cyan);
+  background: linear-gradient(115deg,#77efff 5%,#50cdff 60%,#649cff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:lang(en) #studio { font-size: clamp(48px, 5.35vw, 77px) }
+.lead { max-width: 27em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); text-wrap: pretty }
+.actions { gap: 15px; margin-top: 34px; flex-wrap: wrap }
+.actions a { min-height: 52px; padding: 0 22px; border-radius: 6px; font-size: 16px; font-weight: 600; justify-content: center; gap: 16px }
+.primary { color: #031424; background: var(--cyan); box-shadow: 0 4px 26px #32ccff14 }
+.primary:hover { background: #a8eeff; color: #031424 }
+.secondary { color: #ebf4ff }
+figure { position: relative; color: var(--cyan) }
+figure:not(:has(svg)), .art:empty { display: none }
+.hero:not(:has(figure svg)) { grid-template-columns: 1fr }
+.card:has(.art:empty) { padding-left: 24px }
+figure > svg, .art svg { width: 100%; display: block; overflow: visible }
+figcaption {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .11em;
+}
+figcaption span { color: #aec8df; display: flex; align-items: center }
+figcaption span::before { content: ""; width: 26px; height: 1px; background: #41647c; margin-inline: 12px }
+.pause {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #2a4763;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  color: #a9c6da;
+}
+.pause::before { content: ""; width: 5px; height: 11px; border-inline: 2px solid currentColor }
+.paused .pause::before { width: 0; height: 0; border: 6px solid transparent; border-right: none; border-left: 9px solid currentColor; margin-left: 3px }
+@keyframes pulse { to { stroke-dashoffset: -200 } }
+@keyframes drift { 50% { transform: translateY(-6px) } }
+@media (prefers-reduced-motion: no-preference) {
+  .flow { animation: pulse 3s linear infinite }
+  .float { animation: drift 6s ease-in-out infinite }
+  .paused :is(.flow, .float) { animation-play-state: paused }
+}
+@media (prefers-reduced-motion: reduce) { .pause { display: none } }
+.block { border-top: 1px solid var(--rule); position: relative; padding-block: 44px 54px }
+.block::before, .block::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: -7px;
+  left: -6px;
+  background: linear-gradient(#5786a4 0 0) center/100% 1px no-repeat,
+              linear-gradient(#5786a4 0 0) center/1px 100% no-repeat;
+}
+.block::after { right: -6px; left: auto }
+h2 { display: flex; align-items: center; gap: 16px; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.045em; line-height: 1.18 }
+h2::before { width: 4px; height: .77em; margin-left: 5px; flex: none; transform: skew(-18deg) }
+.more, footer a { font-size: 15px; font-weight: 500; min-height: 40px; gap: .5em }
+.more:hover, footer a:hover { color: white }
+.cards, .steps { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px }
+.card {
+  position: relative;
+  background: linear-gradient(115deg,#0a1d30,#0a1421 72%);
+  border-radius: 10px;
+  border: 1px solid #263d54;
+  gap: 5%;
+  overflow: hidden;
+  padding: 30px 38px 30px 0;
+}
+.card:hover { color: var(--ink) }
+.card > svg { position: absolute; right: 20px; top: 20px; color: var(--cyan) }
+.art {
+  width: 32%;
+  align-self: stretch;
+  flex: none;
+  display: grid;
+  align-items: center;
+  color: #58deff;
+  background: radial-gradient(ellipse at center,#0b528955,transparent 70%);
+}
+.art[data-art="risk"] { color: #79a7ff; background: radial-gradient(ellipse at center,#1d48b744,transparent 70%) }
+.tag { letter-spacing: .075em; font-size: 11px; margin-bottom: 9px }
+[data-art="risk"] + div .tag { color: #90b8ff }
+h3 { font-size: clamp(22px, 1.85vw, 27px); letter-spacing: -.035em }
+h3 + p, .rows { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--muted) }
+.steps, .rows { padding: 0; list-style: none }
+.steps { grid-template-columns: repeat(4, 1fr); gap: 36px; counter-reset: step }
+.steps li { counter-increment: step }
+.steps li::before { display: block; content: "0" counter(step) " /"; font: 14px var(--mono); margin-bottom: 16px; color: var(--cyan) }
+.rows { margin-top: 24px }
+.rows li { display: grid; grid-template-columns: 32% 1fr; align-items: center; padding: 15px 0; border-block-start: 1px solid var(--rule) }
+.rows a { font-size: 18px; color: var(--ink); min-height: 40px; justify-self: start }
+.rows svg, .rows a:hover { color: var(--cyan) }
+footer { border-top: 1px solid var(--rule) }
+footer .wrap { font: 12px var(--mono); color: var(--muted); padding-block: 22px; flex-wrap: wrap; gap: 10px }
+footer b { color: var(--cyan); margin-inline: 8px }
+footer a { font-family: Arial, sans-serif }
+@media (max-width: 1120px) {
+  .wrap { width: 91% }
+  .actions { gap: 10px }
+  .actions a { padding-inline: 16px; font-size: 15px; gap: 10px }
+  .card { gap: 2%; padding-right: 30px }
+  .card > svg { right: 12px; top: 12px }
+  .tag { font-size: 10px }
+}
+@media (max-width: 960px) {
+  .brand { font-size: 18px; gap: 8px }
+  .brand svg { width: 36px }
+  nav { gap: 20px }
+  .tools { gap: 10px }
+  .home { display: none }
+  .intro { padding-block: 32px }
+  .actions a { font-size: 14px; padding-inline: 13px; gap: 6px }
+  .lead { font-size: 16px }
+  .hero { grid-template-columns: 51% 49% }
+  figure svg > text { font-size: 18px }
+  .cards { gap: 16px }
+  .card { display: block; padding: 0 20px 24px }
+  .art { width: 180px; margin: 0 auto }
+  .card > svg { right: 20px; top: 20px }
+  .steps { grid-template-columns: repeat(2,1fr) }
+  .rows li { grid-template-columns: 38% 1fr }
+}
+@media (max-width: 760px) {
+  .wrap { width: 89% }
+  .mast { flex-wrap: wrap; padding-top: 8px }
+  nav { order: 3; width: 100%; justify-content: space-between; gap: 0; height: 54px }
+  nav a { gap: .4em; font-size: 14px }
+  .route::before { background-position: center; background-size: auto, 28px 28px, 28px 28px, 130% 80%, auto }
+  .hero { display: block; padding-block: 42px 28px }
+  .intro { padding: 0 }
+  .eyebrow { font-size: 11px; gap: 10px; letter-spacing: .13em }
+  .eyebrow::before { height: 12px }
+  h1, :lang(en) #studio { font-size: clamp(40px, 12.3vw, 66px); margin-block: 17px }
+  :lang(en) #studio { font-size: clamp(36px, 10.9vw, 60px) }
+  .actions { margin-top: 24px }
+  .actions a { padding-inline: clamp(10px, 3vw, 18px); min-height: 48px }
+  figure { margin: 16px auto 0; max-width: 480px }
+  figcaption { font-size: 10px; bottom: 3% }
+  .block { padding-block: 32px }
+  .heading { align-items: flex-start; gap: 8px; flex-wrap: wrap }
+  h2 { font-size: 25px; gap: 11px }
+  .more { min-height: 30px; font-size: 14px }
+  .cards { grid-template-columns: 1fr; margin-top: 18px }
+  .card { display: flex; gap: 4%; padding: 24px 32px 24px 0 }
+  .card > svg { right: 12px; top: 12px }
+  .art { width: 29% }
+  .rows li { grid-template-columns: 1fr }
+}
+@media (max-width: 500px) {
+  .steps { grid-template-columns: 1fr; gap: 24px }
+  .steps li::before { margin-bottom: 6px }
+  .card { display: block; padding: 0 20px 24px }
+  .art { width: 185px }
+  .card > svg { right: 20px; top: 20px }
+}
+@media (max-width: 374px) {
+  nav a { font-size: 13px }
+  nav svg { display: none }
+  .actions { display: grid; grid-template-columns: 1fr }
+  .languages { font-size: 13px }
+  .languages button { min-width: 26px }
+  .brand { font-size: 17px }
+  .pause { width: 32px; height: 32px }
+  figcaption { font-size: 9px }
+}
+@media (forced-colors: active) {
+  h1 em { -webkit-text-fill-color: currentColor }
+  .primary, nav a[aria-current], .languages button[aria-pressed="true"] { outline: 1px solid }
+}
