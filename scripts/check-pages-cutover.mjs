@@ -223,6 +223,10 @@ function assertPublishedOutput() {
     "assets/js/home-v15.js",
     "assets/css/home-v15.css",
     "assets/brand/allfiction-software-hero-960.webp",
+    "piezas/index.html",
+    "piezas/galeria.css",
+    "piezas/arte.js",
+    "piezas/galeria.js",
   ]) {
     if (!statSync(join(destination, asset), { throwIfNoEntry: false })?.isFile()) {
       report(`published output is missing ${asset}`);

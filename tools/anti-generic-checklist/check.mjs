@@ -202,7 +202,7 @@ async function checkDeadControls(page, origin, path, label) {
         dialog: document.querySelector("[data-ai-panel]")?.getAttribute("aria-hidden") || "",
         pressed: [...document.querySelectorAll("[aria-pressed]")].map((el) => el.getAttribute("aria-pressed")).join(""),
         filter: [...document.querySelectorAll("[data-project-category]")].filter((el) => !el.hidden).length,
-        live: [...document.querySelectorAll("[aria-live], [data-factor-value], [data-decision], [data-contact-status]")].map((el) => el.textContent).join("|"),
+        live: [...document.querySelectorAll('[aria-live], [role="status"], [data-factor-value], [data-decision], [data-contact-status]')].map((el) => el.textContent).join("|"),
       });
 
     for (const toggle of document.querySelectorAll("[data-nav-toggle], [data-af-shell-toggle], .nav-toggle")) {

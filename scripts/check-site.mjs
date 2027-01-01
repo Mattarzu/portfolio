@@ -1,4 +1,5 @@
 import { legacy404References } from "./prepare-pages-output.mjs";
+import "./check-piezas.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
@@ -208,6 +209,14 @@ const budgets = [
 for (const [path, maximum] of budgets) {
   const size = statSync(join(root, path)).size;
   if (size > maximum) report(`${path}: ${size} bytes supera el presupuesto de ${maximum}`);
+}
+
+// Reuse the workflow's pinned validator without requiring npm downloads offline.
+if (process.env.GITHUB_ACTIONS === "true") {
+  const galleryHtml = spawnSync("npx", ["--yes", "html-validate@11.5.6", "piezas/index.html"], {
+    stdio: "inherit",
+  });
+  if (galleryHtml.status !== 0) report("piezas/index.html: falló html-validate");
 }
 
 const afRegressionCheck = spawnSync(

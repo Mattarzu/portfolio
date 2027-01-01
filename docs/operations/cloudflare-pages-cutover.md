@@ -31,7 +31,13 @@ Archivos de la raíz: `index.html`, `404.html`, `robots.txt`, `sitemap.xml`,
 `site.webmanifest`, `styles.css`, `main.js`, `contact-config.js`,
 `favicon.svg`, `preview.png`.
 
-Directorios: `assets/`, `projects/`, `panels/`.
+Se copian los directorios `assets/`, `projects/`, `panels/` y `piezas/`.
+
+La galería se sirve en `/piezas/`. Antes de publicar, ejecutá
+`node scripts/check-pages-cutover.mjs` para comprobar que `dist/piezas/`
+incluya `index.html`, `galeria.css`, `arte.js` y `galeria.js`.
+También podés abrir `piezas/index.html` sin conexión, elegir un proyecto
+en **Plantillas** y descargar el PNG del formato elegido.
 
 Quedan fuera `mmlab-contact-worker/`, `mmlab-contact-api/`, `docs/`,
 `scripts/`, `evals/`, `.github/` y los tests. `wrangler.toml` contiene
