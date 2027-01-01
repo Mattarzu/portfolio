@@ -13,7 +13,7 @@ assert.ok(output, "Indicá un directorio de salida para los PNG");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
   await mkdir(output, { recursive: true });
-  const page = await browser.newPage({ offline: true, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ offline: true, deviceScaleFactor: 1, locale: "es-AR" });
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("request", req => {
@@ -46,6 +46,11 @@ try {
       for (const lang of ["en", "es"]) {
         await page.locator(`button[lang="${lang}"]`).click();
         assert.equal(await page.locator("html").getAttribute("lang"), lang === "es" ? "es-AR" : lang);
+        const url = new URL(page.url());
+        assert.equal(url.searchParams.get("lang"), lang);
+        assert.equal(url.hash, "#" + id);
+        assert.equal(await page.locator(`#${id} .pause`).getAttribute("aria-label"),
+          lang === "es" ? "Pausar animación" : "Pause animation");
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           `Desborde en ${id} / ${lang} / ${width}px`);
       }
@@ -81,6 +86,32 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await page.locator(".pause").isVisible(), false);
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+
+  // La URL prevalece sobre el español guardado y la preferencia se comparte con las fichas.
+  await page.goto(pageUrl.href + "?ref=qa&lang=en#builders");
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.match(await page.locator("#clientes .card").first().textContent(), /screenshot of the historical demo/);
+  assert.deepEqual(await page.evaluate(() => [localStorage.allfiction_language, localStorage.mmlab_language]),
+    ["en-GB", "en-GB"]);
+  await page.goto(pageUrl.href + "?ref=qa#builders");
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  await page.locator('button[lang="es"]').click();
+  assert.equal(new URL(page.url()).searchParams.get("ref"), "qa");
+  assert.deepEqual(await page.evaluate(() => [localStorage.allfiction_language, localStorage.mmlab_language]),
+    ["es-AR", "es-AR"]);
+
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", { get() { throw new Error("Bloqueado"); } });
+  });
+  await page.goto(pageUrl.href + "?ref=offline#builders");
+  await page.locator('button[lang="en"]').click();
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  for (const [selector, fragment] of [["#builders .primary", "#verifaudit"], ["#builders .card:first-child", "#demo-factor"], ["footer a", "#contacto"]]) {
+    const url = new URL(await page.locator(selector).getAttribute("href"), page.url());
+    assert.equal(url.searchParams.get("lang"), "en");
+    assert.equal(url.hash, fragment);
+  }
   assert.deepEqual(errors, []);
   console.log("OK · Recorridos, teclado, idiomas, movimiento reducido y anchos de 320 a 1440 px");
 } finally {

@@ -3,6 +3,8 @@
   const navigation = document.querySelectorAll("nav a");
   const skip = document.querySelector(".skip");
   const languages = document.querySelector(".languages");
+  const languageKeys = ["allfiction_language", "mmlab_language"];
+  const pageLinks = document.querySelectorAll('a[href^="../"]');
   const translations = new Map([...document.querySelectorAll("[data-en]")]
     .map(element => [element, element.textContent]));
   const titles = { es: document.title, en: "Matías Mercado · Clients, recruiters and builders" };
@@ -49,7 +51,21 @@
     else if (target.closest(".route")) target.scrollIntoView();
   }
 
-  function setLanguage(language) {
+  function preferredLanguage() {
+    const requested = new URLSearchParams(location.search).get("lang");
+    if (requested) return requested;
+    for (const key of languageKeys) {
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved) return saved;
+      } catch { /* La otra preferencia puede seguir disponible. */ }
+    }
+    return navigator.language;
+  }
+
+  const normalizeLanguage = value => /^en/i.test(value) ? "en" : "es";
+
+  function setLanguage(language, syncUrl = false) {
     document.documentElement.lang = language === "en" ? "en" : "es-AR";
     document.title = titles[language];
     for (const [element, spanish] of translations) {
@@ -58,13 +74,35 @@
     for (const button of languages.children) {
       button.setAttribute("aria-pressed", String(language === button.lang));
     }
+    for (const key of languageKeys) {
+      try {
+        localStorage.setItem(key, language === "en" ? "en-GB" : "es-AR");
+      } catch { /* Los enlaces también llevan el idioma sin almacenamiento. */ }
+    }
+    for (const link of pageLinks) {
+      const url = new URL(link.href);
+      url.searchParams.set("lang", language);
+      link.href = url.href;
+    }
     updateMotion();
+    if (syncUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set("lang", language);
+      history.replaceState(history.state, "", url);
+    }
   }
 
   showRoute();
+  setLanguage(normalizeLanguage(preferredLanguage()));
   window.addEventListener("hashchange", showRoute);
+  window.addEventListener("popstate", () => {
+    const requested = new URLSearchParams(location.search).get("lang");
+    if (requested && normalizeLanguage(requested) !== normalizeLanguage(document.documentElement.lang)) {
+      setLanguage(normalizeLanguage(requested));
+    }
+  });
   for (const button of languages.children) {
-    button.addEventListener("click", () => setLanguage(button.lang));
+    button.addEventListener("click", () => setLanguage(button.lang, true));
   }
   languages.hidden = false;
 })();
