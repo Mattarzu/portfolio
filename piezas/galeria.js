@@ -60,20 +60,22 @@ reproducir(!reducir.matches);
 function plantillas() {
   const i = selector.selectedIndex;
   elemento("estado").textContent = "";
-  for (const img of document.querySelectorAll(".marco img")) {
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg(img.id, i));
+  for (const marco of document.querySelectorAll(".marco")) {
+    const img = new Image(...formatos[marco.id]);
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg(marco.id, i));
     img.alt = descripciones[i];
+    marco.replaceChildren(img);
   }
 }
 
 async function descargar(formato) {
-  const img = elemento(formato);
+  const img = elemento(formato).firstElementChild;
   const nombre = selector.value;
   const canvas = document.createElement("canvas");
   [canvas.width, canvas.height] = formatos[formato];
   try {
     await img.decode();
-    if (selector.value !== nombre) return;
+    if (!img.isConnected) return;
     canvas.getContext("2d").drawImage(img, 0, 0);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
     const enlace = document.createElement("a");
@@ -81,9 +83,10 @@ async function descargar(formato) {
     enlace.href = URL.createObjectURL(blob);
     enlace.click();
     setTimeout(() => URL.revokeObjectURL(enlace.href), 30000);
-    elemento("estado").textContent = "PNG generado · " + enlace.download;
+    // Cada selección reemplaza las imágenes, incluso si vuelve al mismo proyecto.
+    if (img.isConnected) elemento("estado").textContent = "PNG generado · " + enlace.download;
   } catch {
-    elemento("estado").textContent = "No se pudo generar el PNG. Volvé a intentar.";
+    if (img.isConnected) elemento("estado").textContent = "No se pudo generar el PNG. Volvé a intentar.";
   }
 }
 

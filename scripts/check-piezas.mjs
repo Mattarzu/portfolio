@@ -55,7 +55,7 @@ const pageIds = ids(html, "galería");
 for (const [key, [w,h]] of Object.entries(sizes)) {
   assert(pageIds.has(key), key);
   if (key !== "reel") {
-    assert(html.includes(`<img id="${key}" width="${w}" height="${h}"`), key);
+    assert(html.includes(`<div class="marco" id="${key}"></div>`), key);
     assert(html.includes(`data-png="${key}"`), key);
   }
   for (const [i, [name]] of proyectos.entries()) {
