@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Matías Mercado · Clientes, reclutadores y builders</title>
+  <link rel="stylesheet" href="para.css">
+  <script src="escenas.js" defer></script>
+  <script src="para.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v2"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 3 9 21"/></symbol>
+  </svg>
+  <a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+  <header>
+    <div class="wrap mast">
+      <div class="tools">
+        <a href="../index.html" class="brand">
+          <svg viewBox="0 0 52 30" width="44" height="28" fill="none" aria-hidden="true">
+            <path d="M3 26 9 4l6 14L27 4l-6 22M26 26l6-22 6 14L50 4l-6 22" stroke="currentColor" stroke-width="4.5" stroke-linejoin="bevel"/>
+          </svg>
+          Matías Mercado
+        </a>
+        <div class="languages" hidden>
+          <button type="button" aria-pressed="true" lang="es" aria-label="Español">ES</button>
+          <button type="button" aria-pressed="false" lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
+      <nav aria-label="Portfolio">
+        <a href="#clientes"><svg aria-hidden="true"><use href="#box"/></svg><span data-en="Clients">Clientes</span></a>
+        <a href="#reclutadores"><svg aria-hidden="true"><use href="#case"/></svg><span data-en="Recruiters">Reclutadores</span></a>
+        <a href="#builders"><svg aria-hidden="true"><use href="#code"/></svg>Builders</a>
+      </nav>
+      <a class="home" href="../index.html"><span data-en="Home">Inicio</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="clientes" class="route" aria-labelledby="studio">
+      <div class="wrap hero">
+        <div class="intro">
+          <p class="eyebrow" data-en="Software studio">Estudio de software</p>
+          <h1 id="studio"><span data-en="Software for">Software para</span> <em data-en="your operations.">tu operación.</em></h1>
+          <p class="lead" data-en="I build web apps, APIs and dashboards that connect teams, data and everyday tasks across multiple locations.">Desarrollo aplicaciones web, APIs y paneles de gestión para conectar equipos, datos y tareas entre sedes.</p>
+          <div class="actions">
+            <a class="primary" href="../index.html#contacto"><span data-en="Discuss your project">Hablemos del proyecto</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="secondary" href="#casos"><span data-en="View cases">Ver casos</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <figure data-scene="gym">
+          <figcaption>FIG. 01 <span>Qivox Gym</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap block" id="casos">
+        <div class="heading">
+          <h2 data-en="Case studies">Casos de estudio</h2>
+          <a class="more" href="../projects/index.html"><span data-en="All projects">Todos los proyectos</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="cards">
+          <a class="card" href="../projects/ergo-v2.html">
+            <div class="art" data-art="gym"></div>
+            <div>
+              <p class="tag" data-en="Multi-site platform">Plataforma multi-sede</p>
+              <h3>Qivox Gym</h3>
+              <p data-en="Explore the member app and staff dashboard in a case study with a screenshot of the historical demo.">Conocé la app de socios y el panel de gestión en un caso con captura de la demo histórica.</p>
+            </div>
+            <svg class="up" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="card" href="../projects/crypto-risk-engine.html">
+            <div class="art" data-art="risk"></div>
+            <div>
+              <p class="tag" data-en="Real-time risk">Riesgo en tiempo real</p>
+              <h3>Crypto Risk Engine</h3>
+              <p data-en="Try the local demo and see how a change in collateral affects a loan.">Probá en la demo local cómo cambia el riesgo de un préstamo al variar la garantía.</p>
+            </div>
+            <svg class="up" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="wrap block">
+        <h2 data-en="How I work">Cómo trabajo</h2>
+        <ol class="steps">
+          <li><h3 data-en="Understand">Entender</h3><p data-en="Who uses the system and where does the current process break down?">¿Quién usa el sistema y dónde se traba hoy el proceso?</p></li>
+          <li><h3 data-en="Design">Diseñar</h3><p data-en="I define the data, interfaces and criteria for checking the result.">Defino los datos, las interfaces y los criterios para verificar el resultado.</p></li>
+          <li><h3 data-en="Build">Construir</h3><p data-en="I build in small steps, with a repeatable test for each one.">Avanzo en entregas chicas con pruebas que se pueden repetir.</p></li>
+          <li><h3 data-en="Operate">Operar</h3><p data-en="I plan the release, health checks and a way back if something fails.">Preparo el despliegue, los controles de estado y la vuelta atrás ante fallas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="reclutadores" class="route" aria-labelledby="profile">
+      <div class="wrap hero">
+        <div class="intro">
+          <p class="eyebrow" data-en="Technical profile">Perfil técnico</p>
+          <h1 id="profile"><span data-en="Full-stack">Desarrollo</span> <em data-en="engineering.">full stack.</em></h1>
+          <p class="lead" data-en="I’m Matías Mercado. I build web interfaces, real-time APIs and local tools for working with AI models.">Soy Matías Mercado. Desarrollo interfaces web, APIs en tiempo real y herramientas locales para trabajar con modelos de IA.</p>
+          <div class="actions">
+            <a class="primary" href="#proyectos"><span data-en="Explore projects">Explorar proyectos</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="secondary" href="../index.html#contacto"><span data-en="Get in touch">Contactar</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <figure data-scene="risk">
+          <figcaption>FIG. 02 <span>Crypto Risk Engine</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap block" id="proyectos">
+        <div class="heading">
+          <h2 data-en="Selected projects">Proyectos destacados</h2>
+          <a class="more" href="../projects/index.html"><span data-en="All projects">Todos los proyectos</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="cards">
+          <a class="card" href="../projects/crypto-risk-engine.html">
+            <div class="art" data-art="risk"></div>
+            <div>
+              <p class="tag">FastAPI · Redis · PostgreSQL</p>
+              <h3>Crypto Risk Engine</h3>
+              <p data-en="Historical case covering event streams, idempotent liquidations and integration tests.">Caso histórico de eventos en tiempo real, liquidaciones idempotentes y pruebas de integración.</p>
+            </div>
+            <svg class="up" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="card" href="../projects/ergo-v2.html">
+            <div class="art" data-art="gym"></div>
+            <div>
+              <p class="tag">React · Express · Prisma</p>
+              <h3>Qivox Gym</h3>
+              <p data-en="A member PWA, staff dashboard and Node.js API for multi-site operations.">PWA para socios, panel de administración y API en Node.js para operar entre sedes.</p>
+            </div>
+            <svg class="up" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="wrap block">
+        <h2 data-en="Stack by project">Stack por proyecto</h2>
+        <ul class="rows">
+          <li><a href="../projects/ergo-v2.html">Qivox Gym <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>React · Node.js · Express · Prisma · PostgreSQL</li>
+          <li><a href="../projects/crypto-risk-engine.html">Crypto Risk Engine <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>FastAPI · Redis Streams · PostgreSQL · TimescaleDB</li>
+          <li><a href="../projects/router-llm.html">PolyLLM Router <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>Python · CLI · Git · Qwen · Ollama</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="builders" class="route" aria-labelledby="lab">
+      <div class="wrap hero">
+        <div class="intro">
+          <p class="eyebrow" data-en="Builder community">Comunidad builder</p>
+          <h1 id="lab"><span data-en="Open source">Código abierto</span> <em data-en="and demos.">y demos.</em></h1>
+          <p class="lead" data-en="Explore VerifAudit Core, an MIT-licensed Python tool that checks test claims from AI-assisted coding sessions against saved evidence.">Explorá VerifAudit Core, una CLI de Python con licencia MIT que contrasta las pruebas que reporta una IA con la evidencia guardada.</p>
+          <div class="actions">
+            <a class="primary" href="../index.html#verifaudit"><span data-en="View VerifAudit Core">Ver VerifAudit Core</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="secondary" href="#demos"><span data-en="View demos">Ver demos</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <figure data-scene="audit">
+          <figcaption>FIG. 03 <span>VerifAudit Core</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap block" id="demos">
+        <div class="heading">
+          <h2 data-en="Lab demos">Demos del laboratorio</h2>
+          <a class="more" href="#notas"><span data-en="Lab notes">Notas de laboratorio</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="cards">
+          <a class="card" href="../projects/crypto-risk-engine.html#demo-factor">
+            <div class="art" data-art="risk"></div>
+            <div>
+              <p class="tag" data-en="Interactive · Local">Interactiva · Local</p>
+              <h3>Crypto Risk Engine</h3>
+              <p data-en="Change the debt and collateral to find the liquidation threshold in your browser.">Ajustá la deuda y la garantía para encontrar el punto de liquidación en tu navegador.</p>
+            </div>
+            <svg class="up" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="card" href="../projects/ergo-v2.html">
+            <div class="art" data-art="gym"></div>
+            <div>
+              <p class="tag" data-en="Historical · Screenshot">Histórica · Captura</p>
+              <h3>ERGO V2 / Qivox Gym</h3>
+              <p data-en="Compare the member experience with the staff workflow in the documented demo.">Compará la experiencia de socios y el flujo del personal en la demo documentada.</p>
+            </div>
+            <svg class="up" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="wrap block" id="notas">
+        <h2 data-en="Lab notes">Notas de laboratorio</h2>
+        <ul class="rows">
+          <li><a href="../index.html#verifaudit">VerifAudit Core <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a><span data-en="Five synthetic examples with real CLI output. The walkthrough is static.">Cinco ejemplos sintéticos con salidas reales de la CLI en una guía estática.</span></li>
+          <li><a href="../projects/router-llm.html">PolyLLM Router <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a><span data-en="How to separate planning, execution and cost controls across local and remote models.">Cómo separar planificación, ejecución y costos entre modelos locales y externos.</span></li>
+          <li><a href="../projects/local-translator.html">Local Translator <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a><span data-en="From screenshot to translation with local OCR and repeatable CLI steps.">De la captura a la traducción con OCR local y pasos repetibles en la terminal.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Matías Mercado <b>/</b> ALLFICTION Labs</span>
+      <a href="../index.html#contacto"><span data-en="Get in touch">Contacto</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

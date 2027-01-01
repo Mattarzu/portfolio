@@ -20,7 +20,7 @@ export const rootFiles = [
   "preview.png",
 ];
 
-export const rootDirectories = ["assets", "projects", "panels"];
+export const rootDirectories = ["assets", "projects", "panels", "para"];
 
 export const projectNamePlaceholder = "PAGES_PROJECT_NAME";
 export const pagesOriginPlaceholder = "https://PAGES_PROJECT_NAME.pages.dev";
