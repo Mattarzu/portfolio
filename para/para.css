@@ -235,7 +235,8 @@ footer a { font-family: Arial, sans-serif }
 @media (max-width: 760px) {
   .wrap { width: 89% }
   .mast { flex-wrap: wrap; padding-top: 8px }
-  nav { order: 3; width: 100%; justify-content: space-between; gap: 0; height: 54px }
+  .tools { width: 100%; justify-content: space-between }
+  nav { width: 100%; justify-content: space-between; gap: 0; height: 54px }
   nav a { gap: .4em; font-size: 14px }
   .route::before { background-position: center; background-size: auto, 28px 28px, 28px 28px, 130% 80%, auto }
   .hero { display: block; padding-block: 42px 28px }

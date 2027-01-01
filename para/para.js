@@ -1,6 +1,7 @@
 (() => {
   const routes = [...document.querySelectorAll(".route")];
   const navigation = document.querySelectorAll("nav a");
+  const skip = document.querySelector(".skip");
   const languages = document.querySelector(".languages");
   const translations = new Map([...document.querySelectorAll("[data-en]")]
     .map(element => [element, element.textContent]));
@@ -34,12 +35,13 @@
         else link.removeAttribute("aria-current");
       }
       renderBlueprint(current);
-      current.querySelector("figure").append(toggle);
+      current.querySelector("figcaption").before(toggle);
       updateMotion();
+      const heading = current.querySelector("h1");
+      heading.tabIndex = -1;
+      skip.setAttribute("href", "#" + heading.id);
       // Los destinos ocultos no reciben el foco nativo al cambiar el hash.
       if (event && target === current) {
-        const heading = current.querySelector("h1");
-        heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
       }
     }
