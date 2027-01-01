@@ -99,6 +99,51 @@ if (chrome) {
   const origin = `http://127.0.0.1:${server.address().port}`;
   try {
     await withChrome(chrome, async (send) => {
+      for (const width of [320, 390]) {
+        const gallery = await openPage(send, origin + "/piezas/", "", { mobile: true, width });
+        const state = await gallery.evaluate(`(() => {
+          const byId = id => document.getElementById(id);
+          const next = byId("proximo");
+          const initial = byId("aviso").textContent;
+          next.focus();
+          next.click();
+          const fields = [...byId("ficha").children];
+          return {
+            initial, focused: document.activeElement === next,
+            announcement: byId("aviso").textContent,
+            label: byId("reel").getAttribute("aria-label"),
+            fields: fields.map(el => el.innerText.trim().replace(/\\s+/g, " ")),
+            readable: fields.every(el => el.getBoundingClientRect().height > 0 && parseFloat(getComputedStyle(el).fontSize) >= 16),
+            overflow: document.documentElement.scrollWidth - innerWidth,
+            alts: [...document.images].map(img => img.alt),
+          };
+        })()`);
+        assert.equal(state.initial, "");
+        assert.ok(state.focused && state.readable && state.overflow <= 0, `Reel a ${width}px`);
+        assert.equal(state.announcement, state.label);
+        assert.equal(state.fields.length, 4);
+        assert.ok(state.fields.every(text => text && state.label.includes(text)));
+        assert.equal(state.alts.length, 3);
+        for (const alt of state.alts) assert.match(alt, /AgentScan.*Seguridad de agentes.*Python \/ CLI \/ SARIF/);
+
+        // Change selection after drawing, before the encoder finishes.
+        const status = await gallery.evaluate(`(async () => {
+          const select = document.getElementById("proyecto");
+          const original = HTMLCanvasElement.prototype.toBlob;
+          let filename;
+          HTMLAnchorElement.prototype.click = function() { filename = this.download; };
+          HTMLCanvasElement.prototype.toBlob = function(done) {
+            select.selectedIndex = 1;
+            select.dispatchEvent(new Event("change"));
+            original.call(this, done);
+          };
+          await document.querySelector("[data-png=og]").onclick();
+          return [filename, select.value, document.getElementById("estado").textContent];
+        })()`);
+        assert.deepEqual(status, ["AgentScan-og.png", "Agent Ledger", ""]);
+        await send("Target.closeTarget", { targetId: gallery.targetId });
+      }
+
       async function openHome(setup = "") {
         const page = await openPage(send, `${origin}/?lang=es`, setup);
         await page.waitFor('document.documentElement.classList.contains("design-v15") && !!document.querySelector(".af9-head")');
