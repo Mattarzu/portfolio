@@ -31,6 +31,10 @@ try {
       await page.goto(pageUrl.href + "#" + id);
       await page.locator(`#${id} figure > svg`).waitFor();
       assert.equal(await page.locator(`#${id} figure > svg + button.pause + figcaption:last-child`).count(), 1);
+      const pause = await page.locator(".pause").boundingBox();
+      const caption = await page.locator(`#${id} figcaption`).boundingBox();
+      assert.ok(pause.width >= 44 && pause.height >= 44 && caption.x + caption.width <= pause.x,
+        `Pausa pequeña o superpuesta al pie en ${id} / ${width}px`);
       assert.equal(await page.locator(".route:visible").count(), 1);
       assert.equal(await page.locator("nav [aria-current]").getAttribute("href"), "#" + id);
       assert.equal(await page.evaluate(() => window.scrollY), 0);
