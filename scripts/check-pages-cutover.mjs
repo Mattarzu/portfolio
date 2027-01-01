@@ -218,6 +218,10 @@ function assertPublishedOutput() {
   }
 
   for (const asset of [
+    "para/index.html",
+    "para/para.css",
+    "para/escenas.js",
+    "para/para.js",
     "assets/css/home-v3.css",
     "assets/js/home-v3.js",
     "assets/js/home-v15.js",
