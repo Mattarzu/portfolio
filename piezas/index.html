@@ -15,12 +15,12 @@
     <h1>Proyectos en movimiento</h1>
     <noscript>Activá JavaScript para generar las piezas en tu navegador.</noscript>
     <section aria-label="Reel de proyectos">
-      <div id="reel" role="img"></div>
+      <div id="reel" role="img"><div id="fotograma" aria-hidden="true"></div></div>
       <div class="barra">
         <button id="pausa" type="button">Reproducir</button>
         <button id="previo" type="button" aria-label="Proyecto anterior">←</button>
         <button id="proximo" type="button" aria-label="Proyecto siguiente">→</button>
-        <span>LOOP · 12,5 s</span>
+        <span>BUCLE · 12,5 s</span>
       </div>
       <div id="ficha" aria-hidden="true">
         <strong id="nombre"></strong>
@@ -39,20 +39,22 @@
         <article>
           <h3>Open Graph</h3>
           <div class="marco" id="og"></div>
-          <button type="button" data-png="og">PNG ↓ 1200 × 630</button>
+          <button type="button" data-png="og">Descargar PNG · 1200 × 630</button>
+          <div role="status"></div>
         </article>
         <article>
-          <h3>Post cuadrado</h3>
+          <h3>Publicación cuadrada</h3>
           <div class="marco" id="cuadrado"></div>
-          <button type="button" data-png="cuadrado">PNG ↓ 1080 × 1080</button>
+          <button type="button" data-png="cuadrado">Descargar PNG · 1080 × 1080</button>
+          <div role="status"></div>
         </article>
         <article>
           <h3>Historia</h3>
           <div class="marco" id="vertical"></div>
-          <button type="button" data-png="vertical">PNG ↓ 1080 × 1920</button>
+          <button type="button" data-png="vertical">Descargar PNG · 1080 × 1920</button>
+          <div role="status"></div>
         </article>
       </div>
-      <p id="estado" role="status"></p>
     </section>
   </main>
 </body>

@@ -112,6 +112,7 @@ if (chrome) {
             initial, focused: document.activeElement === next,
             announcement: byId("aviso").textContent,
             label: byId("reel").getAttribute("aria-label"),
+            decorativeFrame: !!byId("reel").querySelector('[aria-hidden="true"] svg'),
             fields: fields.map(el => el.innerText.trim().replace(/\\s+/g, " ")),
             readable: fields.every(el => el.getBoundingClientRect().height > 0 && parseFloat(getComputedStyle(el).fontSize) >= 16),
             overflow: document.documentElement.scrollWidth - innerWidth,
@@ -121,10 +122,28 @@ if (chrome) {
         assert.equal(state.initial, "");
         assert.ok(state.focused && state.readable && state.overflow <= 0, `Reel a ${width}px`);
         assert.equal(state.announcement, state.label);
+        assert.ok(state.decorativeFrame, "El SVG no debe duplicar la descripción del reel");
         assert.equal(state.fields.length, 4);
         assert.ok(state.fields.every(text => text && state.label.includes(text)));
         assert.equal(state.alts.length, 3);
         for (const alt of state.alts) assert.match(alt, /AgentScan.*Seguridad de agentes.*Python \/ CLI \/ SARIF/);
+
+        // Keep feedback next to each button, including during concurrent exports.
+        const downloads = await gallery.evaluate(`(async () => {
+          const buttons = [...document.querySelectorAll("[data-png]")];
+          const messages = () => buttons.map(button => button.closest("article").querySelector('[role="status"]').textContent);
+          const files = [];
+          HTMLAnchorElement.prototype.click = function() { files.push(this.download); };
+          const pending = buttons.map(button => button.onclick());
+          const progress = messages();
+          await buttons[0].onclick();
+          await Promise.all(pending);
+          return { progress, files: files.sort(), done: messages() };
+        })()`);
+        const names = ["AgentScan-og.png", "AgentScan-cuadrado.png", "AgentScan-vertical.png"];
+        assert.deepEqual(downloads.progress, names.map(() => "Generando PNG…"));
+        assert.deepEqual(downloads.files, [...names].sort());
+        assert.deepEqual(downloads.done, names.map(name => "PNG generado · " + name));
 
         // Change selection after drawing, before the encoder finishes.
         const status = await gallery.evaluate(`(async () => {
@@ -138,9 +157,10 @@ if (chrome) {
             original.call(this, done);
           };
           await document.querySelector("[data-png=og]").onclick();
-          return [filename, select.value, document.getElementById("estado").textContent];
+          const messages = Array.from(document.querySelectorAll('article [role="status"]'), el => el.textContent);
+          return [filename, select.value, messages];
         })()`);
-        assert.deepEqual(status, ["AgentScan-og.png", "Agent Ledger", ""]);
+        assert.deepEqual(status, ["AgentScan-og.png", "Agent Ledger", ["", "", ""]]);
         await send("Target.closeTarget", { targetId: gallery.targetId });
       }
 

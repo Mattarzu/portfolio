@@ -3,6 +3,7 @@ const elemento = id => document.getElementById(id);
 const selector = elemento("proyecto");
 const pausa = elemento("pausa");
 const reel = elemento("reel");
+const fotograma = elemento("fotograma");
 const reducir = matchMedia("(prefers-reduced-motion: reduce)");
 const duracion = 2500;
 const total = proyectos.length * duracion;
@@ -23,7 +24,7 @@ function mostrar() {
     elemento("descripcion").textContent = a + " " + b;
     elemento("tecnologias").textContent = stack;
   }
-  reel.innerHTML = svg("reel", indice, (tiempo % duracion) / duracion);
+  fotograma.innerHTML = svg("reel", indice, (tiempo % duracion) / duracion);
 }
 
 function avanzar(ahora) {
@@ -59,8 +60,10 @@ reproducir(!reducir.matches);
 
 function plantillas() {
   const i = selector.selectedIndex;
-  elemento("estado").textContent = "";
   for (const marco of document.querySelectorAll(".marco")) {
+    const tarjeta = marco.closest("article");
+    tarjeta.querySelector('[role="status"]').textContent = "";
+    tarjeta.querySelector("button").removeAttribute("aria-disabled");
     const img = new Image(...formatos[marco.id]);
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg(marco.id, i));
     img.alt = descripciones[i];
@@ -68,9 +71,14 @@ function plantillas() {
   }
 }
 
-async function descargar(formato) {
+async function descargar(boton) {
+  if (boton.getAttribute("aria-disabled") === "true") return;
+  const formato = boton.dataset.png;
+  const estado = boton.closest("article").querySelector('[role="status"]');
   const img = elemento(formato).firstElementChild;
   const nombre = selector.value;
+  boton.setAttribute("aria-disabled", "true");
+  estado.textContent = "Generando PNG…";
   const canvas = document.createElement("canvas");
   [canvas.width, canvas.height] = formatos[formato];
   try {
@@ -84,15 +92,17 @@ async function descargar(formato) {
     enlace.click();
     setTimeout(() => URL.revokeObjectURL(enlace.href), 30000);
     // Cada selección reemplaza las imágenes, incluso si vuelve al mismo proyecto.
-    if (img.isConnected) elemento("estado").textContent = "PNG generado · " + enlace.download;
+    if (img.isConnected) estado.textContent = "PNG generado · " + enlace.download;
   } catch {
-    if (img.isConnected) elemento("estado").textContent = "No se pudo generar el PNG. Volvé a intentar.";
+    if (img.isConnected) estado.textContent = "No se pudo generar el PNG. Volvé a intentar.";
+  } finally {
+    if (img.isConnected) boton.removeAttribute("aria-disabled");
   }
 }
 
 for (const [nombre] of proyectos) selector.add(new Option(nombre, nombre));
 selector.onchange = plantillas;
 for (const boton of document.querySelectorAll("[data-png]")) {
-  boton.onclick = () => descargar(boton.dataset.png);
+  boton.onclick = () => descargar(boton);
 }
 plantillas();
