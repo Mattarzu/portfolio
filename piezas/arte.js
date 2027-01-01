@@ -16,6 +16,9 @@ const piezas = (() => {
     '<path d="M-74 -70V68H79M-47 22L-12 -15L17 6L72 -55M30 -55H72V-13"/>'
   ];
   const serie = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join("");
+  const descripciones = proyectos.map(([nombre, area, a, b, stack], i) =>
+    `${nombre}. ${area}. ${a} ${b} ${stack.replace(/\s+/g, " ")}. Matías Mercado · ${i + 1} de ${proyectos.length}.`
+  );
 
   function dibujo(i, color, fase) {
     const placa = "M0 -94L178 0L0 94L-178 0Z";
@@ -55,7 +58,7 @@ const piezas = (() => {
       `<text x="${px}" y="${py}" font-size="${size}" fill="${fill}" ${tipo==="mono" ? 'font-family="DejaVu Sans Mono, monospace" letter-spacing="2"' : tipo==="bold" ? 'font-weight="bold" letter-spacing="-3"' : ""}>${str}</text>`;
     const cabecera = alto ? 195 : 78;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="DejaVu Sans, sans-serif">
-      <title>Matías Mercado · ${nombre} · ${a} ${b}</title>
+      <title>${descripciones[i]}</title>
       <defs>
         <radialGradient id="fondo"><stop stop-color="#163d68"/><stop offset="1" stop-color="#060f1e"/></radialGradient>
         <linearGradient id="chip" x2=".8" y2="1"><stop stop-color="#225892"/><stop offset="1" stop-color="#0a1e3c"/></linearGradient>
@@ -77,6 +80,6 @@ const piezas = (() => {
       ${serie(5,k=>`<rect x="${w-x-146+k*31}" y="${base-13}" width="22" height="10" fill="${k===i?c:"#365578"}"/>`)}
     </svg>`;
   }
-  return { proyectos, formatos, svg };
+  return { proyectos, formatos, descripciones, svg };
 })();
 if (typeof module !== "undefined") module.exports = piezas;

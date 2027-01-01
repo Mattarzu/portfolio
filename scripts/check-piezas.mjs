@@ -48,7 +48,7 @@ for (const file of readdirSync(root, { recursive: true })) {
   check(source, path);
 }
 
-const { proyectos, formatos, svg } = createRequire(import.meta.url)(join(root, "arte.js"));
+const { proyectos, formatos, descripciones, svg } = createRequire(import.meta.url)(join(root, "arte.js"));
 assert.deepEqual(formatos, sizes);
 assert.deepEqual(proyectos.map(([name]) => name), ["AgentScan", "Agent Ledger", "Redwatch", "VerifAudit Core", "Economy"]);
 const pageIds = ids(html, "galería");
@@ -60,6 +60,10 @@ for (const [key, [w,h]] of Object.entries(sizes)) {
   }
   for (const [i, [name]] of proyectos.entries()) {
     const image = svg(key, i);
+    for (const field of proyectos[i].slice(0, 5)) {
+      assert(descripciones[i].includes(field.replace(/\s+/g, " ")), field);
+    }
+    assert(image.includes(`<title>${descripciones[i]}</title>`), key);
     assert(home.includes(`<h3>${name}</h3>`) && image.includes(name), name);
     assert(image.includes(`width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"`), key);
     check(image, join(root, key + ".svg"));

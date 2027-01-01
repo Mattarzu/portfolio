@@ -1,4 +1,4 @@
-const { proyectos, formatos, svg } = piezas;
+const { proyectos, formatos, descripciones, svg } = piezas;
 const elemento = id => document.getElementById(id);
 const selector = elemento("proyecto");
 const pausa = elemento("pausa");
@@ -10,11 +10,19 @@ let tiempo = 0;
 let inicio = 0;
 let animacion = null;
 let ultimo = -Infinity;
+let proyectoVisible = -1;
 
 function mostrar() {
   const indice = Math.floor(tiempo / duracion);
-  const [nombre, , a, b] = proyectos[indice];
-  reel.setAttribute("aria-label", nombre + ". " + a + " " + b);
+  if (indice !== proyectoVisible) {
+    proyectoVisible = indice;
+    const [nombre, area, a, b, stack] = proyectos[indice];
+    reel.setAttribute("aria-label", descripciones[indice]);
+    elemento("nombre").textContent = nombre;
+    elemento("area").textContent = area;
+    elemento("descripcion").textContent = a + " " + b;
+    elemento("tecnologias").textContent = stack;
+  }
   reel.innerHTML = svg("reel", indice, (tiempo % duracion) / duracion);
 }
 
@@ -29,6 +37,7 @@ function avanzar(ahora) {
 
 function reproducir(activo) {
   cancelAnimationFrame(animacion);
+  if (activo) elemento("aviso").textContent = "";
   inicio = performance.now() - tiempo;
   animacion = activo ? requestAnimationFrame(avanzar) : null;
   pausa.textContent = activo ? "Pausar" : "Reproducir";
@@ -38,6 +47,7 @@ function saltar(paso) {
   reproducir(false);
   tiempo = (tiempo - tiempo % duracion + paso * duracion + total) % total;
   mostrar();
+  elemento("aviso").textContent = descripciones[proyectoVisible];
 }
 
 pausa.onclick = () => reproducir(animacion === null);
@@ -52,7 +62,7 @@ function plantillas() {
   elemento("estado").textContent = "";
   for (const img of document.querySelectorAll(".marco img")) {
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg(img.id, i));
-    img.alt = proyectos[i][0] + ". " + proyectos[i].slice(2,4).join(" ");
+    img.alt = descripciones[i];
   }
 }
 
